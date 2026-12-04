@@ -1,0 +1,119 @@
+<div align="center">
+
+# Cycloto Components
+
+**Free, animated web components for galleries, carousels and scroll effects.**
+One `<script>` tag, no dependencies. Works in plain HTML, React, Vue, Svelte, Webflow, WordPress, Shopify and Framer.
+
+[Live demos](https://cycloto.com/components) · [Tutorials on YouTube](https://cycloto.com/tutorials) · [Framer templates](https://cycloto.com/templates)
+
+[![npm](https://img.shields.io/npm/v/cycloto?color=3b82f6)](https://www.npmjs.com/package/cycloto)
+[![license](https://img.shields.io/badge/license-MIT-3b82f6)](LICENSE)
+[![size](https://img.shields.io/bundlephobia/minzip/cycloto?color=3b82f6&label=gzip)](https://bundlephobia.com/package/cycloto)
+
+</div>
+
+<!-- TODO: add a hero GIF here: ![Cycloto components](docs/media/hero.gif) -->
+
+## Components
+
+| Component | Tag | What it does |
+|---|---|---|
+| [3D Curved Carousel](docs/curved-slider.md) | `<curved-slider>` | Animated 3D carousel with depth |
+| [3D Curved Gallery](docs/curved-gallery.md) | `<curved-gallery>` | Drag through a curved 3D wall of images |
+| [3D Coverflow Slider](docs/coverflow-slider.md) | `<coverflow-slider>` | Middle card faces you, side cards turn away in 3D |
+| [Depth Carousel](docs/depth-carousel.md) | `<depth-carousel>` | Horizontal or vertical 3D depth carousel |
+| [Helix Scroll Gallery](docs/helix-scroll-gallery.md) | `<helix-scroll-gallery>` | Scroll to spin a 3D spiral of images |
+| [Stack Spread Gallery](docs/stack-spread-gallery.md) | `<stack-spread-gallery>` | A messy pile of cards that fans out into a spread |
+| [Sticky Parallax Slider](docs/sticky-parallax-slider.md) | `<sticky-parallax-slider>` | Pinned row of cards that slides sideways with parallax photos |
+| [Floating Image Hero](docs/floating-hero.md) | `<floating-hero>` | Images float in 3D around a rolling headline |
+| [Scroll Gradient Reveal](docs/scroll-gradient-reveal.md) | `<scroll-gradient-reveal>` | A glowing gradient rises as you scroll |
+| [Blur Scroll Text](docs/blur-scroll-text.md) | `<blur-scroll-text>` | A paragraph comes into focus word by word as you scroll |
+| [Image Mouse Trail](docs/image-mouse-trail.md) | `<image-mouse-trail>` | Photos pop in along the cursor path, then blur away |
+
+Each component's page has a copy-paste example and every setting.
+
+## Quick start
+
+### Any website (no build step)
+
+Add the script once, then use the tag anywhere on the page:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/cycloto/dist/cycloto.min.js"></script>
+
+<helix-scroll-gallery spins="1.5" background="#0A0A0A">
+  <img src="/photo-1.jpg" alt="First photo">
+  <img src="/photo-2.jpg" alt="Second photo">
+  <img src="/photo-3.jpg" alt="Third photo">
+</helix-scroll-gallery>
+```
+
+Only need one component? Load just that file, e.g. `dist/helix-scroll-gallery.min.js`.
+
+### npm (React, Next.js, Vue, Astro, Svelte…)
+
+```bash
+npm i cycloto
+```
+
+```js
+import "cycloto"                      // every component
+import "cycloto/helix-scroll-gallery" // or just one
+```
+
+Then use the tags in your markup. In React 19+ custom elements work directly in JSX:
+
+```jsx
+export function Gallery() {
+  return (
+    <helix-scroll-gallery spins="1.5">
+      <img src="/photo-1.jpg" alt="" />
+      <img src="/photo-2.jpg" alt="" />
+    </helix-scroll-gallery>
+  )
+}
+```
+
+> **Next.js / SSR:** the components only run in the browser. Import them inside a client component (`"use client"`) or in a `useEffect`.
+
+### Framer
+
+- **Embed:** add an Embed element, choose HTML, and paste the example from the component's docs page.
+- **Code components:** five components also ship as native Framer code components with property controls in [`framer/`](framer). Create a new code file in Framer and paste the file in.
+
+### Webflow, WordPress, Shopify, Squarespace, Wix
+
+Paste the example into an Embed / Custom HTML block. That's it.
+
+## How settings work
+
+Every setting is an HTML attribute, and all of them are optional:
+
+```html
+<coverflow-slider autoplay="true" tilt="45" background="transparent">…</coverflow-slider>
+```
+
+Changing an attribute with JavaScript updates the component live. Images are plain `<img>` tags inside the element, so they stay visible to search engines and screen readers.
+
+All components:
+- respect `prefers-reduced-motion`
+- pause their animation work while off screen
+- render inside Shadow DOM, so your site's CSS won't break them and theirs won't leak out
+
+## Run the demo locally
+
+```bash
+npm install
+npm run demo   # builds, then serves at http://localhost:4173/demo/
+```
+
+## Contributing
+
+Bug reports, fixes and new components are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE) © Khan Mohammad Imran / [Cycloto](https://cycloto.com). Free for personal and commercial projects.
+
+If you use these in a project, a link back to [cycloto.com](https://cycloto.com) is appreciated (not required).

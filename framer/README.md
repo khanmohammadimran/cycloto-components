@@ -1,0 +1,21 @@
+# Framer code components
+
+Native Framer versions with property controls (colours, sizes, speeds and images in the right-hand panel).
+
+| File | Component |
+|---|---|
+| `BlurScrollText.tsx` | Blur Scroll Text |
+| `CoverflowSlider.tsx` | 3D Coverflow Slider |
+| `ImageMouseTrail.tsx` | Image Mouse Trail |
+| `StackSpreadGallery.tsx` | Stack Spread Gallery |
+| `StickyParallaxSlider.tsx` | Sticky Parallax Slider |
+
+## How to add one to your Framer project
+
+1. In Framer, open **Assets → Code → New code file** and name it after the component.
+2. Replace everything in the file with the contents of the `.tsx` file from this folder.
+3. Save, then drag the component onto the canvas and adjust it in the right-hand panel.
+
+Every other component works in Framer through an **Embed** element: paste the example from its page in [`docs/`](../docs).
+
+Video walkthroughs: [cycloto.com/tutorials](https://cycloto.com/tutorials)

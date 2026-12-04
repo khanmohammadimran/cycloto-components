@@ -1,0 +1,19 @@
+// Importing "cycloto" (or "cycloto/<name>") registers the custom elements.
+// Each element is configured with HTML attributes; see the README for the full list.
+export {}
+
+declare global {
+    interface HTMLElementTagNameMap {
+        "blur-scroll-text": HTMLElement
+        "coverflow-slider": HTMLElement
+        "curved-gallery": HTMLElement
+        "curved-slider": HTMLElement
+        "depth-carousel": HTMLElement
+        "floating-hero": HTMLElement
+        "helix-scroll-gallery": HTMLElement
+        "image-mouse-trail": HTMLElement
+        "scroll-gradient-reveal": HTMLElement
+        "stack-spread-gallery": HTMLElement
+        "sticky-parallax-slider": HTMLElement
+    }
+}

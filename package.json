@@ -1,0 +1,61 @@
+{
+  "name": "cycloto",
+  "version": "0.1.0",
+  "description": "Free animated web components for galleries, carousels and scroll effects. Drop-in custom elements that work in plain HTML, React, Vue, Webflow, WordPress and Framer. No dependencies.",
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "carousel",
+    "slider",
+    "gallery",
+    "3d",
+    "scroll-animation",
+    "parallax",
+    "mouse-trail",
+    "text-animation",
+    "framer",
+    "webflow",
+    "no-dependencies"
+  ],
+  "homepage": "https://cycloto.com/components",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khanmohammadimran/cycloto-components.git"
+  },
+  "bugs": {
+    "url": "https://github.com/khanmohammadimran/cycloto-components/issues"
+  },
+  "license": "MIT",
+  "author": "Khan Mohammad Imran (https://cycloto.com)",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./index.d.ts",
+  "unpkg": "./dist/cycloto.min.js",
+  "jsdelivr": "./dist/cycloto.min.js",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./*": "./src/*.js",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": true,
+  "files": [
+    "src",
+    "dist",
+    "examples",
+    "framer",
+    "index.d.ts"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "demo": "node scripts/build.mjs && npx --yes serve . -l 4173",
+    "prepublishOnly": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
