@@ -102,4 +102,19 @@ for (const n of names) {
     )
 }
 
+// embeds/<name>.html: the full self-contained embed (markup + inline script) for
+// pasting into Sanity's custom code or a Framer Embed. Not committed, not on npm.
+rmSync(join(root, "embeds"), { recursive: true, force: true })
+mkdirSync(join(root, "embeds"))
+for (const n of names) {
+    let example = ""
+    try {
+        example = readFileSync(join(root, "examples", n + ".html"), "utf8").trim()
+    } catch {
+        continue
+    }
+    const code = readFileSync(join(root, "dist", n + ".min.js"), "utf8").trim()
+    writeFileSync(join(root, "embeds", n + ".html"), example + "\n<script>\n" + code + "\n</script>\n")
+}
+
 console.log("Built " + names.length + " components: " + names.join(", "))
