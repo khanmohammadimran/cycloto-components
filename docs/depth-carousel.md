@@ -2,6 +2,8 @@
 
 An infinite 3D image carousel with perspective folding, edge blur, floor reflection and smooth spring motion. Works on any website: Webflow, WordPress, Shopify, Wix, Squarespace or plain HTML. No libraries needed.
 
+![Demo](media/depth-carousel.gif)
+
 **Live demo:** [cycloto.com/components](https://cycloto.com/components)
 
 ## Install

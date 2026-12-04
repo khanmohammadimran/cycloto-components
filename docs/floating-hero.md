@@ -2,6 +2,8 @@
 
 A pinned, full-screen hero: photos drift gently and fly outward in depth as you scroll, while the headline rolls letter by letter from Text 1 to Text 2 to Text 3. When the scroll ends, the page continues normally. Works on any website: Webflow, WordPress, Shopify, Wix, Squarespace or plain HTML. No libraries needed.
 
+![Demo](media/floating-hero.gif)
+
 **Live demo:** [cycloto.com/components](https://cycloto.com/components)
 
 ## Install

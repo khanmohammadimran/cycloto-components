@@ -2,6 +2,8 @@
 
 A 3D curved image slider. Cards sit on the inside of a cylinder: the middle card faces you, the side cards turn away and fade. Drag or swipe to spin it (with momentum), tap a side card to bring it to the middle, use the arrow keys, or let it auto-swipe. Works on any website: Webflow, WordPress, Shopify, Wix, Squarespace or plain HTML. No libraries needed.
 
+![Demo](media/curved-slider.gif)
+
 **Live demo:** [cycloto.com/components](https://cycloto.com/components)
 
 ## Install

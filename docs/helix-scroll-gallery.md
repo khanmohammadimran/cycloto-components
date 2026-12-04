@@ -2,6 +2,8 @@
 
 A 3D spiral of curved image cards that turns as you scroll. Each card leans with the spiral like a strip wrapped round a cylinder, and cards that face away show the back of the image: a mirror version. Works on any website: Webflow, WordPress, Shopify, Squarespace or plain HTML. No libraries needed.
 
+![Demo](media/helix-scroll-gallery.gif)
+
 **Live demo:** [cycloto.com/components](https://cycloto.com/components)
 
 ## Install

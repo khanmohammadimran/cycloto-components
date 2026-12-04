@@ -2,6 +2,8 @@
 
 A 3D curved "corridor" image gallery. Cards stand on a curved wall shaped like a "U" seen from its open end: small and facing you in the middle, turning, growing and stretching toward you at the left and right edges, then sliding past. It drifts on its own and can be dragged or swiped. Works on any website: Webflow, WordPress, Shopify, Wix, Squarespace or plain HTML. No libraries needed.
 
+![Demo](media/curved-gallery.gif)
+
 **Live demo:** [cycloto.com/components](https://cycloto.com/components)
 
 ## Install

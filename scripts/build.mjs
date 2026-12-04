@@ -1,6 +1,6 @@
 // Builds dist/ (minified files for CDNs) and demo/index.html (all examples on one page).
 import { build } from "esbuild"
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs"
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs"
 import { join, dirname } from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -92,6 +92,8 @@ for (const n of names) {
     writeFileSync(
         join(root, "docs", n + ".md"),
         `# ${heading.replace(/ — by Cycloto.*/, "")}\n\n${header.join(" ").replace(/\s+/g, " ")}\n\n` +
+            // A demo GIF in docs/media/<name>.gif shows at the top of the page
+            (existsSync(join(root, "docs", "media", n + ".gif")) ? `![Demo](media/${n}.gif)\n\n` : "") +
             `**Live demo:** [cycloto.com/components](https://cycloto.com/components)\n\n` +
             `## Install\n\n\`\`\`html\n<script src="https://cdn.jsdelivr.net/npm/cycloto/dist/${n}.min.js"></script>\n\`\`\`\n\n` +
             `or with npm: \`npm i cycloto\` then \`import "cycloto/${n}"\`\n\n` +

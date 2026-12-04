@@ -2,6 +2,8 @@
 
 Image cards grow in one by one on a messy pile, then fan out into a tilted, skewed spread with a springy motion. Click any card to bring it to the front of a neat deck; click again to spread. Works on any website: Webflow, WordPress, Shopify, Squarespace or plain HTML. No libraries needed.
 
+![Demo](media/stack-spread-gallery.gif)
+
 **Live demo:** [cycloto.com/components](https://cycloto.com/components)
 
 ## Install

@@ -13,7 +13,24 @@ One `<script>` tag, no dependencies. Works in plain HTML, React, Vue, Svelte, We
 
 </div>
 
-<!-- TODO: add a hero GIF here: ![Cycloto components](docs/media/hero.gif) -->
+<table>
+<tr>
+<td width="50%" align="center"><a href="docs/curved-slider.md"><img src="docs/media/curved-slider.gif" alt="3D Curved Carousel demo"></a><br><b>3D Curved Carousel</b></td>
+<td width="50%" align="center"><a href="docs/helix-scroll-gallery.md"><img src="docs/media/helix-scroll-gallery.gif" alt="Helix Scroll Gallery demo"></a><br><b>Helix Scroll Gallery</b></td>
+</tr>
+<tr>
+<td width="50%" align="center"><a href="docs/curved-gallery.md"><img src="docs/media/curved-gallery.gif" alt="3D Curved Gallery demo"></a><br><b>3D Curved Gallery</b></td>
+<td width="50%" align="center"><a href="docs/depth-carousel.md"><img src="docs/media/depth-carousel.gif" alt="Depth Carousel demo"></a><br><b>Depth Carousel</b></td>
+</tr>
+<tr>
+<td width="50%" align="center"><a href="docs/floating-hero.md"><img src="docs/media/floating-hero.gif" alt="Floating Image Hero demo"></a><br><b>Floating Image Hero</b></td>
+<td width="50%" align="center"><a href="docs/stack-spread-gallery.md"><img src="docs/media/stack-spread-gallery.gif" alt="Stack Spread Gallery demo"></a><br><b>Stack Spread Gallery</b></td>
+</tr>
+<tr>
+<td width="50%" align="center"><a href="docs/scroll-gradient-reveal.md"><img src="docs/media/scroll-gradient-reveal.gif" alt="Scroll Gradient Reveal demo"></a><br><b>Scroll Gradient Reveal</b></td>
+<td width="50%" align="center"><a href="#components"><b>+ 4 more components below →</b></a></td>
+</tr>
+</table>
 
 ## Components
 

@@ -2,6 +2,8 @@
 
 A scroll-driven "rising hill" gradient. The section starts as one calm solid colour. As you scroll, a soft hill of colour rises from the bottom of the screen: its edge is a smooth blurred band of your gradient colours and its inside is the "after" colour. One scroll-wheel click shows a faint glow; keep scrolling and the hill grows until it fills the screen. The screen stays pinned (sticky) while this happens. Optional text before and after the reveal. Works on any website: Webflow, WordPress, Shopify, Squarespace or plain HTML. No libraries needed.
 
+![Demo](media/scroll-gradient-reveal.gif)
+
 **Live demo:** [cycloto.com/components](https://cycloto.com/components)
 
 ## Install
