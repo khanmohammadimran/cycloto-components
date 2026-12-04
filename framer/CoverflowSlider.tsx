@@ -1,7 +1,7 @@
 import * as React from "react"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { motion, useInView, useReducedMotion } from "framer-motion"
-import { addPropertyControls, ControlType, useIsStaticRenderer } from "framer"
+import { addPropertyControls, ControlType, RenderTarget, useIsStaticRenderer } from "framer"
 
 // useLayoutEffect in the browser, useEffect while rendering on the server.
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect
@@ -12,6 +12,11 @@ const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : use
 // sink into the dark. It scrolls natively (touch swipe, trackpad, mouse drag)
 // and snaps each card into the middle. Optional reflection, captions,
 // arrows, dots and autoplay.
+//
+// CMS: put a Collection List on the page, add an Image inside its item and
+// connect it to your image field (optionally a Text for the caption and a
+// Link on the item). Then connect that Collection List in the slider's
+// "CMS" setting. Each CMS item becomes one card.
 
 interface ImageValue {
     src?: string
@@ -27,6 +32,7 @@ interface Item {
 
 interface Props {
     items: Item[]
+    cms?: React.ReactNode[]
     cardWidth: number
     ratio: number
     maxHeight: number
@@ -156,6 +162,7 @@ const Chevron = ({ dir }: { dir: "left" | "right" }) => (
 export default function CoverflowSlider(props: Props) {
     const {
         items = [],
+        cms = [],
         cardWidth = 420,
         ratio = 0.8,
         maxHeight = 74,
@@ -187,11 +194,18 @@ export default function CoverflowSlider(props: Props) {
     const reduceMotion = !!useReducedMotion()
     const uid = "cfs" + React.useId().replace(/[^a-zA-Z0-9]/g, "")
 
-    // Use the cards from the panel; fall back to the demo set if empty.
+    // Cards come from a connected CMS Collection List, else from the Cards
+    // list in the panel, else from the demo set.
+    const cmsSlot = (Array.isArray(cms) ? cms : [cms]).filter(Boolean)
+    const fromCms = cmsSlot.length > 0
+    const onCanvas = RenderTarget.current() === RenderTarget.canvas
+    const slotRef = useRef<HTMLDivElement>(null)
+    const [cmsItems, setCmsItems] = useState<Item[]>([])
     const picked = (items || []).filter((it) => it && it.image && it.image.src)
-    const list = picked.length ? picked : DEFAULT_ITEMS
+    const list = fromCms ? cmsItems : picked.length ? picked : DEFAULT_ITEMS
     const n = list.length
-    const startIdx = startImage >= 1 && startImage <= n ? Math.round(startImage) - 1 : Math.floor((n - 1) / 2)
+    const startIdx =
+        n === 0 ? 0 : startImage >= 1 && startImage <= n ? Math.round(startImage) - 1 : Math.floor((n - 1) / 2)
 
     const rootRef = useRef<HTMLDivElement>(null)
     const trackRef = useRef<HTMLDivElement>(null)
@@ -213,13 +227,56 @@ export default function CoverflowSlider(props: Props) {
     const [hovered, setHovered] = useState(false)
     const [interacted, setInteracted] = useState(0) // bumps the autoplay timer
 
+    // CMS cards arrive just after the first render: when the slider goes
+    // from no cards to some, start on the right card.
+    const [prevN, setPrevN] = useState(n)
+    if (prevN !== n) {
+        setPrevN(n)
+        if (prevN === 0 && n > 0) {
+            activeRef.current = startIdx
+            posRef.current = startIdx
+            setActive(startIdx)
+        }
+    }
+
+    // ---------- CMS: read the cards from the connected Collection List ----------
+    useEffect(() => {
+        const root = slotRef.current
+        if (!fromCms || !root) return
+        let raf = 0
+        const read = () => {
+            raf = 0
+            const next = readCmsItems(root)
+            setCmsItems((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next))
+        }
+        read()
+        if (typeof MutationObserver === "undefined") return
+        const observer = new MutationObserver(() => {
+            if (!raf) raf = requestAnimationFrame(read)
+        })
+        observer.observe(root, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+            attributes: true,
+            attributeFilter: ["src", "srcset", "href", "alt"],
+        })
+        return () => {
+            observer.disconnect()
+            cancelAnimationFrame(raf)
+        }
+    }, [fromCms])
+
     // ---------- Sizes ----------
     useEffect(() => {
         const el = trackRef.current
         if (!el) return
+        // offsetWidth/Height are the real layout size. getBoundingClientRect
+        // would be shrunk when the Framer canvas is zoomed out.
         const read = () => {
-            const r = el.getBoundingClientRect()
-            if (r.width > 0 && r.height > 0) setSize({ w: r.width, h: r.height })
+            const w = el.offsetWidth
+            const h = el.offsetHeight
+            if (w > 0 && h > 0) setSize((s) => (s.w === w && s.h === h ? s : { w, h }))
         }
         read()
         if (typeof ResizeObserver === "undefined") return
@@ -324,7 +381,7 @@ export default function CoverflowSlider(props: Props) {
     const goTo = (target: number) => {
         const track = trackRef.current
         const Lc = LRef.current
-        if (!track || isStatic) return
+        if (!track || isStatic || n === 0) return
         const i = clamp(Math.round(target), 0, n - 1)
         const to = i * Lc.step
         const from = track.scrollLeft
@@ -553,6 +610,47 @@ export default function CoverflowSlider(props: Props) {
             }}
         >
             <style>{css}</style>
+            {fromCms && (
+                // The connected Collection List renders here, hidden. Its
+                // images, texts and links are read into the cards.
+                <div
+                    ref={slotRef}
+                    aria-hidden="true"
+                    style={{
+                        position: "absolute",
+                        left: 0,
+                        top: 0,
+                        width: "100%",
+                        height: 0,
+                        overflow: "hidden",
+                        visibility: "hidden",
+                        pointerEvents: "none",
+                    }}
+                >
+                    {cmsSlot}
+                </div>
+            )}
+            {fromCms && n === 0 && onCanvas && (
+                <div
+                    style={{
+                        position: "absolute",
+                        inset: 0,
+                        zIndex: 2,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        padding: 24,
+                        textAlign: "center",
+                        color: uiColor,
+                        opacity: 0.7,
+                        fontSize: 14,
+                        lineHeight: 1.5,
+                    }}
+                >
+                    Collection List connected, but no images found yet. Add an Image inside its item and
+                    connect it to your CMS image field.
+                </div>
+            )}
             <div
                 ref={trackRef}
                 className="cf-track"
@@ -806,6 +904,36 @@ export default function CoverflowSlider(props: Props) {
     )
 }
 
+// Reads the cards out of the rendered Collection List: one card per item.
+// Image = the first image in the item, Caption = its text, Link = its link.
+function readCmsItems(root: HTMLElement): Item[] {
+    const imgs = Array.from(root.querySelectorAll("img"))
+    if (!imgs.length) return []
+    let groups: Element[]
+    if (imgs.length === 1) groups = [root]
+    else {
+        // The smallest box holding every image is the list; its children are the items.
+        let box: Element = imgs[0].parentElement || root
+        while (box !== root && !imgs.every((im) => box.contains(im))) box = box.parentElement || root
+        groups = Array.from(box.children).filter((c) => c.tagName === "IMG" || c.querySelector("img"))
+        if (groups.length < 2) groups = imgs
+    }
+    const out: Item[] = []
+    groups.forEach((g) => {
+        const im = (g.tagName === "IMG" ? g : g.querySelector("img")) as HTMLImageElement | null
+        if (!im || !im.getAttribute("src")) return
+        const up = g.closest("a")
+        const a = (up && root.contains(up) ? up : g.querySelector("a")) as HTMLAnchorElement | null
+        const title = g.tagName === "IMG" ? "" : (g.textContent || "").replace(/\s+/g, " ").trim()
+        out.push({
+            image: { src: im.src, srcSet: im.getAttribute("srcset") || undefined, alt: im.getAttribute("alt") || "" },
+            title,
+            link: a && a.getAttribute("href") ? a.href : undefined,
+        })
+    })
+    return out
+}
+
 // A card picture. It fades in once loaded, which also makes every browser
 // redraw a tilted card as soon as its picture arrives.
 function CardImage(p: { img: ImageValue; alt: string; filter: string; isStatic: boolean; flip: boolean; h: number }) {
@@ -871,10 +999,18 @@ function ArrowButton(p: { dir: "left" | "right"; color: string; disabled: boolea
 }
 
 addPropertyControls(CoverflowSlider, {
+    cms: {
+        type: ControlType.Array,
+        title: "CMS",
+        maxCount: 1,
+        control: { type: ControlType.ComponentInstance },
+        description: "Optional. Connect a Collection List to use CMS images (Image + optional Text and Link in its item).",
+    },
     items: {
         type: ControlType.Array,
         title: "Cards",
         maxCount: 30,
+        hidden: (p: Props) => Array.isArray(p.cms) && p.cms.length > 0,
         control: {
             type: ControlType.Object,
             controls: {
