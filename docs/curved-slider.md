@@ -4,7 +4,7 @@ A 3D curved image slider. Cards sit on the inside of a cylinder: the middle card
 
 ![Demo](media/curved-slider.gif)
 
-**Live demo:** [cycloto.com/components](https://cycloto.com/components)
+**Live demo:** [cycloto.com/components/3d-curved-carousel](https://cycloto.com/components/3d-curved-carousel)
 
 ## Install
 

@@ -15,7 +15,7 @@
 </style>
 </head>
 <body>
-<nav><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#floating-hero">Floating Hero</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a></nav>
+<nav><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#floating-hero">Floating Hero</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a></nav>
 <section id="blur-scroll-text">
 <header><h2>Blur Scroll Text</h2><code>&lt;blur-scroll-text&gt;</code></header>
 <!-- Blur Scroll Text by Cycloto · https://cycloto.com -->
@@ -161,6 +161,49 @@
   <img src="https://images.unsplash.com/photo-1778395497150-2c5920894162?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85&w=1200" alt="Model in cap and varsity jacket" data-title="Varsity">
   <img src="https://images.unsplash.com/photo-1559227514-606d502a6c26?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85&w=1200" alt="Man with hands behind his head" data-title="Ease">
 </depth-carousel>
+</section>
+<section id="edge-blur-carousel">
+<header><h2>Edge Blur Carousel</h2><code>&lt;edge-blur-carousel&gt;</code></header>
+<!-- Edge Blur Carousel by Cycloto · https://cycloto.com -->
+<!-- An endless sliding row of images. The middle one is sharp; near the edges the pictures melt like liquid with blur and rainbow streaks. -->
+<!-- Images: replace the src="..." links and the alt text. Add or remove <img> lines freely (up to 30). -->
+<!-- All settings are optional — delete any line to use its default. See the HOW-TO file for what each one does. -->
+<style>edge-blur-carousel:not(:defined){display:block;height:100vh;min-height:200px;background:#0F1013}edge-blur-carousel:not(:defined) *{display:none}</style>
+<edge-blur-carousel
+  height="100vh"
+  background="#0F1013"
+  images-shown="3"
+  phone-images-shown="1.4"
+  phone-breakpoint="810"
+  gap="48"
+  card-ratio="0.78"
+  max-card-height="74"
+  radius="18"
+  edge-blur="18"
+  edge-stretch="60"
+  liquid-smear="85"
+  rainbow-edge="57"
+  liquid-motion="25"
+  side-fade="0"
+  reflection="false"
+  autoplay="true"
+  pause="2.2"
+  slide-time="1.1"
+  direction="left"
+  hover-pause="false"
+  drag="true"
+  arrows="false"
+  dots="false"
+  ui-color="#FFFFFF"
+  label="Image carousel"
+>
+  <img src="https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=900&q=80&auto=format&fit=crop" alt="Pink and teal liquid paint swirl">
+  <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=900&q=80&auto=format&fit=crop" alt="White vintage road bike against a dark wall">
+  <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=900&q=80&auto=format&fit=crop" alt="Soft violet and blue abstract wave">
+  <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=80&auto=format&fit=crop" alt="Black sports car driving at dusk">
+  <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=900&q=80&auto=format&fit=crop" alt="Group of road cyclists racing">
+  <img src="https://images.unsplash.com/photo-1494905998402-395d579af36f?w=900&q=80&auto=format&fit=crop" alt="Black muscle car in warm sunset light">
+</edge-blur-carousel>
 </section>
 <section id="floating-hero">
 <header><h2>Floating Hero</h2><code>&lt;floating-hero&gt;</code></header>

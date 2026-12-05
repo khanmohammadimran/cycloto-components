@@ -4,7 +4,7 @@ A pinned, full-screen hero: photos drift gently and fly outward in depth as you 
 
 ![Demo](media/floating-hero.gif)
 
-**Live demo:** [cycloto.com/components](https://cycloto.com/components)
+**Live demo:** [cycloto.com/components/floating-image](https://cycloto.com/components/floating-image)
 
 ## Install
 

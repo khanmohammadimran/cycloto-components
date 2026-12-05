@@ -4,7 +4,7 @@ A 3D spiral of curved image cards that turns as you scroll. Each card leans with
 
 ![Demo](media/helix-scroll-gallery.gif)
 
-**Live demo:** [cycloto.com/components](https://cycloto.com/components)
+**Live demo:** [cycloto.com/components/helix-scroll-gallery](https://cycloto.com/components/helix-scroll-gallery)
 
 ## Install
 

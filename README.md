@@ -28,25 +28,26 @@ One `<script>` tag, no dependencies. Works in plain HTML, React, Vue, Svelte, We
 </tr>
 <tr>
 <td width="50%" align="center"><a href="docs/scroll-gradient-reveal.md"><img src="docs/media/scroll-gradient-reveal.gif" alt="Scroll Gradient Reveal demo"></a><br><b>Scroll Gradient Reveal</b></td>
-<td width="50%" align="center"><a href="#components"><b>+ 4 more components below →</b></a></td>
+<td width="50%" align="center"><a href="#components"><b>+ 5 more components below →</b></a></td>
 </tr>
 </table>
 
 ## Components
 
-| Component | Tag | What it does |
-|---|---|---|
-| [3D Curved Carousel](docs/curved-slider.md) | `<curved-slider>` | Animated 3D carousel with depth |
-| [3D Curved Gallery](docs/curved-gallery.md) | `<curved-gallery>` | Drag through a curved 3D wall of images |
-| [3D Coverflow Slider](docs/coverflow-slider.md) | `<coverflow-slider>` | Middle card faces you, side cards turn away in 3D |
-| [Depth Carousel](docs/depth-carousel.md) | `<depth-carousel>` | Horizontal or vertical 3D depth carousel |
-| [Helix Scroll Gallery](docs/helix-scroll-gallery.md) | `<helix-scroll-gallery>` | Scroll to spin a 3D spiral of images |
-| [Stack Spread Gallery](docs/stack-spread-gallery.md) | `<stack-spread-gallery>` | A messy pile of cards that fans out into a spread |
-| [Sticky Parallax Slider](docs/sticky-parallax-slider.md) | `<sticky-parallax-slider>` | Pinned row of cards that slides sideways with parallax photos |
-| [Floating Image Hero](docs/floating-hero.md) | `<floating-hero>` | Images float in 3D around a rolling headline |
-| [Scroll Gradient Reveal](docs/scroll-gradient-reveal.md) | `<scroll-gradient-reveal>` | A glowing gradient rises as you scroll |
-| [Blur Scroll Text](docs/blur-scroll-text.md) | `<blur-scroll-text>` | A paragraph comes into focus word by word as you scroll |
-| [Image Mouse Trail](docs/image-mouse-trail.md) | `<image-mouse-trail>` | Photos pop in along the cursor path, then blur away |
+| Component | Tag | What it does | Live demo |
+|---|---|---|---|
+| [3D Curved Carousel](docs/curved-slider.md) | `<curved-slider>` | Animated 3D carousel with depth | [View](https://cycloto.com/components/3d-curved-carousel) |
+| [3D Curved Gallery](docs/curved-gallery.md) | `<curved-gallery>` | Drag through a curved 3D wall of images | [View](https://cycloto.com/components/3d-curved-gallery) |
+| [3D Coverflow Slider](docs/coverflow-slider.md) | `<coverflow-slider>` | Middle card faces you, side cards turn away in 3D | Coming soon |
+| [Depth Carousel](docs/depth-carousel.md) | `<depth-carousel>` | Horizontal or vertical 3D depth carousel | [View](https://cycloto.com/components/depth-carousel) |
+| [Edge Blur Carousel](docs/edge-blur-carousel.md) | `<edge-blur-carousel>` | Sharp in the middle, images melt into blur and rainbow at the edges | [View](https://cycloto.com/components/edge-blur-carousel) |
+| [Helix Scroll Gallery](docs/helix-scroll-gallery.md) | `<helix-scroll-gallery>` | Scroll to spin a 3D spiral of images | [View](https://cycloto.com/components/helix-scroll-gallery) |
+| [Stack Spread Gallery](docs/stack-spread-gallery.md) | `<stack-spread-gallery>` | A messy pile of cards that fans out into a spread | [View](https://cycloto.com/components/stack-spread-gallery) |
+| [Sticky Parallax Slider](docs/sticky-parallax-slider.md) | `<sticky-parallax-slider>` | Pinned row of cards that slides sideways with parallax photos | Coming soon |
+| [Floating Image Hero](docs/floating-hero.md) | `<floating-hero>` | Images float in 3D around a rolling headline | [View](https://cycloto.com/components/floating-image) |
+| [Scroll Gradient Reveal](docs/scroll-gradient-reveal.md) | `<scroll-gradient-reveal>` | A glowing gradient rises as you scroll | [View](https://cycloto.com/components/scroll-gradient-reveal) |
+| [Blur Scroll Text](docs/blur-scroll-text.md) | `<blur-scroll-text>` | A paragraph comes into focus word by word as you scroll | Coming soon |
+| [Image Mouse Trail](docs/image-mouse-trail.md) | `<image-mouse-trail>` | Photos pop in along the cursor path, then blur away | Coming soon |
 
 Each component's page has a copy-paste example and every setting.
 

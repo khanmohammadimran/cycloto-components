@@ -4,7 +4,7 @@ An infinite 3D image carousel with perspective folding, edge blur, floor reflect
 
 ![Demo](media/depth-carousel.gif)
 
-**Live demo:** [cycloto.com/components](https://cycloto.com/components)
+**Live demo:** [cycloto.com/components/depth-carousel](https://cycloto.com/components/depth-carousel)
 
 ## Install
 

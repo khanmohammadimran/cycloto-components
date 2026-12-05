@@ -4,7 +4,7 @@ Image cards grow in one by one on a messy pile, then fan out into a tilted, skew
 
 ![Demo](media/stack-spread-gallery.gif)
 
-**Live demo:** [cycloto.com/components](https://cycloto.com/components)
+**Live demo:** [cycloto.com/components/stack-spread-gallery](https://cycloto.com/components/stack-spread-gallery)
 
 ## Install
 

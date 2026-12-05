@@ -9,6 +9,7 @@ declare global {
         "curved-gallery": HTMLElement
         "curved-slider": HTMLElement
         "depth-carousel": HTMLElement
+        "edge-blur-carousel": HTMLElement
         "floating-hero": HTMLElement
         "helix-scroll-gallery": HTMLElement
         "image-mouse-trail": HTMLElement

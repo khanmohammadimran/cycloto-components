@@ -6,6 +6,7 @@ Native Framer versions with property controls (colours, sizes, speeds and images
 |---|---|
 | `BlurScrollText.tsx` | Blur Scroll Text |
 | `CoverflowSlider.tsx` | 3D Coverflow Slider |
+| `EdgeBlurCarousel.tsx` | Edge Blur Carousel |
 | `ImageMouseTrail.tsx` | Image Mouse Trail |
 | `StackSpreadGallery.tsx` | Stack Spread Gallery |
 | `StickyParallaxSlider.tsx` | Sticky Parallax Slider |

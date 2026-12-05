@@ -4,7 +4,7 @@ A 3D curved "corridor" image gallery. Cards stand on a curved wall shaped like a
 
 ![Demo](media/curved-gallery.gif)
 
-**Live demo:** [cycloto.com/components](https://cycloto.com/components)
+**Live demo:** [cycloto.com/components/3d-curved-gallery](https://cycloto.com/components/3d-curved-gallery)
 
 ## Install
 

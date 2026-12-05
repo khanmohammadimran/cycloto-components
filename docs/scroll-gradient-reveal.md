@@ -4,7 +4,7 @@ A scroll-driven "rising hill" gradient. The section starts as one calm solid col
 
 ![Demo](media/scroll-gradient-reveal.gif)
 
-**Live demo:** [cycloto.com/components](https://cycloto.com/components)
+**Live demo:** [cycloto.com/components/scroll-gradient-reveal](https://cycloto.com/components/scroll-gradient-reveal)
 
 ## Install
 

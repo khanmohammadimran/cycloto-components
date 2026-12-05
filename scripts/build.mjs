@@ -70,6 +70,19 @@ ${sections}
 // docs/<name>.md: description from the file header, settings table from the
 // NUM / STR / TEXT / BOOL objects at the top of each component
 mkdirSync(join(root, "docs"), { recursive: true })
+// Each component's own page on cycloto.com (file name → page address).
+// Components not on the website yet link to the components list instead.
+const PAGES = {
+    "curved-slider": "3d-curved-carousel",
+    "curved-gallery": "3d-curved-gallery",
+    "depth-carousel": "depth-carousel",
+    "edge-blur-carousel": "edge-blur-carousel",
+    "floating-hero": "floating-image",
+    "helix-scroll-gallery": "helix-scroll-gallery",
+    "scroll-gradient-reveal": "scroll-gradient-reveal",
+    "stack-spread-gallery": "stack-spread-gallery"
+}
+const demoUrl = (n) => "https://cycloto.com/components" + (PAGES[n] ? "/" + PAGES[n] : "")
 const KIND = { NUM: "number", STR: "text", TEXT: "text", BOOL: "true / false" }
 for (const n of names) {
     const code = readFileSync(join(src, n + ".js"), "utf8")
@@ -94,7 +107,7 @@ for (const n of names) {
         `# ${heading.replace(/ — by Cycloto.*/, "")}\n\n${header.join(" ").replace(/\s+/g, " ")}\n\n` +
             // A demo GIF in docs/media/<name>.gif shows at the top of the page
             (existsSync(join(root, "docs", "media", n + ".gif")) ? `![Demo](media/${n}.gif)\n\n` : "") +
-            `**Live demo:** [cycloto.com/components](https://cycloto.com/components)\n\n` +
+            `**Live demo:** [${demoUrl(n).replace("https://", "")}](${demoUrl(n)})\n\n` +
             `## Install\n\n\`\`\`html\n<script src="https://cdn.jsdelivr.net/npm/cycloto/dist/${n}.min.js"></script>\n\`\`\`\n\n` +
             `or with npm: \`npm i cycloto\` then \`import "cycloto/${n}"\`\n\n` +
             `## Example\n\n\`\`\`html\n${example.trim()}\n\`\`\`\n\n` +
