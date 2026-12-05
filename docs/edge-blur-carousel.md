@@ -18,7 +18,7 @@ or with npm: `npm i cycloto` then `import "cycloto/edge-blur-carousel"`
 <!-- Edge Blur Carousel by Cycloto · https://cycloto.com -->
 <!-- An endless sliding row of images. The middle one is sharp; near the edges the pictures melt like liquid with blur and rainbow streaks. -->
 <!-- Images: replace the src="..." links and the alt text. Add or remove <img> lines freely (up to 30). -->
-<!-- All settings are optional — delete any line to use its default. See the HOW-TO file for what each one does. -->
+<!-- All settings are optional — delete any line to use its default. -->
 <style>edge-blur-carousel:not(:defined){display:block;height:100vh;min-height:200px;background:#0F1013}edge-blur-carousel:not(:defined) *{display:none}</style>
 <edge-blur-carousel
   height="100vh"

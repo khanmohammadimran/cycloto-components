@@ -18,7 +18,7 @@ or with npm: `npm i cycloto` then `import "cycloto/coverflow-slider"`
 <!-- 3D Coverflow Slider by Cycloto · https://cycloto.com -->
 <!-- Scroll through image cards: the middle one faces you, the side ones turn away in 3D and fade to grey. -->
 <!-- Images: replace src="..." (link), alt="..." (description), data-title="..." (caption) and data-link="..." (optional page to open). Add or remove <img> lines freely. -->
-<!-- All settings are optional — delete any line to use its default. See the HOW-TO file for what each one does. -->
+<!-- All settings are optional — delete any line to use its default. -->
 <style>coverflow-slider:not(:defined){display:block;height:640px;min-height:240px;background:#0F1013}coverflow-slider:not(:defined) *{display:none}</style>
 <coverflow-slider
   height="640"
