@@ -47,7 +47,7 @@ One `<script>` tag, no dependencies. Works in plain HTML, React, Vue, Svelte, We
 | [Floating Image Hero](docs/floating-hero.md) | `<floating-hero>` | Images float in 3D around a rolling headline | [View](https://cycloto.com/components/floating-image) |
 | [Scroll Gradient Reveal](docs/scroll-gradient-reveal.md) | `<scroll-gradient-reveal>` | A glowing gradient rises as you scroll | [View](https://cycloto.com/components/scroll-gradient-reveal) |
 | [Blur Scroll Text](docs/blur-scroll-text.md) | `<blur-scroll-text>` | A paragraph comes into focus word by word as you scroll | Coming soon |
-| [Image Mouse Trail](docs/image-mouse-trail.md) | `<image-mouse-trail>` | Photos pop in along the cursor path, then blur away | Coming soon |
+| [Image Mouse Trail](docs/image-mouse-trail.md) | `<image-mouse-trail>` | Photos pop in along the cursor path, then blur away | [View](https://cycloto.com/components/photo-trail) |
 
 Each component's page has a copy-paste example and every setting.
 

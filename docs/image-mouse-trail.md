@@ -2,7 +2,7 @@
 
 A purely decorative effect: photo cards pop in along the cursor's path, then blur and fade away. On phones and tablets (no hover) it plays by itself and follows the finger, or it can be turned off. It never blocks clicks or scrolling: put it over a hero section and everything underneath still works. Works on any website: Webflow, WordPress, Shopify, Squarespace, Framer or plain HTML. No libraries needed. Accessibility: the whole effect is hidden from screen readers (aria-hidden, empty alt text) and carries no content. It switches off when the visitor has "Reduce motion" turned on, and reacts if they change it while the page is open. Set follow-pointer="false" to stop listening to page-wide mouse and touch movement; the trail then plays by itself.
 
-**Live demo:** [cycloto.com/components](https://cycloto.com/components)
+**Live demo:** [cycloto.com/components/photo-trail](https://cycloto.com/components/photo-trail)
 
 ## Add it to your website
 

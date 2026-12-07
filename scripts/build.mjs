@@ -80,7 +80,8 @@ const PAGES = {
     "floating-hero": "floating-image",
     "helix-scroll-gallery": "helix-scroll-gallery",
     "scroll-gradient-reveal": "scroll-gradient-reveal",
-    "stack-spread-gallery": "stack-spread-gallery"
+    "stack-spread-gallery": "stack-spread-gallery",
+    "image-mouse-trail": "photo-trail"
 }
 const demoUrl = (n) => "https://cycloto.com/components" + (PAGES[n] ? "/" + PAGES[n] : "")
 const KIND = { NUM: "number", STR: "text", TEXT: "text", BOOL: "true / false" }
