@@ -6,15 +6,9 @@ A 3D spiral of curved image cards that turns as you scroll. Each card leans with
 
 **Live demo:** [cycloto.com/components/helix-scroll-gallery](https://cycloto.com/components/helix-scroll-gallery)
 
-## Install
+## Add it to your website
 
-```html
-<script src="https://cdn.jsdelivr.net/npm/cycloto/dist/helix-scroll-gallery.min.js"></script>
-```
-
-or with npm: `npm i cycloto` then `import "cycloto/helix-scroll-gallery"`
-
-## Example
+**1. Copy the code** with the copy button in the top-right corner of the box below.
 
 ```html
 <!-- Helix Scroll Gallery by Cycloto · https://cycloto.com -->
@@ -52,7 +46,25 @@ or with npm: `npm i cycloto` then `import "cycloto/helix-scroll-gallery"`
   <img src="https://framerusercontent.com/images/kvMArpoKK1a4hOM8gr1441XPe3Q.jpg?scale-down-to=1024" alt="Road cyclists racing">
   <img src="https://framerusercontent.com/images/m1fqbKkmeMCUTqhlgIdGJPSv7w.jpg?scale-down-to=1024" alt="Loaded gravel bike at sunset">
 </helix-scroll-gallery>
+<script src="https://cdn.jsdelivr.net/npm/cycloto@0.1/dist/helix-scroll-gallery.min.js"></script>
 ```
+
+**2. Paste it into your platform:**
+
+| Platform | Where to paste |
+|---|---|
+| **Webflow** | Add panel (+) → **Code Embed** → paste → Save & Close → Publish |
+| **WordPress** | Edit the page → add a **Custom HTML** block → paste → Update. (WordPress.com needs the Business plan or higher for scripts.) |
+| **Shopify** | Online Store → Themes → Customize → Add section → **Custom Liquid** → paste → Save |
+| **Squarespace** | Edit the page → add a **Code** block → paste → Save |
+| **Wix** | Add (+) → Embed Code → **Embed HTML** → Code → paste → Update |
+| **Plain HTML** | Paste it where it should appear, inside `<body>` |
+
+**3. Make it yours:** swap the `src="..."` links for your own image links, and change any setting from the table below. Delete a setting line to use its default.
+
+### For developers
+
+`npm i cycloto` then `import "cycloto/helix-scroll-gallery"`, or load `https://cdn.jsdelivr.net/npm/cycloto@0.1/dist/helix-scroll-gallery.min.js`. Works in React, Vue, Svelte and anything else that renders HTML.
 
 ## Settings
 

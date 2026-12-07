@@ -6,15 +6,9 @@ A pinned, full-screen hero: photos drift gently and fly outward in depth as you 
 
 **Live demo:** [cycloto.com/components/floating-image](https://cycloto.com/components/floating-image)
 
-## Install
+## Add it to your website
 
-```html
-<script src="https://cdn.jsdelivr.net/npm/cycloto/dist/floating-hero.min.js"></script>
-```
-
-or with npm: `npm i cycloto` then `import "cycloto/floating-hero"`
-
-## Example
+**1. Copy the code** with the copy button in the top-right corner of the box below.
 
 ```html
 <!-- Floating Images Hero by Cycloto · https://cycloto.com -->
@@ -49,7 +43,25 @@ or with npm: `npm i cycloto` then `import "cycloto/floating-hero"`
   <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80" alt="Photo 10">
   <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=80" alt="Photo 11">
 </floating-hero>
+<script src="https://cdn.jsdelivr.net/npm/cycloto@0.1/dist/floating-hero.min.js"></script>
 ```
+
+**2. Paste it into your platform:**
+
+| Platform | Where to paste |
+|---|---|
+| **Webflow** | Add panel (+) → **Code Embed** → paste → Save & Close → Publish |
+| **WordPress** | Edit the page → add a **Custom HTML** block → paste → Update. (WordPress.com needs the Business plan or higher for scripts.) |
+| **Shopify** | Online Store → Themes → Customize → Add section → **Custom Liquid** → paste → Save |
+| **Squarespace** | Edit the page → add a **Code** block → paste → Save |
+| **Wix** | Add (+) → Embed Code → **Embed HTML** → Code → paste → Update |
+| **Plain HTML** | Paste it where it should appear, inside `<body>` |
+
+**3. Make it yours:** swap the `src="..."` links for your own image links, and change any setting from the table below. Delete a setting line to use its default.
+
+### For developers
+
+`npm i cycloto` then `import "cycloto/floating-hero"`, or load `https://cdn.jsdelivr.net/npm/cycloto@0.1/dist/floating-hero.min.js`. Works in React, Vue, Svelte and anything else that renders HTML.
 
 ## Settings
 

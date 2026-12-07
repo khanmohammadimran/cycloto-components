@@ -6,15 +6,9 @@ A 3D curved "corridor" image gallery. Cards stand on a curved wall shaped like a
 
 **Live demo:** [cycloto.com/components/3d-curved-gallery](https://cycloto.com/components/3d-curved-gallery)
 
-## Install
+## Add it to your website
 
-```html
-<script src="https://cdn.jsdelivr.net/npm/cycloto/dist/curved-gallery.min.js"></script>
-```
-
-or with npm: `npm i cycloto` then `import "cycloto/curved-gallery"`
-
-## Example
+**1. Copy the code** with the copy button in the top-right corner of the box below.
 
 ```html
 <!-- Curved Gallery by Cycloto · https://cycloto.com -->
@@ -42,7 +36,25 @@ or with npm: `npm i cycloto` then `import "cycloto/curved-gallery"`
   <img src="https://picsum.photos/id/1074/600/700" alt="Gallery image 7">
   <img src="https://picsum.photos/id/1084/600/700" alt="Gallery image 8">
 </curved-gallery>
+<script src="https://cdn.jsdelivr.net/npm/cycloto@0.1/dist/curved-gallery.min.js"></script>
 ```
+
+**2. Paste it into your platform:**
+
+| Platform | Where to paste |
+|---|---|
+| **Webflow** | Add panel (+) → **Code Embed** → paste → Save & Close → Publish |
+| **WordPress** | Edit the page → add a **Custom HTML** block → paste → Update. (WordPress.com needs the Business plan or higher for scripts.) |
+| **Shopify** | Online Store → Themes → Customize → Add section → **Custom Liquid** → paste → Save |
+| **Squarespace** | Edit the page → add a **Code** block → paste → Save |
+| **Wix** | Add (+) → Embed Code → **Embed HTML** → Code → paste → Update |
+| **Plain HTML** | Paste it where it should appear, inside `<body>` |
+
+**3. Make it yours:** swap the `src="..."` links for your own image links, and change any setting from the table below. Delete a setting line to use its default.
+
+### For developers
+
+`npm i cycloto` then `import "cycloto/curved-gallery"`, or load `https://cdn.jsdelivr.net/npm/cycloto@0.1/dist/curved-gallery.min.js`. Works in React, Vue, Svelte and anything else that renders HTML.
 
 ## Settings
 

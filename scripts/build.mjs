@@ -108,9 +108,21 @@ for (const n of names) {
             // A demo GIF in docs/media/<name>.gif shows at the top of the page
             (existsSync(join(root, "docs", "media", n + ".gif")) ? `![Demo](media/${n}.gif)\n\n` : "") +
             `**Live demo:** [${demoUrl(n).replace("https://", "")}](${demoUrl(n)})\n\n` +
-            `## Install\n\n\`\`\`html\n<script src="https://cdn.jsdelivr.net/npm/cycloto/dist/${n}.min.js"></script>\n\`\`\`\n\n` +
-            `or with npm: \`npm i cycloto\` then \`import "cycloto/${n}"\`\n\n` +
-            `## Example\n\n\`\`\`html\n${example.trim()}\n\`\`\`\n\n` +
+            // Quick guide for site-builder users (linked from the website's
+            // "Using Webflow, WordPress or Shopify?" line): one code box to copy, then steps
+            `## Add it to your website\n\n` +
+            `**1. Copy the code** with the copy button in the top-right corner of the box below.\n\n` +
+            `\`\`\`html\n${example.trim()}\n<script src="https://cdn.jsdelivr.net/npm/cycloto@0.1/dist/${n}.min.js"></script>\n\`\`\`\n\n` +
+            `**2. Paste it into your platform:**\n\n` +
+            `| Platform | Where to paste |\n|---|---|\n` +
+            `| **Webflow** | Add panel (+) → **Code Embed** → paste → Save & Close → Publish |\n` +
+            `| **WordPress** | Edit the page → add a **Custom HTML** block → paste → Update. (WordPress.com needs the Business plan or higher for scripts.) |\n` +
+            `| **Shopify** | Online Store → Themes → Customize → Add section → **Custom Liquid** → paste → Save |\n` +
+            `| **Squarespace** | Edit the page → add a **Code** block → paste → Save |\n` +
+            `| **Wix** | Add (+) → Embed Code → **Embed HTML** → Code → paste → Update |\n` +
+            `| **Plain HTML** | Paste it where it should appear, inside \`<body>\` |\n\n` +
+            `**3. Make it yours:** swap the \`src="..."\` links for your own image links, and change any setting from the table below. Delete a setting line to use its default.\n\n` +
+            `### For developers\n\n\`npm i cycloto\` then \`import "cycloto/${n}"\`, or load \`https://cdn.jsdelivr.net/npm/cycloto@0.1/dist/${n}.min.js\`. Works in React, Vue, Svelte and anything else that renders HTML.\n\n` +
             `## Settings\n\nAll settings are optional HTML attributes.\n\n| Attribute | Type | Default | What it does |\n|---|---|---|---|\n${rows.join("\n")}\n`
     )
 }

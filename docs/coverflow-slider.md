@@ -4,15 +4,9 @@ A row of image cards you scroll through like flipping records: the card in the m
 
 **Live demo:** [cycloto.com/components](https://cycloto.com/components)
 
-## Install
+## Add it to your website
 
-```html
-<script src="https://cdn.jsdelivr.net/npm/cycloto/dist/coverflow-slider.min.js"></script>
-```
-
-or with npm: `npm i cycloto` then `import "cycloto/coverflow-slider"`
-
-## Example
+**1. Copy the code** with the copy button in the top-right corner of the box below.
 
 ```html
 <!-- 3D Coverflow Slider by Cycloto · https://cycloto.com -->
@@ -55,7 +49,25 @@ or with npm: `npm i cycloto` then `import "cycloto/coverflow-slider"`
   <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=900&q=80&auto=format&fit=crop" alt="Group of road cyclists racing" data-title="The Peloton" data-link="">
   <img src="https://images.unsplash.com/photo-1494905998402-395d579af36f?w=900&q=80&auto=format&fit=crop" alt="Black muscle car in warm sunset light" data-title="Golden Hour" data-link="">
 </coverflow-slider>
+<script src="https://cdn.jsdelivr.net/npm/cycloto@0.1/dist/coverflow-slider.min.js"></script>
 ```
+
+**2. Paste it into your platform:**
+
+| Platform | Where to paste |
+|---|---|
+| **Webflow** | Add panel (+) → **Code Embed** → paste → Save & Close → Publish |
+| **WordPress** | Edit the page → add a **Custom HTML** block → paste → Update. (WordPress.com needs the Business plan or higher for scripts.) |
+| **Shopify** | Online Store → Themes → Customize → Add section → **Custom Liquid** → paste → Save |
+| **Squarespace** | Edit the page → add a **Code** block → paste → Save |
+| **Wix** | Add (+) → Embed Code → **Embed HTML** → Code → paste → Update |
+| **Plain HTML** | Paste it where it should appear, inside `<body>` |
+
+**3. Make it yours:** swap the `src="..."` links for your own image links, and change any setting from the table below. Delete a setting line to use its default.
+
+### For developers
+
+`npm i cycloto` then `import "cycloto/coverflow-slider"`, or load `https://cdn.jsdelivr.net/npm/cycloto@0.1/dist/coverflow-slider.min.js`. Works in React, Vue, Svelte and anything else that renders HTML.
 
 ## Settings
 

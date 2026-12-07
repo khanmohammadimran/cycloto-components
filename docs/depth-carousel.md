@@ -6,15 +6,9 @@ An infinite 3D image carousel with perspective folding, edge blur, floor reflect
 
 **Live demo:** [cycloto.com/components/depth-carousel](https://cycloto.com/components/depth-carousel)
 
-## Install
+## Add it to your website
 
-```html
-<script src="https://cdn.jsdelivr.net/npm/cycloto/dist/depth-carousel.min.js"></script>
-```
-
-or with npm: `npm i cycloto` then `import "cycloto/depth-carousel"`
-
-## Example
+**1. Copy the code** with the copy button in the top-right corner of the box below.
 
 ```html
 <!-- Depth Carousel by Cycloto · https://cycloto.com -->
@@ -44,7 +38,25 @@ or with npm: `npm i cycloto` then `import "cycloto/depth-carousel"`
   <img src="https://images.unsplash.com/photo-1778395497150-2c5920894162?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85&w=1200" alt="Model in cap and varsity jacket" data-title="Varsity">
   <img src="https://images.unsplash.com/photo-1559227514-606d502a6c26?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85&w=1200" alt="Man with hands behind his head" data-title="Ease">
 </depth-carousel>
+<script src="https://cdn.jsdelivr.net/npm/cycloto@0.1/dist/depth-carousel.min.js"></script>
 ```
+
+**2. Paste it into your platform:**
+
+| Platform | Where to paste |
+|---|---|
+| **Webflow** | Add panel (+) → **Code Embed** → paste → Save & Close → Publish |
+| **WordPress** | Edit the page → add a **Custom HTML** block → paste → Update. (WordPress.com needs the Business plan or higher for scripts.) |
+| **Shopify** | Online Store → Themes → Customize → Add section → **Custom Liquid** → paste → Save |
+| **Squarespace** | Edit the page → add a **Code** block → paste → Save |
+| **Wix** | Add (+) → Embed Code → **Embed HTML** → Code → paste → Update |
+| **Plain HTML** | Paste it where it should appear, inside `<body>` |
+
+**3. Make it yours:** swap the `src="..."` links for your own image links, and change any setting from the table below. Delete a setting line to use its default.
+
+### For developers
+
+`npm i cycloto` then `import "cycloto/depth-carousel"`, or load `https://cdn.jsdelivr.net/npm/cycloto@0.1/dist/depth-carousel.min.js`. Works in React, Vue, Svelte and anything else that renders HTML.
 
 ## Settings
 
