@@ -1,13 +1,20 @@
 /*!
  * Image Mouse Trail — by Cycloto · https://cycloto.com
- * Version 1.0 · Dec 2026
+ * Version 1.1 · Dec 2026
  *
- * Photo cards pop in along the cursor's path, then blur and fade away.
+ * A purely decorative effect: photo cards pop in along the cursor's path,
+ * then blur and fade away.
  * On phones and tablets (no hover) it plays by itself and follows the
  * finger, or it can be turned off. It never blocks clicks or scrolling:
  * put it over a hero section and everything underneath still works.
  * Works on any website: Webflow, WordPress, Shopify, Squarespace, Framer
  * or plain HTML. No libraries needed.
+ *
+ * Accessibility: the whole effect is hidden from screen readers
+ * (aria-hidden, empty alt text) and carries no content. It switches off
+ * when the visitor has "Reduce motion" turned on, and reacts if they change
+ * it while the page is open. Set follow-pointer="false" to stop listening
+ * to page-wide mouse and touch movement; the trail then plays by itself.
  *
  * License: MIT · https://github.com/khanmohammadimran/cycloto-components
  */
@@ -36,6 +43,9 @@
         "touch-mode": "auto", // phones and tablets: "auto" (auto-play + finger), "finger" or "off"
         "height": "500px", // any CSS height, e.g. "100%" when placed over a section
     }
+    var BOOL = {
+        "follow-pointer": true, // false = no page-wide mouse/touch tracking; the trail plays by itself instead
+    }
 
     var SMALL_SCREEN = 810
 
@@ -58,19 +68,22 @@
         ".card img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}"
 
     var HOVER_QUERY = "(hover: hover) and (pointer: fine)"
+    var MOTION_QUERY = "(prefers-reduced-motion: reduce)"
+    // Very old browsers have no matchMedia: assume a mouse and normal motion
+    var HAS_MQ = typeof window.matchMedia === "function"
 
     function canHover() {
-        try {
-            return window.matchMedia(HOVER_QUERY).matches
-        } catch (e) {
-            return true
-        }
+        return HAS_MQ ? window.matchMedia(HOVER_QUERY).matches : true
+    }
+
+    function reducedMotion() {
+        return HAS_MQ ? window.matchMedia(MOTION_QUERY).matches : false
     }
 
     // ---------- The element ----------
     class ImageMouseTrail extends HTMLElement {
         static get observedAttributes() {
-            return Object.keys(NUM).concat(Object.keys(STR))
+            return Object.keys(NUM).concat(Object.keys(STR), Object.keys(BOOL))
         }
 
         readConfig() {
@@ -82,6 +95,10 @@
             for (k in STR) {
                 v = this.getAttribute(k)
                 c[k] = v != null && v.trim() !== "" ? v.trim() : STR[k]
+            }
+            for (k in BOOL) {
+                v = this.getAttribute(k)
+                c[k] = v == null ? BOOL[k] : v !== "false" && v !== "0" && v !== "no" && v !== "off"
             }
             this.c = c
         }
@@ -101,28 +118,31 @@
             if (!this._root) {
                 this.readConfig()
                 this.setAttribute("aria-hidden", "true")
+                this.setAttribute("role", "presentation")
                 this._root = this.attachShadow({ mode: "open" })
                 this._root.innerHTML = "<style>" + CSS + '</style><div class="stage" part="stage"></div>'
                 this.stage = this._root.querySelector(".stage")
             }
             this.style.height = this.c.height
             var self = this
-            // Follow device changes (e.g. a tablet with a mouse plugged in)
-            try {
-                this.mq = window.matchMedia(HOVER_QUERY)
-                this._onDevice = function () {
-                    self.start()
-                }
-                if (this.mq.addEventListener) this.mq.addEventListener("change", this._onDevice)
-            } catch (e) {
-                this.mq = null
+            // Restart when the device (a tablet with a mouse plugged in) or the
+            // visitor's "Reduce motion" setting changes
+            this._onDevice = function () {
+                self.start()
             }
+            this.mqs = HAS_MQ ? [window.matchMedia(HOVER_QUERY), window.matchMedia(MOTION_QUERY)] : []
+            this.mqs.forEach(function (mq) {
+                if (mq.addEventListener) mq.addEventListener("change", self._onDevice)
+            })
             this.start()
         }
 
         disconnectedCallback() {
             this.stop()
-            if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener("change", this._onDevice)
+            var self = this
+            ;(this.mqs || []).forEach(function (mq) {
+                if (mq.removeEventListener) mq.removeEventListener("change", self._onDevice)
+            })
         }
 
         attributeChangedCallback() {
@@ -147,10 +167,11 @@
             this.stop()
             var c = this.c
             var self = this
-            try {
-                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-            } catch (e) {}
-            var mode = canHover() ? "mouse" : c["touch-mode"]
+            if (reducedMotion()) return
+            // follow-pointer="false": never listen to the page, only auto-play
+            var mode = !c["follow-pointer"]
+                ? canHover() || c["touch-mode"] !== "off" ? "auto-only" : "off"
+                : canHover() ? "mouse" : c["touch-mode"]
             if (mode === "off") return
 
             var list = this.readImages()
@@ -271,7 +292,7 @@
                 cleanups.push(function () {
                     window.removeEventListener("pointermove", onMove)
                 })
-            } else {
+            } else if (mode !== "auto-only") {
                 // Finger: touchmove keeps firing while the page scrolls, so scrolling is never blocked
                 var onTouchStart = function (e) {
                     last = null
@@ -292,7 +313,7 @@
                 })
             }
 
-            if (mode === "auto") {
+            if (mode === "auto" || mode === "auto-only") {
                 // Auto-play: an invisible point wanders a looping path; pauses off screen and while a finger is active
                 var visible = true
                 var raf = 0

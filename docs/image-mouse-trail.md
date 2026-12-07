@@ -1,6 +1,6 @@
 # Image Mouse Trail
 
-Photo cards pop in along the cursor's path, then blur and fade away. On phones and tablets (no hover) it plays by itself and follows the finger, or it can be turned off. It never blocks clicks or scrolling: put it over a hero section and everything underneath still works. Works on any website: Webflow, WordPress, Shopify, Squarespace, Framer or plain HTML. No libraries needed.
+A purely decorative effect: photo cards pop in along the cursor's path, then blur and fade away. On phones and tablets (no hover) it plays by itself and follows the finger, or it can be turned off. It never blocks clicks or scrolling: put it over a hero section and everything underneath still works. Works on any website: Webflow, WordPress, Shopify, Squarespace, Framer or plain HTML. No libraries needed. Accessibility: the whole effect is hidden from screen readers (aria-hidden, empty alt text) and carries no content. It switches off when the visitor has "Reduce motion" turned on, and reacts if they change it while the page is open. Set follow-pointer="false" to stop listening to page-wide mouse and touch movement; the trail then plays by itself.
 
 **Live demo:** [cycloto.com/components](https://cycloto.com/components)
 
@@ -29,6 +29,7 @@ or with npm: `npm i cycloto` then `import "cycloto/image-mouse-trail"`
   blur="12"
   radius="2"
   touch-mode="auto"
+  follow-pointer="true"
 >
   <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500&h=600&fit=crop&q=80&auto=format" alt="">
   <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=500&h=600&fit=crop&q=80&auto=format" alt="">
@@ -60,3 +61,4 @@ All settings are optional HTML attributes.
 | `small-screens` | number | `70` | %, card size when the trail is narrower than 810px |
 | `touch-mode` | text | `"auto"` | phones and tablets: "auto" (auto-play + finger), "finger" or "off" |
 | `height` | text | `"500px"` | any CSS height, e.g. "100%" when placed over a section |
+| `follow-pointer` | true / false | `true` | false = no page-wide mouse/touch tracking; the trail plays by itself instead |

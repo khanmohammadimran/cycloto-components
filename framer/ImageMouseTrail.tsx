@@ -1,6 +1,6 @@
 import * as React from "react"
 import { useEffect, useRef, useState } from "react"
-import { addPropertyControls, ControlType, RenderTarget } from "framer"
+import { addPropertyControls, ControlType, useIsStaticRenderer } from "framer"
 
 const DEFAULT_IMAGES: string[] = ["https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500&h=600&fit=crop&q=80&auto=format","https://images.unsplash.com/photo-1517649763962-0c623066013b?w=500&h=600&fit=crop&q=80&auto=format","https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=500&h=600&fit=crop&q=80&auto=format","https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=500&h=600&fit=crop&q=80&auto=format","https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=500&h=600&fit=crop&q=80&auto=format","https://images.unsplash.com/photo-1534787238916-9ba6764efd4f?w=500&h=600&fit=crop&q=80&auto=format","https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=500&h=600&fit=crop&q=80&auto=format","https://images.unsplash.com/photo-1494905998402-395d579af36f?w=500&h=600&fit=crop&q=80&auto=format","https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=500&h=600&fit=crop&q=80&auto=format","https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=500&h=600&fit=crop&q=80&auto=format","https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&h=600&fit=crop&q=80&auto=format","https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=500&h=600&fit=crop&q=80&auto=format","https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=500&h=600&fit=crop&q=80&auto=format"]
 
@@ -24,6 +24,7 @@ interface Props {
     autoSpeed: number
     mobileScale: number
     showPreview: boolean
+    followPointer: boolean
     style?: React.CSSProperties
 }
 
@@ -42,6 +43,11 @@ function normalize(images?: ImageItem[]): string[] {
     return out.length > 0 ? out : DEFAULT_IMAGES
 }
 
+function prefersReducedMotion(): boolean {
+    if (typeof window === "undefined" || !window.matchMedia) return false
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+}
+
 // True on devices with a real mouse or trackpad (desktop, laptop)
 function detectHover(): boolean {
     if (typeof window === "undefined" || !window.matchMedia) return true
@@ -49,8 +55,15 @@ function detectHover(): boolean {
 }
 
 /**
- * Image Mouse Trail: photo cards pop in along the cursor path, then blur and fade away.
- * On phones and tablets (no hover) it auto-plays and follows the finger, or turns off.
+ * Image Mouse Trail: a purely decorative effect. Photo cards pop in along the cursor
+ * path, then blur and fade away. On phones and tablets (no hover) it auto-plays and
+ * follows the finger, or turns off.
+ *
+ * Accessibility: the whole effect is hidden from assistive technology (aria-hidden,
+ * empty alt text, no pointer events) and conveys no content. It turns off when the
+ * visitor has "Reduce Motion" enabled. Set "Follow Pointer" to Off to stop listening
+ * to page-wide mouse/touch movement; the trail then plays on its own instead.
+ * In static renders (canvas, thumbnails, exports) a still preview is shown instead.
  *
  * @framerSupportedLayoutWidth any-prefer-fixed
  * @framerSupportedLayoutHeight any-prefer-fixed
@@ -74,13 +87,15 @@ export default function ImageMouseTrail(props: Props) {
         autoSpeed = 260,
         mobileScale = 70,
         showPreview = true,
+        followPointer = true,
         style,
     } = props
     const rootRef = useRef<HTMLDivElement>(null)
     const list = normalize(images)
     const listKey = list.join("|")
-    const isCanvas = RenderTarget.current() === RenderTarget.canvas
+    const isStatic = useIsStaticRenderer()
     const [canHover, setCanHover] = useState(true)
+    const [reduceMotion, setReduceMotion] = useState(false)
 
     // Follow device changes (e.g. a tablet with a mouse plugged in)
     useEffect(() => {
@@ -94,12 +109,30 @@ export default function ImageMouseTrail(props: Props) {
         }
     }, [])
 
+    // Respect the visitor's Reduce Motion setting, live
     useEffect(() => {
-        if (isCanvas) return
+        if (typeof window === "undefined" || !window.matchMedia) return
+        const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
+        const update = () => setReduceMotion(prefersReducedMotion())
+        update()
+        if (mq.addEventListener) mq.addEventListener("change", update)
+        return () => {
+            if (mq.removeEventListener) mq.removeEventListener("change", update)
+        }
+    }, [])
+
+    useEffect(() => {
+        if (isStatic || reduceMotion) return
         const root = rootRef.current
         if (!root || typeof window === "undefined") return
-        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-        const mode: "mouse" | TouchMode = canHover ? "mouse" : touchMode
+        // followPointer off: never attach page-wide listeners, only auto-play
+        const mode: "mouse" | "autoOnly" | TouchMode = !followPointer
+            ? canHover || touchMode !== "off"
+                ? "autoOnly"
+                : "off"
+            : canHover
+              ? "mouse"
+              : touchMode
         if (mode === "off") return
 
         list.forEach((src) => {
@@ -219,7 +252,7 @@ export default function ImageMouseTrail(props: Props) {
             }
             window.addEventListener("pointermove", onMove, { passive: true })
             cleanups.push(() => window.removeEventListener("pointermove", onMove))
-        } else {
+        } else if (mode !== "autoOnly") {
             // Finger: touchmove keeps firing while the page scrolls, so scrolling is never blocked
             const onTouchStart = (e: TouchEvent) => {
                 last = null
@@ -240,7 +273,7 @@ export default function ImageMouseTrail(props: Props) {
             })
         }
 
-        if (mode === "auto") {
+        if (mode === "auto" || mode === "autoOnly") {
             // Auto-play: an invisible point wanders a looping path; pauses off-screen and while a finger is active
             let visible = true
             let raf = 0
@@ -288,10 +321,10 @@ export default function ImageMouseTrail(props: Props) {
             live.slice().forEach(removeEl)
             exiting.clear()
         }
-    }, [isCanvas, canHover, touchMode, autoSpeed, mobileScale, listKey, imageWidth, imageHeight, sizeVariation, spacing, maxImages, lifetime, appearDuration, exitDuration, exitBlur, exitScale, radius])
+    }, [isStatic, reduceMotion, followPointer, canHover, touchMode, autoSpeed, mobileScale, listKey, imageWidth, imageHeight, sizeVariation, spacing, maxImages, lifetime, appearDuration, exitDuration, exitBlur, exitScale, radius])
 
     const preview: React.ReactNode[] = []
-    if (isCanvas && showPreview) {
+    if (isStatic && showPreview) {
         const count = Math.min(8, list.length)
         for (let i = 0; i < count; i++) {
             const a = Math.PI * (1.05 + (i / Math.max(1, count - 1)) * 0.9)
@@ -321,6 +354,7 @@ export default function ImageMouseTrail(props: Props) {
         <div
             ref={rootRef}
             aria-hidden="true"
+            role="presentation"
             style={{
                 ...style,
                 position: "relative",
@@ -373,5 +407,18 @@ addPropertyControls(ImageMouseTrail, {
         hidden: (p: Props) => p.touchMode !== "auto",
     },
     mobileScale: { type: ControlType.Number, title: "Small Screens", defaultValue: 70, min: 30, max: 100, step: 5, unit: "%", description: "Card size below 810px wide." },
-    showPreview: { type: ControlType.Boolean, title: "Canvas Preview", defaultValue: true, description: "Created by [Cycloto](https://cycloto.com)" },
+    followPointer: {
+        type: ControlType.Boolean,
+        title: "Follow Pointer",
+        defaultValue: true,
+        enabledTitle: "On",
+        disabledTitle: "Off",
+        description: "Off: no page-wide mouse/touch tracking; the trail auto-plays instead.",
+    },
+    showPreview: {
+        type: ControlType.Boolean,
+        title: "Canvas Preview",
+        defaultValue: true,
+        description: "Decorative only: hidden from screen readers and off with Reduce Motion. Created by [Cycloto](https://cycloto.com)",
+    },
 })
