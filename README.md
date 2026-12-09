@@ -40,6 +40,7 @@ One `<script>` tag, no dependencies. Works in plain HTML, React, Vue, Svelte, We
 | [3D Curved Gallery](docs/curved-gallery.md) | `<curved-gallery>` | Drag through a curved 3D wall of images | [View](https://cycloto.com/components/3d-curved-gallery) |
 | [3D Coverflow Slider](docs/coverflow-slider.md) | `<coverflow-slider>` | Middle card faces you, side cards turn away in 3D | Coming soon |
 | [Depth Carousel](docs/depth-carousel.md) | `<depth-carousel>` | Horizontal or vertical 3D depth carousel | [View](https://cycloto.com/components/depth-carousel) |
+| [Curved Lens Marquee](docs/curved-lens-marquee.md) | `<curved-lens-marquee>` | Endless strip through a curved lens: big in the middle, bending away at the edges, moves as you scroll | Coming soon |
 | [Edge Blur Carousel](docs/edge-blur-carousel.md) | `<edge-blur-carousel>` | Sharp in the middle, images melt into blur and rainbow at the edges | [View](https://cycloto.com/components/edge-blur-carousel) |
 | [Helix Scroll Gallery](docs/helix-scroll-gallery.md) | `<helix-scroll-gallery>` | Scroll to spin a 3D spiral of images | [View](https://cycloto.com/components/helix-scroll-gallery) |
 | [Stack Spread Gallery](docs/stack-spread-gallery.md) | `<stack-spread-gallery>` | A messy pile of cards that fans out into a spread | [View](https://cycloto.com/components/stack-spread-gallery) |

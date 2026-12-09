@@ -2,6 +2,7 @@
 import "./blur-scroll-text.js"
 import "./coverflow-slider.js"
 import "./curved-gallery.js"
+import "./curved-lens-marquee.js"
 import "./curved-slider.js"
 import "./depth-carousel.js"
 import "./edge-blur-carousel.js"

@@ -7,6 +7,7 @@ declare global {
         "blur-scroll-text": HTMLElement
         "coverflow-slider": HTMLElement
         "curved-gallery": HTMLElement
+        "curved-lens-marquee": HTMLElement
         "curved-slider": HTMLElement
         "depth-carousel": HTMLElement
         "edge-blur-carousel": HTMLElement
