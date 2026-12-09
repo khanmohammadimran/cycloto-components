@@ -75,6 +75,7 @@ mkdirSync(join(root, "docs"), { recursive: true })
 const PAGES = {
     "curved-slider": "3d-curved-carousel",
     "curved-gallery": "3d-curved-gallery",
+    "curved-lens-marquee": "cms-curved-marquee",
     "depth-carousel": "depth-carousel",
     "edge-blur-carousel": "edge-blur-carousel",
     "floating-hero": "floating-image",

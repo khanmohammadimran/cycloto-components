@@ -2,7 +2,7 @@
 
 An endless strip of tall image cards seen through a curved lens: the card in the middle is the biggest, and the cards get smaller and bend toward both edges. The strip slides on its own and also moves as you scroll; by default the section stays pinned while you scroll through it. The edges can fade out, blur out (progressive blur) or both. Drawn with WebGL, with a simple flat row as a fallback. Works on any website: Webflow, WordPress, Shopify, Squarespace, Wix or plain HTML. No libraries needed.
 
-**Live demo:** [cycloto.com/components](https://cycloto.com/components)
+**Live demo:** [cycloto.com/components/cms-curved-marquee](https://cycloto.com/components/cms-curved-marquee)
 
 ## Add it to your website
 
