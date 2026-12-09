@@ -1010,7 +1010,7 @@ addPropertyControls(CoverflowSlider, {
         type: ControlType.Array,
         title: "Cards",
         maxCount: 30,
-        hidden: (p: Props) => Array.isArray(p.cms) && p.cms.length > 0,
+        hidden: (p: Props) => (Array.isArray(p.cms) ? p.cms.length > 0 : !!p.cms),
         control: {
             type: ControlType.Object,
             controls: {
