@@ -15,6 +15,7 @@ declare global {
         "helix-scroll-gallery": HTMLElement
         "image-mouse-trail": HTMLElement
         "scroll-gradient-reveal": HTMLElement
+        "scroll-reveal-gallery": HTMLElement
         "stack-spread-gallery": HTMLElement
         "sticky-parallax-slider": HTMLElement
     }

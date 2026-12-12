@@ -81,6 +81,7 @@ const PAGES = {
     "floating-hero": "floating-image",
     "helix-scroll-gallery": "helix-scroll-gallery",
     "scroll-gradient-reveal": "scroll-gradient-reveal",
+    "scroll-reveal-gallery": "scroll-reveal-gallery",
     "stack-spread-gallery": "stack-spread-gallery",
     "image-mouse-trail": "photo-trail"
 }

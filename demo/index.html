@@ -15,7 +15,7 @@
 </style>
 </head>
 <body>
-<nav><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#floating-hero">Floating Hero</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a></nav>
+<nav><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#floating-hero">Floating Hero</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a></nav>
 <section id="blur-scroll-text">
 <header><h2>Blur Scroll Text</h2><code>&lt;blur-scroll-text&gt;</code></header>
 <!-- Blur Scroll Text by Cycloto · https://cycloto.com -->
@@ -377,6 +377,34 @@
   font-size="56"
   font-weight="600"
 ></scroll-gradient-reveal>
+</section>
+<section id="scroll-reveal-gallery">
+<header><h2>Scroll Reveal Gallery</h2><code>&lt;scroll-reveal-gallery&gt;</code></header>
+<!-- Scroll Reveal Gallery by Cycloto · https://cycloto.com -->
+<!-- Slides: replace the src="..." links, the alt text and data-title (the big text). Add or remove lines freely. -->
+<!-- A slide can be a <video> too. data-title-color (optional) gives one title its own colour. -->
+<!-- All settings are optional — delete any line to use its default. mode="auto" plays the slides on a timer instead of on scroll. -->
+<style>scroll-reveal-gallery:not(:defined){display:block;height:100vh;background:#0B0B0C}scroll-reveal-gallery:not(:defined) img,scroll-reveal-gallery:not(:defined) video{display:none}</style>
+<scroll-reveal-gallery
+  mode="scroll"
+  wipe-from="left"
+  scroll-per-slide="90"
+  hold="15"
+  interval="3"
+  wipe-time="1.2"
+  darken="22"
+  padding="12"
+  radius="14"
+  title-size="112"
+  title-color="#F4F2EE"
+  background="#0B0B0C"
+>
+  <img src="https://framerusercontent.com/images/iy4MEgcbMMzbcyXMIfS3SscHE.png" alt="Rainbow ribbon light sculpture in a grey gallery" data-title="Color Ribbon">
+  <img src="https://framerusercontent.com/images/i3c0zjA3mltUEhHUQVnAk9jPiOE.png" alt="Silhouette standing in a portal of blue light" data-title="Blue Portal">
+  <video src="https://framerusercontent.com/assets/v8DgwRYM7VspQ8UcG0SNdGAL2U.mp4" aria-label="Slowly moving orange and red gradient" data-title="Warm Flow" muted playsinline></video>
+  <img src="https://framerusercontent.com/images/tnhhSZFTZJJS9ozDNSjSwKHwJI.png" alt="Glowing metallic figure in the dark" data-title="Liquid Chrome" data-title-color="#0099FF">
+  <img src="https://framerusercontent.com/images/x3UApZXIEUDRPrTX8c36A2TI.png" alt="Silhouette with motion blur on an amber background" data-title="Amber Drift">
+</scroll-reveal-gallery>
 </section>
 <section id="stack-spread-gallery">
 <header><h2>Stack Spread Gallery</h2><code>&lt;stack-spread-gallery&gt;</code></header>

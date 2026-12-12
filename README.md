@@ -28,7 +28,7 @@ One `<script>` tag, no dependencies. Works in plain HTML, React, Vue, Svelte, We
 </tr>
 <tr>
 <td width="50%" align="center"><a href="docs/scroll-gradient-reveal.md"><img src="docs/media/scroll-gradient-reveal.gif" alt="Scroll Gradient Reveal demo"></a><br><b>Scroll Gradient Reveal</b></td>
-<td width="50%" align="center"><a href="#components"><b>+ 5 more components below →</b></a></td>
+<td width="50%" align="center"><a href="#components"><b>+ 6 more components below →</b></a></td>
 </tr>
 </table>
 
@@ -45,6 +45,7 @@ One `<script>` tag, no dependencies. Works in plain HTML, React, Vue, Svelte, We
 | [Helix Scroll Gallery](docs/helix-scroll-gallery.md) | `<helix-scroll-gallery>` | Scroll to spin a 3D spiral of images | [View](https://cycloto.com/components/helix-scroll-gallery) |
 | [Stack Spread Gallery](docs/stack-spread-gallery.md) | `<stack-spread-gallery>` | A messy pile of cards that fans out into a spread | [View](https://cycloto.com/components/stack-spread-gallery) |
 | [Sticky Parallax Slider](docs/sticky-parallax-slider.md) | `<sticky-parallax-slider>` | Pinned row of cards that slides sideways with parallax photos | Coming soon |
+| [Scroll Reveal Gallery](docs/scroll-reveal-gallery.md) | `<scroll-reveal-gallery>` | Full-screen photos and videos wipe in sideways, the big title swapping along the wipe edge; on scroll or auto play | [View](https://cycloto.com/components/scroll-reveal-gallery) |
 | [Floating Image Hero](docs/floating-hero.md) | `<floating-hero>` | Images float in 3D around a rolling headline | [View](https://cycloto.com/components/floating-image) |
 | [Scroll Gradient Reveal](docs/scroll-gradient-reveal.md) | `<scroll-gradient-reveal>` | A glowing gradient rises as you scroll | [View](https://cycloto.com/components/scroll-gradient-reveal) |
 | [Blur Scroll Text](docs/blur-scroll-text.md) | `<blur-scroll-text>` | A paragraph comes into focus word by word as you scroll | Coming soon |
