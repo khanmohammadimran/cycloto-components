@@ -8,6 +8,7 @@ Native Framer versions with property controls (colours, sizes, speeds and images
 | `CoverflowSlider.tsx` | 3D Coverflow Slider |
 | `CurvedLensMarquee.tsx` | Curved Lens Marquee (CMS-ready) |
 | `EdgeBlurCarousel.tsx` | Edge Blur Carousel |
+| `ImageBurstGallery.tsx` | Image Burst Gallery |
 | `ImageMouseTrail.tsx` | Image Mouse Trail |
 | `ScrollRevealGallery.tsx` | Scroll Reveal Gallery (scroll or auto play, images and videos) |
 | `StackSpreadGallery.tsx` | Stack Spread Gallery |

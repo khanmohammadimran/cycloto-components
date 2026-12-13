@@ -28,7 +28,7 @@ One `<script>` tag, no dependencies. Works in plain HTML, React, Vue, Svelte, We
 </tr>
 <tr>
 <td width="50%" align="center"><a href="docs/scroll-gradient-reveal.md"><img src="docs/media/scroll-gradient-reveal.gif" alt="Scroll Gradient Reveal demo"></a><br><b>Scroll Gradient Reveal</b></td>
-<td width="50%" align="center"><a href="#components"><b>+ 6 more components below →</b></a></td>
+<td width="50%" align="center"><a href="#components"><b>+ 8 more components below →</b></a></td>
 </tr>
 </table>
 
@@ -43,6 +43,7 @@ One `<script>` tag, no dependencies. Works in plain HTML, React, Vue, Svelte, We
 | [Curved Lens Marquee](docs/curved-lens-marquee.md) | `<curved-lens-marquee>` | Endless strip through a curved lens: big in the middle, bending away at the edges, moves as you scroll | [View](https://cycloto.com/components/cms-curved-marquee) |
 | [Edge Blur Carousel](docs/edge-blur-carousel.md) | `<edge-blur-carousel>` | Sharp in the middle, images melt into blur and rainbow at the edges | [View](https://cycloto.com/components/edge-blur-carousel) |
 | [Helix Scroll Gallery](docs/helix-scroll-gallery.md) | `<helix-scroll-gallery>` | Scroll to spin a 3D spiral of images | [View](https://cycloto.com/components/helix-scroll-gallery) |
+| [Image Burst Gallery](docs/image-burst-gallery.md) | `<image-burst-gallery>` | A stack of photos that flips open into a deep 3D collage and glides after the mouse | [View](https://cycloto.com/components/image-burst-gallery) |
 | [Stack Spread Gallery](docs/stack-spread-gallery.md) | `<stack-spread-gallery>` | A messy pile of cards that fans out into a spread | [View](https://cycloto.com/components/stack-spread-gallery) |
 | [Sticky Parallax Slider](docs/sticky-parallax-slider.md) | `<sticky-parallax-slider>` | Pinned row of cards that slides sideways with parallax photos | Coming soon |
 | [Scroll Reveal Gallery](docs/scroll-reveal-gallery.md) | `<scroll-reveal-gallery>` | Full-screen photos and videos wipe in sideways, the big title swapping along the wipe edge; on scroll or auto play | [View](https://cycloto.com/components/scroll-reveal-gallery) |
