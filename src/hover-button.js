@@ -75,7 +75,7 @@
         ".roll .l span{display:block;transition:transform var(--d) " + EASE + "}",
         ".roll.on .l span{transform:translateY(-100%)}",
         // fill
-        ".fill.on{background:var(--bg)}",
+        ".fill.on{background:var(--hbg);transition:background-color 0s linear calc(var(--d) * 1.2),color var(--d) ease}", // swap the real background once the fill has covered it (no light ring at the rounded edge)
         ".dot{position:absolute;z-index:-1;left:50%;top:50%;width:0;height:0;border-radius:50%;background:var(--hbg);transform:translate(-50%,-50%);",
         "  transition:width calc(var(--d) * 1.2) ease,height calc(var(--d) * 1.2) ease}",
         ".fill.on .dot{width:var(--grow);height:var(--grow)}",
