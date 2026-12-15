@@ -75,7 +75,10 @@
         ".roll .l span{display:block;transition:transform var(--d) " + EASE + "}",
         ".roll.on .l span{transform:translateY(-100%)}",
         // fill
-        ".fill.on{background:var(--hbg);transition:background-color 0s linear calc(var(--d) * 1.2),color var(--d) ease}", // swap the real background once the fill has covered it (no light ring at the rounded edge)
+        // the light background sits 1px inside the edge, so only the fill colour reaches the rounded edge (no faint ring)
+        ".b.fill,.b.fill.on{background:transparent}",
+        ".fill::before{content:\"\";position:absolute;z-index:-2;inset:1px;border-radius:max(0px,calc(var(--r) - 1px));background:var(--bg);pointer-events:none}",
+        ".fill.on::before{background:var(--hbg);transition:background-color 0s linear calc(var(--d) * .75)}",
         // fill: the whole button is cut to shape once, after the fill is drawn, so no light edge can show through
         ".fill{border-radius:0;clip-path:inset(0 round var(--r))}.fill:focus-visible{outline-offset:-4px;outline-color:var(--hfg)}",
         ".dot{position:absolute;z-index:-1;left:50%;top:50%;width:0;height:0;border-radius:50%;background:var(--hbg);transform:translate(-50%,-50%);",
@@ -229,7 +232,7 @@
                     dot.style.top = p.y + "px"
                     // big enough to cover the button from any corner
                     var w = Math.max(p.x, p.r.width - p.x), hh = Math.max(p.y, p.r.height - p.y)
-                    b.style.setProperty("--grow", 2 * Math.sqrt(w * w + hh * hh) + 4 + "px")
+                    b.style.setProperty("--grow", 2.6 * Math.sqrt(w * w + hh * hh) + 4 + "px") // 30% bigger than needed: the edges are covered while the fill is still fast, not in its slow ending
                 }
                 if (fx === "wave" && !b.classList.contains("on")) {
                     b.classList.remove("play")

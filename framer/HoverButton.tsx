@@ -43,7 +43,9 @@ const CSS = `
 .cyhb.roll .l{flex-direction:column;height:1.2em;line-height:1.2em;overflow:hidden}
 .cyhb.roll .l span{display:block;transition:transform var(--d) ${EASE}}
 .cyhb.roll.on .l span{transform:translateY(-100%)}
-.cyhb.fill.on{background:var(--hbg);transition:background-color 0s linear calc(var(--d) * 1.2),color var(--d) ease}
+.cyhb.fill,.cyhb.fill.on{background:transparent}
+.cyhb.fill::before{content:"";position:absolute;z-index:-2;inset:1px;border-radius:max(0px,calc(var(--r) - 1px));background:var(--bg);pointer-events:none}
+.cyhb.fill.on::before{background:var(--hbg);transition:background-color 0s linear calc(var(--d) * .75)}
 .cyhb.fill{border-radius:0;clip-path:inset(0 round var(--r))}.cyhb.fill:focus-visible{outline-offset:-4px;outline-color:var(--hfg)}
 .cyhb .dot{position:absolute;z-index:-1;left:50%;top:50%;width:0;height:0;border-radius:50%;background:var(--hbg);transform:translate(-50%,-50%);transition:width calc(var(--d) * 1.2) ease,height calc(var(--d) * 1.2) ease}
 .cyhb.fill.on .dot{width:var(--grow);height:var(--grow)}
@@ -164,7 +166,7 @@ export default function HoverButton(props: Props) {
         dotRef.current.style.top = p.y + "px"
         if (grow) {
             const w = Math.max(p.x, p.w - p.x), h = Math.max(p.y, p.h - p.y)
-            ref.current.style.setProperty("--grow", 2 * Math.sqrt(w * w + h * h) + 4 + "px")
+            ref.current.style.setProperty("--grow", 2.6 * Math.sqrt(w * w + h * h) + 4 + "px") // 30% bigger than needed: the edges are covered while the fill is still fast, not in its slow ending
         }
     }
     const enter = (e?: React.PointerEvent) => {
