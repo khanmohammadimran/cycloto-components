@@ -99,6 +99,7 @@
         "  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}",
         ".spotlight::after{z-index:-1;background:radial-gradient(calc(var(--spot) * .75) circle at var(--x,50%) var(--y,50%),var(--acc),transparent);opacity:0;transition:opacity var(--d) ease}",
         ".spotlight.on::after{opacity:.28}",
+        ".spotlight::before{opacity:0;transition:opacity var(--d) ease}.spotlight.on::before{opacity:1}", // edge light only while hovered
         // wave
         ".wave .l span{display:inline-block;white-space:pre}",
         ".wave.play .l span{animation:hb-jump calc(var(--d) * 1.2) cubic-bezier(.3,1.5,.5,1) both}",

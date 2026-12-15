@@ -60,6 +60,7 @@ const CSS = `
 .cyhb.spotlight::before{padding:max(1.5px,var(--bw));z-index:1;background:radial-gradient(var(--spot) circle at var(--x,50%) var(--y,50%),var(--acc),var(--bd) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .cyhb.spotlight::after{z-index:-1;background:radial-gradient(calc(var(--spot) * .75) circle at var(--x,50%) var(--y,50%),var(--acc),transparent);opacity:0;transition:opacity var(--d) ease}
 .cyhb.spotlight.on::after{opacity:.28}
+.cyhb.spotlight::before{opacity:0;transition:opacity var(--d) ease}.cyhb.spotlight.on::before{opacity:1}
 .cyhb.wave .l span{display:inline-block;white-space:pre}
 .cyhb.wave.play .l span{animation:cyhb-jump calc(var(--d) * 1.2) cubic-bezier(.3,1.5,.5,1) both}
 @keyframes cyhb-jump{0%{transform:translateY(0)}40%{transform:translateY(-.4em)}100%{transform:translateY(0)}}
