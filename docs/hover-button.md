@@ -1,8 +1,8 @@
 # Hover Button
 
-A button pack with 6 hover effects in one component. Pick one with the "effect" setting: roll the label rolls up and the same text rolls in from below fill a colour fills the button outward from where the mouse enters magnetic the button gently follows the mouse arrow an arrow slides out and a new one slides in spotlight a light on the edge follows the mouse wave the letters jump up one after another Works with mouse, touch (a tap plays the effect) and keyboard focus. Works on any website: Webflow, WordPress, Shopify, Squarespace, Framer or plain HTML. No libraries needed. Accessibility: screen readers hear the label once. With "Reduce motion" turned on, effects only change colour (no movement).
+A button pack with 6 hover effects in one component. Pick one with the "effect" setting: roll the label rolls up and the same text rolls in from below fill a colour fills the button outward from where the mouse enters magnetic the button gently follows the mouse arrow an arrow slides out and a new one slides in spotlight a light on the edge follows the mouse wave the letters jump up one after another The arrow can slide, or tilt between 0° and -45° ("arrow-motion"). Works with mouse, touch (a tap plays the effect) and keyboard focus. Fits small screens: give it a width (e.g. width:100%) to stretch it; text that doesn't fit ends in "…". Works on any website: Webflow, WordPress, Shopify, Squarespace, Framer or plain HTML. No libraries needed. Accessibility: screen readers hear the label once. With "Reduce motion" turned on, effects only change colour (no movement).
 
-**Live demo:** [cycloto.com/components](https://cycloto.com/components)
+**Live demo:** [cycloto.com/components/button-hover-effects](https://cycloto.com/components/button-hover-effects)
 
 ## Add it to your website
 
@@ -78,5 +78,6 @@ All settings are optional HTML attributes.
 | `accent-color` | text | `""` | arrow circle and spotlight light; empty = text colour |
 | `border-color` | text | `"rgba(0, 0, 0, 0.12)"` |  |
 | `font-family` | text | `"inherit"` |  |
+| `arrow-motion` | text | `"slide"` | slide, tilt (0° → -45° on hover) or straighten (-45° → 0° on hover) |
 | `show-arrow` | true / false | `false` | small arrow icon after the label (always on for the arrow effect) |
 | `new-tab` | true / false | `false` | open the link in a new tab |

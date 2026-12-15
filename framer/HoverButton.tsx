@@ -28,6 +28,7 @@ interface Props {
     duration: number
     strength: number
     showArrow: boolean
+    arrowMotion: "slide" | "tilt" | "straighten"
     style?: React.CSSProperties
 }
 
@@ -37,7 +38,11 @@ const CSS = `
 .cyhb.on{background:var(--hbg);color:var(--hfg)}
 .cyhb:focus{outline:none}.cyhb:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .cyhb .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.cyhb .l{position:relative;display:inline-flex}
+.cyhb .l{position:relative;display:inline-flex;min-width:0;max-width:100%;overflow:hidden}
+.cyhb .t,.cyhb.roll .l span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cyhb.wave .l{overflow:visible}
+.cyhb .c,.cyhb .i{flex:none}
+.cyhb.roll .l span{flex:none;height:1.2em}
 .cyhb .i{display:inline-flex;font-size:1.1em;transition:transform var(--d) ${EASE}}
 .cyhb.on .i{transform:translateX(3px)}
 .cyhb.roll .l{flex-direction:column;height:1.2em;line-height:1.2em;overflow:hidden}
@@ -56,6 +61,10 @@ const CSS = `
 .cyhb.arrow.on .c svg{transform:translateX(var(--c))}
 .cyhb.arrow.on .c svg+svg{transform:translateX(0)}
 .cyhb.arrow.on .c{transform:scale(1.06)}
+.cyhb.rot .c svg{transform:rotate(var(--r0))}
+.cyhb.rot.on .c svg{transform:rotate(var(--r1))}
+.cyhb.rot .i{transform:rotate(var(--r0))}
+.cyhb.rot.on .i{transform:rotate(var(--r1))}
 .cyhb.spotlight::before,.cyhb.spotlight::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none}
 .cyhb.spotlight::before{padding:max(1.5px,var(--bw));z-index:1;background:radial-gradient(var(--spot) circle at var(--x,50%) var(--y,50%),var(--acc),var(--bd) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .cyhb.spotlight::after{z-index:-1;background:radial-gradient(calc(var(--spot) * .75) circle at var(--x,50%) var(--y,50%),var(--acc),transparent);opacity:0;transition:opacity var(--d) ease}
@@ -84,15 +93,16 @@ function reduced() {
  * Hover Button
  *
  * @framerDisableUnlink
- * @framerSupportedLayoutWidth auto
+ * @framerSupportedLayoutWidth any
  * @framerSupportedLayoutHeight auto
  */
 export default function HoverButton(props: Props) {
     const {
         effect = "roll", text = "Get started", link, newTab, font, background, textColor,
         hoverColors, hoverBackground, hoverTextColor, accentColor, borderWidth, borderColor,
-        buttonHeight, padding, radius, duration, strength, showArrow, style,
+        buttonHeight, padding, radius, duration, strength, showArrow, arrowMotion = "slide", style,
     } = props
+    const rot = arrowMotion === "tilt" || arrowMotion === "straighten"
     // Not called "height": Framer passes its own layout height under that name.
     const height = typeof buttonHeight === "number" && buttonHeight > 0 ? buttonHeight : 48
     const ref = useRef<HTMLElement | null>(null)
@@ -149,6 +159,7 @@ export default function HoverButton(props: Props) {
         "--acc": accentColor, "--bd": borderColor, "--bw": borderWidth + "px",
         "--h": height + "px", "--px": padding + "px", "--r": radius + "px",
         "--d": duration + "ms", "--c": c + "px", "--spot": Math.max(60, height * 2.5) + "px",
+        "--r0": arrowMotion === "straighten" ? "-45deg" : "0deg", "--r1": arrowMotion === "tilt" ? "-45deg" : "0deg",
     } as React.CSSProperties
 
     const pos = (e: React.PointerEvent | React.FocusEvent) => {
@@ -185,6 +196,14 @@ export default function HoverButton(props: Props) {
         onPointerDown: (e: React.PointerEvent) => {
             if (e.pointerType !== "touch") return
             window.clearTimeout(timer.current)
+            if (effect === "spotlight") {
+                // the light starts where the finger taps
+                const p = pos(e)
+                if (p && ref.current) {
+                    ref.current.style.setProperty("--x", p.x + "px")
+                    ref.current.style.setProperty("--y", p.y + "px")
+                }
+            }
             enter(e)
         },
         onPointerUp: (e: React.PointerEvent) => {
@@ -205,20 +224,20 @@ export default function HoverButton(props: Props) {
         onBlur: () => leave(),
     }
 
-    let label: React.ReactNode = text
+    let label: React.ReactNode = <span className="t">{text}</span>
     if (effect === "roll") label = (<><span>{text}</span><span>{text}</span></>)
     if (effect === "wave")
         label = Array.from(text).map((ch, i) => (
             <span key={i + "-" + play} style={{ animationDelay: i * 28 + "ms" }}>{ch}</span>
         ))
 
-    const className = ["cyhb", effect, on ? "on" : "", effect === "wave" && play > 0 ? "play" : ""].join(" ")
+    const className = ["cyhb", effect, on ? "on" : "", effect === "wave" && play > 0 ? "play" : "", rot ? "rot" : ""].join(" ")
     const inner = (
         <>
             <span className="sr">{text}</span>
             <span ref={labelRef} className="l" aria-hidden="true">{label}</span>
             {effect === "arrow" ? (
-                <span className="c" aria-hidden="true"><Arrow /><Arrow /></span>
+                <span className="c" aria-hidden="true"><Arrow />{rot ? null : <Arrow />}</span>
             ) : showArrow ? (
                 <span className="i" aria-hidden="true"><Arrow /></span>
             ) : null}
@@ -232,7 +251,8 @@ export default function HoverButton(props: Props) {
         style: {
             ...vars, fontFamily: "Inter, system-ui, sans-serif", fontSize: 15, fontWeight: 500, letterSpacing: "-0.01em", ...font,
             lineHeight: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
-            height, minHeight: height, maxHeight: height, margin: 0, borderRadius: radius, flex: "none",
+            height, minHeight: height, maxHeight: height, margin: 0, borderRadius: radius,
+            flex: "1 1 auto", minWidth: 0, maxWidth: "100%", // shrinks on small screens, fills a Fill/Fixed width
             paddingTop: 0, paddingBottom: 0, paddingLeft: padding,
             paddingRight: effect === "arrow" ? (height - c) / 2 + (on ? 4 : 0) : padding,
         } as React.CSSProperties,
@@ -240,7 +260,7 @@ export default function HoverButton(props: Props) {
     }
 
     return (
-        <div ref={wrapRef} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", ...style }}>
+        <div ref={wrapRef} style={{ display: "flex", alignItems: "center", justifyContent: "center", maxWidth: "100%", ...style }}>
             <style>{CSS}</style>
             {link ? (
                 <a href={link} target={newTab ? "_blank" : undefined} rel={newTab ? "noopener" : undefined} {...common}>{inner}</a>
@@ -306,6 +326,14 @@ addPropertyControls(HoverButton, {
         title: "Arrow Icon",
         defaultValue: false,
         hidden: (p: Props) => p.effect === "arrow",
+    },
+    arrowMotion: {
+        type: ControlType.Enum,
+        title: "Arrow Move",
+        defaultValue: "slide",
+        options: ["slide", "tilt", "straighten"],
+        optionTitles: ["Slide", "0° → -45° on hover", "-45° → 0° on hover"],
+        hidden: (p: Props) => p.effect !== "arrow" && !p.showArrow,
     },
     duration: {
         type: ControlType.Number,

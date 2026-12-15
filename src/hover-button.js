@@ -1,6 +1,6 @@
 /*!
  * Hover Button — by Cycloto · https://cycloto.com
- * Version 1.1 · Dec 2026
+ * Version 1.2 · Dec 2026
  *
  * A button pack with 6 hover effects in one component. Pick one with the
  * "effect" setting:
@@ -10,7 +10,10 @@
  *   arrow      an arrow slides out and a new one slides in
  *   spotlight  a light on the edge follows the mouse
  *   wave       the letters jump up one after another
+ * The arrow can slide, or tilt between 0° and -45° ("arrow-motion").
  * Works with mouse, touch (a tap plays the effect) and keyboard focus.
+ * Fits small screens: give it a width (e.g. width:100%) to stretch it;
+ * text that doesn't fit ends in "…".
  * Works on any website: Webflow, WordPress, Shopify, Squarespace, Framer
  * or plain HTML. No libraries needed.
  *
@@ -46,6 +49,7 @@
         "accent-color": "", // arrow circle and spotlight light; empty = text colour
         "border-color": "rgba(0, 0, 0, 0.12)",
         "font-family": "inherit",
+        "arrow-motion": "slide", // slide, tilt (0° → -45° on hover) or straighten (-45° → 0° on hover)
     }
     var BOOL = {
         "show-arrow": false, // small arrow icon after the label (always on for the arrow effect)
@@ -58,8 +62,8 @@
 
     var EASE = "cubic-bezier(.7,0,.2,1)"
     var CSS = [
-        ":host{display:inline-block;vertical-align:middle;-webkit-tap-highlight-color:transparent}",
-        ".b{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.6em;",
+        ":host{display:inline-flex;max-width:100%;vertical-align:middle;-webkit-tap-highlight-color:transparent}",
+        ".b{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;display:inline-flex;flex:1 1 auto;min-width:0;max-width:100%;align-items:center;justify-content:center;gap:.6em;",
         "  height:var(--h);padding:0 var(--px);border-radius:var(--r);border:0;margin:0;cursor:pointer;text-decoration:none;white-space:nowrap;",
         "  font-family:var(--ff);font-size:var(--fs);font-weight:var(--fw);line-height:1;letter-spacing:-.01em;",
         "  background:var(--bg);color:var(--fg);box-shadow:inset 0 0 0 var(--bw) var(--bd);",
@@ -67,12 +71,16 @@
         ".b.on{background:var(--hbg);color:var(--hfg)}",
         ".b:focus{outline:none}.b:focus-visible{outline:2px solid var(--acc);outline-offset:3px}",
         ".sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
-        ".l{position:relative;display:inline-flex}",
+        ".l{position:relative;display:inline-flex;min-width:0;max-width:100%;overflow:hidden}",
+        // long text on a narrow button ends in "…"
+        ".t,.roll .l span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+        ".wave .l{overflow:visible}",
+        ".c,.i{flex:none}",
         ".i{display:inline-flex;font-size:1.1em;transition:transform var(--d) " + EASE + "}",
         ".b.on .i{transform:translateX(3px)}",
         // roll
         ".roll .l{flex-direction:column;height:1.2em;line-height:1.2em;overflow:hidden}",
-        ".roll .l span{display:block;transition:transform var(--d) " + EASE + "}",
+        ".roll .l span{display:block;flex:none;height:1.2em;transition:transform var(--d) " + EASE + "}",
         ".roll.on .l span{transform:translateY(-100%)}",
         // fill
         // the fill is painted into the button's own background (one layer, one edge), so no light
@@ -93,6 +101,11 @@
         ".arrow.on .c svg{transform:translateX(var(--c))}",
         ".arrow.on .c svg+svg{transform:translateX(0)}",
         ".arrow.on .c{transform:scale(1.06)}",
+        // arrow-motion tilt / straighten: one arrow that turns instead of sliding
+        ".rot .c svg{transform:rotate(var(--r0))}",
+        ".rot.on .c svg{transform:rotate(var(--r1))}",
+        ".rot .i{transform:rotate(var(--r0))}",
+        ".rot.on .i{transform:rotate(var(--r1))}",
         // spotlight
         ".spotlight::before,.spotlight::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none}",
         ".spotlight::before{padding:max(1.5px,var(--bw));z-index:1;background:radial-gradient(var(--spot) circle at var(--x,50%) var(--y,50%),var(--acc),var(--bd) 70%);",
@@ -197,7 +210,9 @@
                         return '<span style="animation-delay:' + i * 28 + 'ms">' + esc(ch) + "</span>"
                     })
                     .join("")
-            else label = esc(text)
+            else label = '<span class="t">' + esc(text) + "</span>"
+            var am = c["arrow-motion"]
+            var rot = am === "tilt" || am === "straighten"
 
             var link = safeLink(c.link)
             var tag = link ? "a" : "button"
@@ -212,15 +227,16 @@
                 "--r:" + c.radius + "px", "--fs:" + c["font-size"] + "px", "--fw:" + c["font-weight"],
                 "--ff:" + c["font-family"], "--d:" + c.duration + "ms", "--c:" + Math.max(20, h - 12) + "px",
                 "--spot:" + Math.max(60, h * 2.5) + "px",
+                "--r0:" + (am === "straighten" ? "-45deg" : "0deg"), "--r1:" + (am === "tilt" ? "-45deg" : "0deg"),
             ].join(";")
 
             this.shadowRoot.innerHTML =
                 "<style>" + CSS + "</style>" +
-                "<" + tag + ' class="b ' + fx + '" part="button" style="' + esc(vars) + '"' + attrs + ">" +
+                "<" + tag + ' class="b ' + fx + (rot ? " rot" : "") + '" part="button" style="' + esc(vars) + '"' + attrs + ">" +
                 '<span class="sr">' + esc(text) + "</span>" +
                 '<span class="l" aria-hidden="true">' + label + "</span>" +
                 (fx === "arrow"
-                    ? '<span class="c" aria-hidden="true">' + ARROW + ARROW + "</span>"
+                    ? '<span class="c" aria-hidden="true">' + ARROW + (rot ? "" : ARROW) + "</span>"
                     : c["show-arrow"] ? '<span class="i" aria-hidden="true">' + ARROW + "</span>" : "") +
                 "</" + tag + ">"
 
@@ -264,6 +280,12 @@
             this._on(b, "pointerdown", function (e) {
                 if (e.pointerType !== "touch") return
                 clearTimeout(timer)
+                if (fx === "spotlight") {
+                    // the light starts where the finger taps
+                    var p = at(e)
+                    b.style.setProperty("--x", p.x + "px")
+                    b.style.setProperty("--y", p.y + "px")
+                }
                 enter(e)
             })
             var touchEnd = function (e) {
