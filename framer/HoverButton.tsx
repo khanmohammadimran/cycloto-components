@@ -44,6 +44,7 @@ const CSS = `
 .cyhb.roll .l span{display:block;transition:transform var(--d) ${EASE}}
 .cyhb.roll.on .l span{transform:translateY(-100%)}
 .cyhb.fill.on{background:var(--hbg);transition:background-color 0s linear calc(var(--d) * 1.2),color var(--d) ease}
+.cyhb.fill{border-radius:0;clip-path:inset(0 round var(--r))}.cyhb.fill:focus-visible{outline-offset:-4px;outline-color:var(--hfg)}
 .cyhb .dot{position:absolute;z-index:-1;left:50%;top:50%;width:0;height:0;border-radius:50%;background:var(--hbg);transform:translate(-50%,-50%);transition:width calc(var(--d) * 1.2) ease,height calc(var(--d) * 1.2) ease}
 .cyhb.fill.on .dot{width:var(--grow);height:var(--grow)}
 .cyhb.magnetic{transition-duration:var(--d),var(--d),.25s,var(--d)}
@@ -230,7 +231,8 @@ export default function HoverButton(props: Props) {
         style: {
             ...vars, fontFamily: "Inter, system-ui, sans-serif", fontSize: 15, fontWeight: 500, letterSpacing: "-0.01em", ...font,
             lineHeight: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
-            height, minHeight: height, maxHeight: height, margin: 0, borderRadius: radius, flex: "none",
+            height, minHeight: height, maxHeight: height, margin: 0, borderRadius: effect === "fill" ? 0 : radius,
+            clipPath: effect === "fill" ? `inset(0 round ${radius}px)` : undefined, flex: "none",
             paddingTop: 0, paddingBottom: 0, paddingLeft: padding,
             paddingRight: effect === "arrow" ? (height - c) / 2 + (on ? 4 : 0) : padding,
         } as React.CSSProperties,
