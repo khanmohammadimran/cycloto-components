@@ -9,6 +9,7 @@ Native Framer versions with property controls (colours, sizes, speeds and images
 | `CurvedLensMarquee.tsx` | Curved Lens Marquee (CMS-ready) |
 | `EdgeBlurCarousel.tsx` | Edge Blur Carousel |
 | `ImageBurstGallery.tsx` | Image Burst Gallery |
+| `HoverButton.tsx` | Hover Button (6 hover effects: Text Roll, Cursor Fill, Magnetic, Arrow Slide, Spotlight, Letter Wave) |
 | `ImageMouseTrail.tsx` | Image Mouse Trail |
 | `ScrollRevealGallery.tsx` | Scroll Reveal Gallery (scroll or auto play, images and videos) |
 | `StackSpreadGallery.tsx` | Stack Spread Gallery |
