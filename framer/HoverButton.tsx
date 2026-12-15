@@ -43,12 +43,9 @@ const CSS = `
 .cyhb.roll .l{flex-direction:column;height:1.2em;line-height:1.2em;overflow:hidden}
 .cyhb.roll .l span{display:block;transition:transform var(--d) ${EASE}}
 .cyhb.roll.on .l span{transform:translateY(-100%)}
-.cyhb.fill,.cyhb.fill.on{background:transparent}
-.cyhb.fill::before{content:"";position:absolute;z-index:-2;inset:1px;border-radius:max(0px,calc(var(--r) - 1px));background:var(--bg);pointer-events:none}
-.cyhb.fill.on::before{background:var(--hbg);transition:background-color 0s linear calc(var(--d) * .75)}
-.cyhb.fill{border-radius:0;clip-path:inset(0 round var(--r))}.cyhb.fill:focus-visible{outline-offset:-4px;outline-color:var(--hfg)}
-.cyhb .dot{position:absolute;z-index:-1;left:50%;top:50%;width:0;height:0;border-radius:50%;background:var(--hbg);transform:translate(-50%,-50%);transition:width calc(var(--d) * 1.2) ease,height calc(var(--d) * 1.2) ease}
-.cyhb.fill.on .dot{width:var(--grow);height:var(--grow)}
+@property --cyhb-fill{syntax:"<length>";inherits:false;initial-value:0px}
+.cyhb.fill{background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),var(--hbg) calc(var(--cyhb-fill) - 1px),var(--bg) var(--cyhb-fill));transition:--cyhb-fill calc(var(--d) * 1.2) ease,color var(--d) ease,transform var(--d) cubic-bezier(.2,.8,.2,1)}
+.cyhb.fill.on{--cyhb-fill:var(--grow,0px)}
 .cyhb.magnetic{transition-duration:var(--d),var(--d),.25s,var(--d)}
 .cyhb.magnetic .l{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .cyhb.arrow{padding-right:calc((var(--h) - var(--c)) / 2)}
@@ -100,7 +97,6 @@ export default function HoverButton(props: Props) {
     const ref = useRef<HTMLElement | null>(null)
     const wrapRef = useRef<HTMLDivElement | null>(null)
     const labelRef = useRef<HTMLSpanElement | null>(null)
-    const dotRef = useRef<HTMLSpanElement | null>(null)
     const timer = useRef<number>(0)
     const [on, setOn] = useState(false)
     const [play, setPlay] = useState(0)
@@ -160,13 +156,16 @@ export default function HoverButton(props: Props) {
         const r = el.getBoundingClientRect()
         return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height }
     }
+    // Cursor Fill: the fill is painted into the button's own background (one layer,
+    // one edge), so no light ring, gap or notch can show at the rounded edge.
     const placeDot = (p: { x: number; y: number; w: number; h: number } | null, grow: boolean) => {
-        if (!fill || !p || !dotRef.current || !ref.current) return
-        dotRef.current.style.left = p.x + "px"
-        dotRef.current.style.top = p.y + "px"
+        if (!fill || !p || !ref.current) return
+        ref.current.style.setProperty("--fx", p.x + "px")
+        ref.current.style.setProperty("--fy", p.y + "px")
         if (grow) {
             const w = Math.max(p.x, p.w - p.x), h = Math.max(p.y, p.h - p.y)
-            ref.current.style.setProperty("--grow", 2.6 * Math.sqrt(w * w + h * h) + 4 + "px") // 30% bigger than needed: the edges are covered while the fill is still fast, not in its slow ending
+            // 30% past the farthest corner: the edges are covered while the fill is still fast
+            ref.current.style.setProperty("--grow", 1.3 * Math.sqrt(w * w + h * h) + 2 + "px")
         }
     }
     const enter = (e?: React.PointerEvent) => {
@@ -216,7 +215,6 @@ export default function HoverButton(props: Props) {
     const inner = (
         <>
             <span className="sr">{text}</span>
-            {fill && <span ref={dotRef} className="dot" aria-hidden="true" />}
             <span ref={labelRef} className="l" aria-hidden="true">{label}</span>
             {effect === "arrow" ? (
                 <span className="c" aria-hidden="true"><Arrow /><Arrow /></span>
@@ -233,8 +231,7 @@ export default function HoverButton(props: Props) {
         style: {
             ...vars, fontFamily: "Inter, system-ui, sans-serif", fontSize: 15, fontWeight: 500, letterSpacing: "-0.01em", ...font,
             lineHeight: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
-            height, minHeight: height, maxHeight: height, margin: 0, borderRadius: effect === "fill" ? 0 : radius,
-            clipPath: effect === "fill" ? `inset(0 round ${radius}px)` : undefined, flex: "none",
+            height, minHeight: height, maxHeight: height, margin: 0, borderRadius: radius, flex: "none",
             paddingTop: 0, paddingBottom: 0, paddingLeft: padding,
             paddingRight: effect === "arrow" ? (height - c) / 2 + (on ? 4 : 0) : padding,
         } as React.CSSProperties,

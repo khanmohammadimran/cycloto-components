@@ -75,15 +75,11 @@
         ".roll .l span{display:block;transition:transform var(--d) " + EASE + "}",
         ".roll.on .l span{transform:translateY(-100%)}",
         // fill
-        // the light background sits 1px inside the edge, so only the fill colour reaches the rounded edge (no faint ring)
-        ".b.fill,.b.fill.on{background:transparent}",
-        ".fill::before{content:\"\";position:absolute;z-index:-2;inset:1px;border-radius:max(0px,calc(var(--r) - 1px));background:var(--bg);pointer-events:none}",
-        ".fill.on::before{background:var(--hbg);transition:background-color 0s linear calc(var(--d) * .75)}",
-        // fill: the whole button is cut to shape once, after the fill is drawn, so no light edge can show through
-        ".fill{border-radius:0;clip-path:inset(0 round var(--r))}.fill:focus-visible{outline-offset:-4px;outline-color:var(--hfg)}",
-        ".dot{position:absolute;z-index:-1;left:50%;top:50%;width:0;height:0;border-radius:50%;background:var(--hbg);transform:translate(-50%,-50%);",
-        "  transition:width calc(var(--d) * 1.2) ease,height calc(var(--d) * 1.2) ease}",
-        ".fill.on .dot{width:var(--grow);height:var(--grow)}",
+        // the fill is painted into the button's own background (one layer, one edge), so no light
+        // ring, gap or notch can show at the rounded edge. --cyhb-fill is registered on the page below.
+        ".b.fill{background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),var(--hbg) calc(var(--cyhb-fill) - 1px),var(--bg) var(--cyhb-fill));",
+        "  transition:--cyhb-fill calc(var(--d) * 1.2) ease,color var(--d) ease,transform var(--d) cubic-bezier(.2,.8,.2,1)}",
+        ".b.fill.on{--cyhb-fill:var(--grow,0px)}",
         // magnetic
         ".magnetic{transition-duration:var(--d),var(--d),.25s,var(--d)}",
         ".magnetic .l{transition:transform .25s cubic-bezier(.2,.8,.2,1)}",
@@ -123,6 +119,15 @@
     }
     var reduced = function () {
         return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    }
+
+    // The fill animates a registered length; @property only works on the page, not inside Shadow DOM.
+    function registerFill() {
+        if (document.getElementById("cyhb-fill-prop")) return
+        var st = document.createElement("style")
+        st.id = "cyhb-fill-prop"
+        st.textContent = '@property --cyhb-fill{syntax:"<length>";inherits:false;initial-value:0px}'
+        document.head.appendChild(st)
     }
 
     class HoverButton extends HTMLElement {
@@ -179,6 +184,7 @@
             var c = this._cfg()
             var fx = c.effect
             var fill = fx === "fill"
+            if (fill) registerFill()
             var hbg = c["hover-background"] || (fill ? c["text-color"] : c.background)
             var hfg = c["hover-text-color"] || (fill ? c.background : c["text-color"])
             var text = c.text || ""
@@ -211,7 +217,6 @@
                 "<style>" + CSS + "</style>" +
                 "<" + tag + ' class="b ' + fx + '" part="button" style="' + esc(vars) + '"' + attrs + ">" +
                 '<span class="sr">' + esc(text) + "</span>" +
-                (fill ? '<span class="dot" aria-hidden="true"></span>' : "") +
                 '<span class="l" aria-hidden="true">' + label + "</span>" +
                 (fx === "arrow"
                     ? '<span class="c" aria-hidden="true">' + ARROW + ARROW + "</span>"
@@ -227,12 +232,11 @@
             var enter = function (e) {
                 if (fill && e && e.clientX != null) {
                     var p = at(e)
-                    var dot = b.querySelector(".dot")
-                    dot.style.left = p.x + "px"
-                    dot.style.top = p.y + "px"
+                    b.style.setProperty("--fx", p.x + "px")
+                    b.style.setProperty("--fy", p.y + "px")
                     // big enough to cover the button from any corner
                     var w = Math.max(p.x, p.r.width - p.x), hh = Math.max(p.y, p.r.height - p.y)
-                    b.style.setProperty("--grow", 2.6 * Math.sqrt(w * w + hh * hh) + 4 + "px") // 30% bigger than needed: the edges are covered while the fill is still fast, not in its slow ending
+                    b.style.setProperty("--grow", 1.3 * Math.sqrt(w * w + hh * hh) + 2 + "px") // 30% past the farthest corner: edges covered while the fill is still fast
                 }
                 if (fx === "wave" && !b.classList.contains("on")) {
                     b.classList.remove("play")
@@ -244,9 +248,8 @@
             var leave = function (e) {
                 if (fill && e && e.clientX != null) {
                     var p = at(e)
-                    var dot = b.querySelector(".dot")
-                    dot.style.left = p.x + "px"
-                    dot.style.top = p.y + "px"
+                    b.style.setProperty("--fx", p.x + "px")
+                    b.style.setProperty("--fy", p.y + "px")
                 }
                 b.classList.remove("on")
             }
