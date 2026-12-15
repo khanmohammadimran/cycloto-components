@@ -1,6 +1,6 @@
 /*!
  * Hover Button — by Cycloto · https://cycloto.com
- * Version 1.0 · Dec 2026
+ * Version 1.1 · Dec 2026
  *
  * A button pack with 6 hover effects in one component. Pick one with the
  * "effect" setting:
@@ -94,10 +94,10 @@
         ".arrow.on .c{transform:scale(1.06)}",
         // spotlight
         ".spotlight::before,.spotlight::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none}",
-        ".spotlight::before{padding:max(1px,var(--bw));z-index:1;background:radial-gradient(var(--spot) circle at var(--x,50%) var(--y,50%),var(--acc),var(--bd) 70%);",
+        ".spotlight::before{padding:max(1.5px,var(--bw));z-index:1;background:radial-gradient(var(--spot) circle at var(--x,50%) var(--y,50%),var(--acc),var(--bd) 70%);",
         "  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}",
         ".spotlight::after{z-index:-1;background:radial-gradient(calc(var(--spot) * .75) circle at var(--x,50%) var(--y,50%),var(--acc),transparent);opacity:0;transition:opacity var(--d) ease}",
-        ".spotlight.on::after{opacity:.14}",
+        ".spotlight.on::after{opacity:.28}",
         // wave
         ".wave .l span{display:inline-block;white-space:pre}",
         ".wave.play .l span{animation:hb-jump calc(var(--d) * 1.2) cubic-bezier(.3,1.5,.5,1) both}",
@@ -244,10 +244,6 @@
                     dot.style.top = p.y + "px"
                 }
                 b.classList.remove("on")
-                if (fx === "magnetic") {
-                    b.style.transform = ""
-                    b.querySelector(".l").style.transform = ""
-                }
             }
             this._on(b, "pointerenter", function (e) {
                 if (e.pointerType !== "touch") enter(e)
@@ -282,13 +278,31 @@
             })
 
             if (fx === "magnetic") {
-                this._on(b, "pointermove", function (e) {
+                // The button starts pulling toward the mouse before it is touched.
+                // Measured on the still host element, so the moving button never jitters.
+                var host = this
+                var lbl = b.querySelector(".l")
+                var raf = 0
+                var pull = function (dx, dy) {
+                    b.style.transform = dx || dy ? "translate(" + dx + "px," + dy + "px)" : ""
+                    lbl.style.transform = dx || dy ? "translate(" + dx * 0.35 + "px," + dy * 0.35 + "px)" : ""
+                }
+                this._on(window, "pointermove", function (e) {
                     if (e.pointerType === "touch" || reduced()) return
-                    var p = at(e)
-                    var dx = (p.x - p.r.width / 2) * c.strength
-                    var dy = (p.y - p.r.height / 2) * c.strength * 1.3
-                    b.style.transform = "translate(" + dx + "px," + dy + "px)"
-                    b.querySelector(".l").style.transform = "translate(" + dx * 0.35 + "px," + dy * 0.35 + "px)"
+                    cancelAnimationFrame(raf)
+                    raf = requestAnimationFrame(function () {
+                        var r = host.getBoundingClientRect()
+                        var m = Math.max(30, h * 0.9) // reach around the button
+                        var x = e.clientX, y = e.clientY
+                        if (x < r.left - m || x > r.right + m || y < r.top - m || y > r.bottom + m) return pull(0, 0)
+                        pull((x - (r.left + r.width / 2)) * c.strength, (y - (r.top + r.height / 2)) * c.strength)
+                    })
+                }, { passive: true })
+                this._on(document.documentElement, "pointerleave", function () {
+                    pull(0, 0)
+                })
+                this._off.push(function () {
+                    cancelAnimationFrame(raf)
                 })
             }
             if (fx === "spotlight") {

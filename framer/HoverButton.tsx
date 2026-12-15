@@ -22,7 +22,7 @@ interface Props {
     accentColor: string
     borderWidth: number
     borderColor: string
-    height: number
+    buttonHeight: number
     padding: number
     radius: number
     duration: number
@@ -57,9 +57,9 @@ const CSS = `
 .cyhb.arrow.on .c svg+svg{transform:translateX(0)}
 .cyhb.arrow.on .c{transform:scale(1.06)}
 .cyhb.spotlight::before,.cyhb.spotlight::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none}
-.cyhb.spotlight::before{padding:max(1px,var(--bw));z-index:1;background:radial-gradient(var(--spot) circle at var(--x,50%) var(--y,50%),var(--acc),var(--bd) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.cyhb.spotlight::before{padding:max(1.5px,var(--bw));z-index:1;background:radial-gradient(var(--spot) circle at var(--x,50%) var(--y,50%),var(--acc),var(--bd) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .cyhb.spotlight::after{z-index:-1;background:radial-gradient(calc(var(--spot) * .75) circle at var(--x,50%) var(--y,50%),var(--acc),transparent);opacity:0;transition:opacity var(--d) ease}
-.cyhb.spotlight.on::after{opacity:.14}
+.cyhb.spotlight.on::after{opacity:.28}
 .cyhb.wave .l span{display:inline-block;white-space:pre}
 .cyhb.wave.play .l span{animation:cyhb-jump calc(var(--d) * 1.2) cubic-bezier(.3,1.5,.5,1) both}
 @keyframes cyhb-jump{0%{transform:translateY(0)}40%{transform:translateY(-.4em)}100%{transform:translateY(0)}}
@@ -82,6 +82,7 @@ function reduced() {
 /**
  * Hover Button
  *
+ * @framerDisableUnlink
  * @framerSupportedLayoutWidth auto
  * @framerSupportedLayoutHeight auto
  */
@@ -89,9 +90,12 @@ export default function HoverButton(props: Props) {
     const {
         effect = "roll", text = "Get started", link, newTab, font, background, textColor,
         hoverColors, hoverBackground, hoverTextColor, accentColor, borderWidth, borderColor,
-        height, padding, radius, duration, strength, showArrow, style,
+        buttonHeight, padding, radius, duration, strength, showArrow, style,
     } = props
+    // Not called "height": Framer passes its own layout height under that name.
+    const height = typeof buttonHeight === "number" && buttonHeight > 0 ? buttonHeight : 48
     const ref = useRef<HTMLElement | null>(null)
+    const wrapRef = useRef<HTMLDivElement | null>(null)
     const labelRef = useRef<HTMLSpanElement | null>(null)
     const dotRef = useRef<HTMLSpanElement | null>(null)
     const timer = useRef<number>(0)
@@ -100,6 +104,41 @@ export default function HoverButton(props: Props) {
     const fill = effect === "fill"
 
     useEffect(() => () => window.clearTimeout(timer.current), [])
+
+    // Magnetic: the button starts pulling toward the mouse before it is touched.
+    // Measured on the still wrapper, so the moving button never jitters.
+    useEffect(() => {
+        if (effect !== "magnetic" || typeof window === "undefined") return
+        let raf = 0
+        const reset = () => {
+            if (ref.current) ref.current.style.transform = ""
+            if (labelRef.current) labelRef.current.style.transform = ""
+        }
+        const move = (e: PointerEvent) => {
+            if (e.pointerType === "touch" || reduced()) return
+            cancelAnimationFrame(raf)
+            raf = requestAnimationFrame(() => {
+                const w = wrapRef.current
+                if (!w || !ref.current || !labelRef.current) return
+                const r = w.getBoundingClientRect()
+                const m = Math.max(30, height * 0.9) // reach around the button
+                const x = e.clientX, y = e.clientY
+                if (x < r.left - m || x > r.right + m || y < r.top - m || y > r.bottom + m) return reset()
+                const dx = (x - (r.left + r.width / 2)) * strength
+                const dy = (y - (r.top + r.height / 2)) * strength
+                ref.current.style.transform = `translate(${dx}px,${dy}px)`
+                labelRef.current.style.transform = `translate(${dx * 0.35}px,${dy * 0.35}px)`
+            })
+        }
+        window.addEventListener("pointermove", move, { passive: true })
+        document.documentElement.addEventListener("pointerleave", reset)
+        return () => {
+            cancelAnimationFrame(raf)
+            window.removeEventListener("pointermove", move)
+            document.documentElement.removeEventListener("pointerleave", reset)
+            reset()
+        }
+    }, [effect, height, strength])
 
     const hbg = hoverColors ? hoverBackground : fill ? textColor : background
     const hfg = hoverColors ? hoverTextColor : fill ? background : textColor
@@ -135,10 +174,6 @@ export default function HoverButton(props: Props) {
     const leave = (e?: React.PointerEvent) => {
         if (e) placeDot(pos(e), false)
         setOn(false)
-        if (effect === "magnetic" && ref.current && labelRef.current) {
-            ref.current.style.transform = ""
-            labelRef.current.style.transform = ""
-        }
     }
 
     const handlers = {
@@ -155,17 +190,11 @@ export default function HoverButton(props: Props) {
             timer.current = window.setTimeout(() => leave(), Math.max(350, duration + 150))
         },
         onPointerMove: (e: React.PointerEvent) => {
+            if (effect !== "spotlight") return
             const p = pos(e)
             if (!p || !ref.current) return
-            if (effect === "spotlight") {
-                ref.current.style.setProperty("--x", p.x + "px")
-                ref.current.style.setProperty("--y", p.y + "px")
-            }
-            if (effect === "magnetic" && e.pointerType !== "touch" && !reduced() && labelRef.current) {
-                const dx = (p.x - p.w / 2) * strength, dy = (p.y - p.h / 2) * strength * 1.3
-                ref.current.style.transform = `translate(${dx}px,${dy}px)`
-                labelRef.current.style.transform = `translate(${dx * 0.35}px,${dy * 0.35}px)`
-            }
+            ref.current.style.setProperty("--x", p.x + "px")
+            ref.current.style.setProperty("--y", p.y + "px")
         },
         onFocus: () => {
             if (ref.current && ref.current.matches(":focus-visible")) enter()
@@ -196,12 +225,20 @@ export default function HoverButton(props: Props) {
     const common = {
         ref: ref as any,
         className,
-        style: { ...vars, fontFamily: "Inter, system-ui, sans-serif", fontSize: 15, fontWeight: 500, letterSpacing: "-0.01em", ...font, lineHeight: 1 },
+        // Size is written inline as well as in the stylesheet, so Framer's site
+        // styles can't squash the button in Preview or on the live site.
+        style: {
+            ...vars, fontFamily: "Inter, system-ui, sans-serif", fontSize: 15, fontWeight: 500, letterSpacing: "-0.01em", ...font,
+            lineHeight: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
+            height, minHeight: height, maxHeight: height, margin: 0, borderRadius: radius, flex: "none",
+            paddingTop: 0, paddingBottom: 0, paddingLeft: padding,
+            paddingRight: effect === "arrow" ? (height - c) / 2 + (on ? 4 : 0) : padding,
+        } as React.CSSProperties,
         ...handlers,
     }
 
     return (
-        <div style={{ display: "inline-flex", ...style }}>
+        <div ref={wrapRef} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", ...style }}>
             <style>{CSS}</style>
             {link ? (
                 <a href={link} target={newTab ? "_blank" : undefined} rel={newTab ? "noopener" : undefined} {...common}>{inner}</a>
@@ -250,10 +287,9 @@ addPropertyControls(HoverButton, {
     },
     borderWidth: { type: ControlType.Number, title: "Border", defaultValue: 0, min: 0, max: 6, step: 1, unit: "px" },
     borderColor: { type: ControlType.Color, title: "Border Color", defaultValue: "rgba(0, 0, 0, 0.12)" },
-    height: { type: ControlType.Number, title: "Height", defaultValue: 48, min: 28, max: 96, step: 1, unit: "px" },
+    buttonHeight: { type: ControlType.Number, title: "Height", defaultValue: 48, min: 28, max: 96, step: 1, unit: "px" },
     padding: { type: ControlType.Number, title: "Padding", defaultValue: 26, min: 0, max: 80, step: 1, unit: "px" },
     radius: { type: ControlType.Number, title: "Radius", defaultValue: 999, min: 0, max: 999, step: 1, unit: "px" },
-    duration: { type: ControlType.Number, title: "Speed", defaultValue: 450, min: 100, max: 1500, step: 25, unit: "ms" },
     strength: {
         type: ControlType.Number,
         title: "Pull",
@@ -268,5 +304,15 @@ addPropertyControls(HoverButton, {
         title: "Arrow Icon",
         defaultValue: false,
         hidden: (p: Props) => p.effect === "arrow",
+    },
+    duration: {
+        type: ControlType.Number,
+        title: "Speed",
+        defaultValue: 450,
+        min: 100,
+        max: 1500,
+        step: 25,
+        unit: "ms",
+        description: "Created by [Cycloto](https://cycloto.com)",
     },
 })
