@@ -1,0 +1,10 @@
+{
+  "name": "liquid-glass-lens-21st",
+  "private": true,
+  "description": "Liquid Glass Lens for 21st.dev (React). Publish with: 21st publish ./liquid-glass-lens.tsx",
+  "license": "MIT",
+  "dependencies": {
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  }
+}
