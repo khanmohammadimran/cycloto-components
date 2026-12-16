@@ -16,6 +16,7 @@ declare global {
         "hover-button": HTMLElement
         "image-burst-gallery": HTMLElement
         "image-mouse-trail": HTMLElement
+        "liquid-glass-lens": HTMLElement
         "scroll-gradient-reveal": HTMLElement
         "scroll-reveal-gallery": HTMLElement
         "stack-spread-gallery": HTMLElement

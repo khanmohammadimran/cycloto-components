@@ -53,6 +53,7 @@ One `<script>` tag, no dependencies. Works in plain HTML, React, Vue, Svelte, We
 | [Hover Button](docs/hover-button.md) | `<hover-button>` | One button, 6 hover effects: text roll, cursor fill, magnetic, arrow slide, spotlight, letter wave | [View](https://cycloto.com/components/button-hover-effects) |
 | [Sticky Navbar](docs/sticky-navbar.md) | `<sticky-navbar>` | Sticky navigation that turns into a floating, blurred bar on scroll, can hide while scrolling down, full-screen mobile menu | [View](https://cycloto.com/components/sticky-navbar) |
 | [Image Mouse Trail](docs/image-mouse-trail.md) | `<image-mouse-trail>` | Photos pop in along the cursor path, then blur away | [View](https://cycloto.com/components/photo-trail) |
+| [Liquid Glass Lens](docs/liquid-glass-lens.md) | `<liquid-glass-lens>` | A liquid glass cursor: a glass lens follows the mouse, magnifies and bends the page with rainbow edges | [View](https://cycloto.com/components/liquid-glass-cursor) |
 
 Each component's page has a copy-paste example and every setting.
 

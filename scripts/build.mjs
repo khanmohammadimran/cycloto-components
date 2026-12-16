@@ -87,7 +87,8 @@ const PAGES = {
     "image-mouse-trail": "photo-trail",
     "image-burst-gallery": "image-burst-gallery",
     "hover-button": "button-hover-effects",
-    "sticky-navbar": "sticky-navbar"
+    "sticky-navbar": "sticky-navbar",
+    "liquid-glass-lens": "liquid-glass-cursor"
 }
 const demoUrl = (n) => "https://cycloto.com/components" + (PAGES[n] ? "/" + PAGES[n] : "")
 const KIND = { NUM: "number", STR: "text", TEXT: "text", BOOL: "true / false" }
