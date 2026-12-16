@@ -13,11 +13,13 @@ declare global {
         "edge-blur-carousel": HTMLElement
         "floating-hero": HTMLElement
         "helix-scroll-gallery": HTMLElement
+        "hover-button": HTMLElement
         "image-burst-gallery": HTMLElement
         "image-mouse-trail": HTMLElement
         "scroll-gradient-reveal": HTMLElement
         "scroll-reveal-gallery": HTMLElement
         "stack-spread-gallery": HTMLElement
+        "sticky-navbar": HTMLElement
         "sticky-parallax-slider": HTMLElement
     }
 }

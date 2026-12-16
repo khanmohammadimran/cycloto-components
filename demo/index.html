@@ -11,11 +11,12 @@
   section{border-top:1px solid #1d1d1d}
   section>header{display:flex;align-items:baseline;gap:12px;padding:48px 24px 24px}
   h2{margin:0;font-size:28px;font-weight:600}code{color:#7aa2ff;font-size:14px}
+  #sticky-navbar sticky-navbar{position:relative}
   #blur-scroll-text blur-scroll-text{padding:20vh 24px 40vh;max-width:900px}
 </style>
 </head>
 <body>
-<nav><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#floating-hero">Floating Hero</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#hover-button">Hover Button</a><a href="#image-burst-gallery">Image Burst Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a></nav>
+<nav><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#floating-hero">Floating Hero</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#hover-button">Hover Button</a><a href="#image-burst-gallery">Image Burst Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#sticky-navbar">Sticky Navbar</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a></nav>
 <section id="blur-scroll-text">
 <header><h2>Blur Scroll Text</h2><code>&lt;blur-scroll-text&gt;</code></header>
 <!-- Blur Scroll Text by Cycloto · https://cycloto.com -->
@@ -525,6 +526,25 @@
   <img src="https://framerusercontent.com/images/dnVS0tLuXXm7g0DaniFUmjgKM.png?scale-down-to=1024" alt="Red and white metal facade">
   <img src="https://framerusercontent.com/images/Rm6FnzidM7zzCW8At20wY2SSKQ.png?scale-down-to=1024" alt="Modern architecture">
 </stack-spread-gallery>
+</section>
+<section id="sticky-navbar">
+<header><h2>Sticky Navbar</h2><code>&lt;sticky-navbar&gt;</code></header>
+<!-- Sticky Navbar by Cycloto · https://cycloto.com -->
+<!-- Put it at the top of your page. Change the logo, the links (the <a> lines) and the button. -->
+<!-- on-scroll: float (floating rounded bar) or bar (full width). All settings are optional: delete any line to use its default. -->
+<style>
+  sticky-navbar:not(:defined){display:block;height:72px;visibility:hidden}
+</style>
+<sticky-navbar
+  logo-text="Studio" logo-link="/"
+  button-text="Get started" button-link="#contact"
+  on-scroll="float" hide-on-scroll="false"
+  scrolled-background="rgba(17, 17, 19, 0.72)" menu-below="810">
+  <a href="#work">Work</a>
+  <a href="#services">Services</a>
+  <a href="#about">About</a>
+  <a href="#journal">Journal</a>
+</sticky-navbar>
 </section>
 <section id="sticky-parallax-slider">
 <header><h2>Sticky Parallax Slider</h2><code>&lt;sticky-parallax-slider&gt;</code></header>

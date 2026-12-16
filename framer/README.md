@@ -13,6 +13,7 @@ Native Framer versions with property controls (colours, sizes, speeds and images
 | `ImageMouseTrail.tsx` | Image Mouse Trail |
 | `ScrollRevealGallery.tsx` | Scroll Reveal Gallery (scroll or auto play, images and videos) |
 | `StackSpreadGallery.tsx` | Stack Spread Gallery |
+| `StickyNavbar.tsx` | Sticky Navbar (floating or full-width on scroll, hide on scroll, full-screen mobile menu) |
 | `StickyParallaxSlider.tsx` | Sticky Parallax Slider |
 
 ## How to add one to your Framer project

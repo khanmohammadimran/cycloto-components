@@ -56,6 +56,7 @@ writeFileSync(
   section{border-top:1px solid #1d1d1d}
   section>header{display:flex;align-items:baseline;gap:12px;padding:48px 24px 24px}
   h2{margin:0;font-size:28px;font-weight:600}code{color:#7aa2ff;font-size:14px}
+  #sticky-navbar sticky-navbar{position:relative}
   #blur-scroll-text blur-scroll-text{padding:20vh 24px 40vh;max-width:900px}
 </style>
 </head>
@@ -85,7 +86,8 @@ const PAGES = {
     "stack-spread-gallery": "stack-spread-gallery",
     "image-mouse-trail": "photo-trail",
     "image-burst-gallery": "image-burst-gallery",
-    "hover-button": "button-hover-effects"
+    "hover-button": "button-hover-effects",
+    "sticky-navbar": "sticky-navbar"
 }
 const demoUrl = (n) => "https://cycloto.com/components" + (PAGES[n] ? "/" + PAGES[n] : "")
 const KIND = { NUM: "number", STR: "text", TEXT: "text", BOOL: "true / false" }
