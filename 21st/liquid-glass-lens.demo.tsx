@@ -17,9 +17,9 @@ const settings = {
 }
 
 const photos = [
-    { src: "https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=600&q=80&auto=format&fit=crop", alt: "Pink and teal paint swirl" },
-    { src: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&q=80&auto=format&fit=crop", alt: "Soft colourful gradient waves" },
-    { src: "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=600&q=80&auto=format&fit=crop", alt: "Blue abstract light shapes" },
+    { src: "https://cdn.jsdelivr.net/gh/khanmohammadimran/cycloto-components@main/21st/images/sunflower.webp", alt: "Yellow sunflower against a blue summer sky" },
+    { src: "https://cdn.jsdelivr.net/gh/khanmohammadimran/cycloto-components@main/21st/images/maple-leaf.webp", alt: "Red maple leaf floating in a rainy puddle" },
+    { src: "https://cdn.jsdelivr.net/gh/khanmohammadimran/cycloto-components@main/21st/images/portrait.webp", alt: "Side profile of a man in a dark turtleneck on an amber background" },
 ]
 
 export default function Demo(props: Partial<LiquidGlassLensProps>) {
