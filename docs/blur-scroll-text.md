@@ -2,7 +2,7 @@
 
 A paragraph that comes into focus as you scroll. Each word or letter starts blurred and clears in a soft wave, with one of five styles: rise (Focus Rise), fold (Fold Up), wash (Colour Wash), zoom (Zoom Focus) and bloom (Centre Bloom). The wave follows the scroll with a little smoothing, or plays once when the text comes into view. The text uses your page's font, size and colour, so style it like any other paragraph. Works on any website. No libraries needed.
 
-**Live demo:** [cycloto.com/components](https://cycloto.com/components)
+**Live demo:** [cycloto.com/components/blur-scroll-text](https://cycloto.com/components/blur-scroll-text)
 
 ## Add it to your website
 

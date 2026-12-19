@@ -49,7 +49,7 @@ One `<script>` tag, no dependencies. Works in plain HTML, React, Vue, Svelte, We
 | [Scroll Reveal Gallery](docs/scroll-reveal-gallery.md) | `<scroll-reveal-gallery>` | Full-screen photos and videos wipe in sideways, the big title swapping along the wipe edge; on scroll or auto play | [View](https://cycloto.com/components/scroll-reveal-gallery) |
 | [Floating Image Hero](docs/floating-hero.md) | `<floating-hero>` | Images float in 3D around a rolling headline | [View](https://cycloto.com/components/floating-image) |
 | [Scroll Gradient Reveal](docs/scroll-gradient-reveal.md) | `<scroll-gradient-reveal>` | A glowing gradient rises as you scroll | [View](https://cycloto.com/components/scroll-gradient-reveal) |
-| [Blur Scroll Text](docs/blur-scroll-text.md) | `<blur-scroll-text>` | A paragraph comes into focus word by word as you scroll | Coming soon |
+| [Blur Scroll Text](docs/blur-scroll-text.md) | `<blur-scroll-text>` | A paragraph comes into focus word by word as you scroll, with 5 effects: rise, fold, colour wash, zoom and centre bloom | [View](https://cycloto.com/components/blur-scroll-text) |
 | [Hover Button](docs/hover-button.md) | `<hover-button>` | One button, 6 hover effects: text roll, cursor fill, magnetic, arrow slide, spotlight, letter wave | [View](https://cycloto.com/components/button-hover-effects) |
 | [Sticky Navbar](docs/sticky-navbar.md) | `<sticky-navbar>` | Sticky navigation that turns into a floating, blurred bar on scroll, can hide while scrolling down, full-screen mobile menu | [View](https://cycloto.com/components/sticky-navbar) |
 | [Image Mouse Trail](docs/image-mouse-trail.md) | `<image-mouse-trail>` | Photos pop in along the cursor path, then blur away | [View](https://cycloto.com/components/photo-trail) |
