@@ -22,6 +22,7 @@ declare global {
         "stack-spread-gallery": HTMLElement
         "sticky-navbar": HTMLElement
         "morphing-menu": HTMLElement
+        "live-cms-search": HTMLElement
         "sticky-parallax-slider": HTMLElement
     }
 }

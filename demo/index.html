@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<nav><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#floating-hero">Floating Hero</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#hover-button">Hover Button</a><a href="#image-burst-gallery">Image Burst Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#liquid-glass-lens">Liquid Glass Lens</a><a href="#morphing-menu">Morphing Menu</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#sticky-navbar">Sticky Navbar</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a></nav>
+<nav><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#floating-hero">Floating Hero</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#hover-button">Hover Button</a><a href="#image-burst-gallery">Image Burst Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#liquid-glass-lens">Liquid Glass Lens</a><a href="#live-cms-search">Live Cms Search</a><a href="#morphing-menu">Morphing Menu</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#sticky-navbar">Sticky Navbar</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a></nav>
 <section id="blur-scroll-text">
 <header><h2>Blur Scroll Text</h2><code>&lt;blur-scroll-text&gt;</code></header>
 <!-- Blur Scroll Text by Cycloto · https://cycloto.com -->
@@ -437,6 +437,72 @@
   hide-cursor="false"
   touch-mode="off"
 ></liquid-glass-lens>
+</section>
+<section id="live-cms-search">
+<header><h2>Live Cms Search</h2><code>&lt;live-cms-search&gt;</code></header>
+<!-- Live CMS Search by Cycloto · https://cycloto.com -->
+<!-- 1. Put the search bar above your list of cards (a blog, portfolio, CMS collection list...). -->
+<!-- 2. Add data-search-item to each card, and data-search-category to the category text inside it. -->
+<!--    Webflow: add them as custom attributes. Already have a class on your cards? Use items=".your-card" instead. -->
+<!-- All settings are optional: delete any line to use its default. -->
+<style>
+  live-cms-search:not(:defined){display:block;height:112px;visibility:hidden}
+  .demo-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:32px;font-family:system-ui,sans-serif}
+  .demo-card{padding:20px;border-radius:16px;background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.06)}
+  .demo-card h3{margin:0 0 6px;font-size:18px;color:#141414}
+  .demo-card p{margin:0 0 14px;font-size:14px;line-height:1.5;color:#6B6862}
+  .demo-card span{font-size:12px;color:#8A8780}
+</style>
+
+<live-cms-search
+  placeholder="Search projects…"
+  items="[data-search-item]"
+  category="[data-search-category]"
+  align="left" match="all" save-in-url="true">
+</live-cms-search>
+
+<div class="demo-list">
+  <article class="demo-card" data-search-item>
+    <h3>Concrete House</h3>
+    <p>A quiet home of raw concrete, oak and big windows.</p>
+    <span data-search-category>Architecture</span>
+  </article>
+  <article class="demo-card" data-search-item>
+    <h3>Linen Loft</h3>
+    <p>Soft linen, warm light and a calm reading corner.</p>
+    <span data-search-category>Interior</span>
+  </article>
+  <article class="demo-card" data-search-item>
+    <h3>Desert Pavilion</h3>
+    <p>A shaded pavilion built from local stone.</p>
+    <span data-search-category>Architecture</span>
+  </article>
+  <article class="demo-card" data-search-item>
+    <h3>Mountain Lake</h3>
+    <p>Still water, pine trees and the first snow.</p>
+    <span data-search-category>Nature</span>
+  </article>
+  <article class="demo-card" data-search-item>
+    <h3>Ceramic Vase</h3>
+    <p>Hand-thrown stoneware with a matte white glaze.</p>
+    <span data-search-category>Objects</span>
+  </article>
+  <article class="demo-card" data-search-item>
+    <h3>Oak Kitchen</h3>
+    <p>Solid oak cabinets and a stone worktop.</p>
+    <span data-search-category>Interior</span>
+  </article>
+  <article class="demo-card" data-search-item>
+    <h3>Glass Studio</h3>
+    <p>A light-filled studio with a garden view.</p>
+    <span data-search-category>Architecture</span>
+  </article>
+  <article class="demo-card" data-search-item>
+    <h3>Brass Lamp</h3>
+    <p>A small reading lamp in brushed brass.</p>
+    <span data-search-category>Objects</span>
+  </article>
+</div>
 </section>
 <section id="morphing-menu">
 <header><h2>Morphing Menu</h2><code>&lt;morphing-menu&gt;</code></header>

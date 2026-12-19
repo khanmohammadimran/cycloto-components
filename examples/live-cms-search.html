@@ -1,0 +1,63 @@
+<!-- Live CMS Search by Cycloto · https://cycloto.com -->
+<!-- 1. Put the search bar above your list of cards (a blog, portfolio, CMS collection list...). -->
+<!-- 2. Add data-search-item to each card, and data-search-category to the category text inside it. -->
+<!--    Webflow: add them as custom attributes. Already have a class on your cards? Use items=".your-card" instead. -->
+<!-- All settings are optional: delete any line to use its default. -->
+<style>
+  live-cms-search:not(:defined){display:block;height:112px;visibility:hidden}
+  .demo-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:32px;font-family:system-ui,sans-serif}
+  .demo-card{padding:20px;border-radius:16px;background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.06)}
+  .demo-card h3{margin:0 0 6px;font-size:18px;color:#141414}
+  .demo-card p{margin:0 0 14px;font-size:14px;line-height:1.5;color:#6B6862}
+  .demo-card span{font-size:12px;color:#8A8780}
+</style>
+
+<live-cms-search
+  placeholder="Search projects…"
+  items="[data-search-item]"
+  category="[data-search-category]"
+  align="left" match="all" save-in-url="true">
+</live-cms-search>
+
+<div class="demo-list">
+  <article class="demo-card" data-search-item>
+    <h3>Concrete House</h3>
+    <p>A quiet home of raw concrete, oak and big windows.</p>
+    <span data-search-category>Architecture</span>
+  </article>
+  <article class="demo-card" data-search-item>
+    <h3>Linen Loft</h3>
+    <p>Soft linen, warm light and a calm reading corner.</p>
+    <span data-search-category>Interior</span>
+  </article>
+  <article class="demo-card" data-search-item>
+    <h3>Desert Pavilion</h3>
+    <p>A shaded pavilion built from local stone.</p>
+    <span data-search-category>Architecture</span>
+  </article>
+  <article class="demo-card" data-search-item>
+    <h3>Mountain Lake</h3>
+    <p>Still water, pine trees and the first snow.</p>
+    <span data-search-category>Nature</span>
+  </article>
+  <article class="demo-card" data-search-item>
+    <h3>Ceramic Vase</h3>
+    <p>Hand-thrown stoneware with a matte white glaze.</p>
+    <span data-search-category>Objects</span>
+  </article>
+  <article class="demo-card" data-search-item>
+    <h3>Oak Kitchen</h3>
+    <p>Solid oak cabinets and a stone worktop.</p>
+    <span data-search-category>Interior</span>
+  </article>
+  <article class="demo-card" data-search-item>
+    <h3>Glass Studio</h3>
+    <p>A light-filled studio with a garden view.</p>
+    <span data-search-category>Architecture</span>
+  </article>
+  <article class="demo-card" data-search-item>
+    <h3>Brass Lamp</h3>
+    <p>A small reading lamp in brushed brass.</p>
+    <span data-search-category>Objects</span>
+  </article>
+</div>

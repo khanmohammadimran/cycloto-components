@@ -53,6 +53,7 @@ One `<script>` tag, no dependencies. Works in plain HTML, React, Vue, Svelte, We
 | [Hover Button](docs/hover-button.md) | `<hover-button>` | One button, 6 hover effects: text roll, cursor fill, magnetic, arrow slide, spotlight, letter wave | [View](https://cycloto.com/components/button-hover-effects) |
 | [Sticky Navbar](docs/sticky-navbar.md) | `<sticky-navbar>` | Sticky navigation that turns into a floating, blurred bar on scroll, can hide while scrolling down, full-screen mobile menu | [View](https://cycloto.com/components/sticky-navbar) |
 | [Morphing Menu](docs/morphing-menu.md) | `<morphing-menu>` | Hamburger menu that morphs into a side panel; hover a link to slide its image into a preview card | [View](https://cycloto.com/components/morphing-menu-navbar) |
+| [Live CMS Search](docs/live-cms-search.md) | `<live-cms-search>` | Search bar and category filter for any list of cards (blog, portfolio, CMS list): instant results, highlighted matches, shareable links | [View](https://cycloto.com/components/framer-cms-search) |
 | [Image Mouse Trail](docs/image-mouse-trail.md) | `<image-mouse-trail>` | Photos pop in along the cursor path, then blur away | [View](https://cycloto.com/components/photo-trail) |
 | [Liquid Glass Lens](docs/liquid-glass-lens.md) | `<liquid-glass-lens>` | A liquid glass cursor: a glass lens follows the mouse, magnifies and bends the page with rainbow edges | [View](https://cycloto.com/components/liquid-glass-cursor) |
 
