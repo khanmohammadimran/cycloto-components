@@ -1,0 +1,19 @@
+<!-- Morphing Menu by Cycloto · https://cycloto.com -->
+<!-- Put it at the top of your page. Change the logo, the links (the <a> lines) and the bottom card. -->
+<!-- Hover images: data-image="photo address" on a link, with an optional data-caption. All settings are optional: delete any line to use its default. -->
+<!-- position="fixed" keeps the bar at the top of the screen while you scroll. -->
+<style>
+  morphing-menu:not(:defined){display:block;height:92px;visibility:hidden}
+</style>
+<morphing-menu
+  logo-text="Studio" logo-link="/"
+  label-text="Menu" close-text="Close"
+  button-color="#FFFFFF" close-button-color="#FF8A1F"
+  panel-color="#FFFFFF" link-color="#111111"
+  card-title="Contact" card-link="#contact"
+  card-image="https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=900&q=80&auto=format&fit=crop">
+  <a href="#work" data-image="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=900&q=80&auto=format&fit=crop" data-caption="Selected work">Work</a>
+  <a href="#about" data-image="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=80&auto=format&fit=crop">About</a>
+  <a href="#services" data-image="https://images.unsplash.com/photo-1494905998402-395d579af36f?w=900&q=80&auto=format&fit=crop">Services</a>
+  <a href="#journal" data-image="https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=900&q=80&auto=format&fit=crop">Journal</a>
+</morphing-menu>

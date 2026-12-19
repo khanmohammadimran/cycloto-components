@@ -21,6 +21,7 @@ declare global {
         "scroll-reveal-gallery": HTMLElement
         "stack-spread-gallery": HTMLElement
         "sticky-navbar": HTMLElement
+        "morphing-menu": HTMLElement
         "sticky-parallax-slider": HTMLElement
     }
 }

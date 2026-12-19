@@ -15,6 +15,7 @@ Native Framer versions with property controls (colours, sizes, speeds and images
 | `ScrollRevealGallery.tsx` | Scroll Reveal Gallery (scroll or auto play, images and videos) |
 | `StackSpreadGallery.tsx` | Stack Spread Gallery |
 | `StickyNavbar.tsx` | Sticky Navbar (floating or full-width on scroll, hide on scroll, full-screen mobile menu) |
+| `MorphingMenu.tsx` | Morphing Menu (hamburger button morphs into a side panel, hover images in a preview card) |
 | `StickyParallaxSlider.tsx` | Sticky Parallax Slider |
 
 ## How to add one to your Framer project

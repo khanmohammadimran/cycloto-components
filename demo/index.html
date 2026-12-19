@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<nav><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#floating-hero">Floating Hero</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#hover-button">Hover Button</a><a href="#image-burst-gallery">Image Burst Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#liquid-glass-lens">Liquid Glass Lens</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#sticky-navbar">Sticky Navbar</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a></nav>
+<nav><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#floating-hero">Floating Hero</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#hover-button">Hover Button</a><a href="#image-burst-gallery">Image Burst Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#liquid-glass-lens">Liquid Glass Lens</a><a href="#morphing-menu">Morphing Menu</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#sticky-navbar">Sticky Navbar</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a></nav>
 <section id="blur-scroll-text">
 <header><h2>Blur Scroll Text</h2><code>&lt;blur-scroll-text&gt;</code></header>
 <!-- Blur Scroll Text by Cycloto · https://cycloto.com -->
@@ -437,6 +437,28 @@
   hide-cursor="false"
   touch-mode="off"
 ></liquid-glass-lens>
+</section>
+<section id="morphing-menu">
+<header><h2>Morphing Menu</h2><code>&lt;morphing-menu&gt;</code></header>
+<!-- Morphing Menu by Cycloto · https://cycloto.com -->
+<!-- Put it at the top of your page. Change the logo, the links (the <a> lines) and the bottom card. -->
+<!-- Hover images: data-image="photo address" on a link, with an optional data-caption. All settings are optional: delete any line to use its default. -->
+<!-- position="fixed" keeps the bar at the top of the screen while you scroll. -->
+<style>
+  morphing-menu:not(:defined){display:block;height:92px;visibility:hidden}
+</style>
+<morphing-menu
+  logo-text="Studio" logo-link="/"
+  label-text="Menu" close-text="Close"
+  button-color="#FFFFFF" close-button-color="#FF8A1F"
+  panel-color="#FFFFFF" link-color="#111111"
+  card-title="Contact" card-link="#contact"
+  card-image="https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=900&q=80&auto=format&fit=crop">
+  <a href="#work" data-image="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=900&q=80&auto=format&fit=crop" data-caption="Selected work">Work</a>
+  <a href="#about" data-image="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=80&auto=format&fit=crop">About</a>
+  <a href="#services" data-image="https://images.unsplash.com/photo-1494905998402-395d579af36f?w=900&q=80&auto=format&fit=crop">Services</a>
+  <a href="#journal" data-image="https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=900&q=80&auto=format&fit=crop">Journal</a>
+</morphing-menu>
 </section>
 <section id="scroll-gradient-reveal">
 <header><h2>Scroll Gradient Reveal</h2><code>&lt;scroll-gradient-reveal&gt;</code></header>

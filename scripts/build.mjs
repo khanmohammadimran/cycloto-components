@@ -89,7 +89,8 @@ const PAGES = {
     "hover-button": "button-hover-effects",
     "sticky-navbar": "sticky-navbar",
     "liquid-glass-lens": "liquid-glass-cursor",
-    "blur-scroll-text": "blur-scroll-text"
+    "blur-scroll-text": "blur-scroll-text",
+    "morphing-menu": "morphing-menu-navbar"
 }
 const demoUrl = (n) => "https://cycloto.com/components" + (PAGES[n] ? "/" + PAGES[n] : "")
 const KIND = { NUM: "number", STR: "text", TEXT: "text", BOOL: "true / false" }
