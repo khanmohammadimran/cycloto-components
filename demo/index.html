@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<nav><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#floating-hero">Floating Hero</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#hover-button">Hover Button</a><a href="#image-burst-gallery">Image Burst Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#liquid-glass-lens">Liquid Glass Lens</a><a href="#live-cms-search">Live Cms Search</a><a href="#morphing-menu">Morphing Menu</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#sticky-navbar">Sticky Navbar</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a></nav>
+<nav><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#floating-hero">Floating Hero</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#hover-button">Hover Button</a><a href="#image-burst-gallery">Image Burst Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#liquid-glass-lens">Liquid Glass Lens</a><a href="#live-cms-search">Live Cms Search</a><a href="#morphing-menu">Morphing Menu</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#step-by-step-form">Step By Step Form</a><a href="#sticky-navbar">Sticky Navbar</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a></nav>
 <section id="blur-scroll-text">
 <header><h2>Blur Scroll Text</h2><code>&lt;blur-scroll-text&gt;</code></header>
 <!-- Blur Scroll Text by Cycloto · https://cycloto.com -->
@@ -637,6 +637,42 @@
   <img src="https://framerusercontent.com/images/dnVS0tLuXXm7g0DaniFUmjgKM.png?scale-down-to=1024" alt="Red and white metal facade">
   <img src="https://framerusercontent.com/images/Rm6FnzidM7zzCW8At20wY2SSKQ.png?scale-down-to=1024" alt="Modern architecture">
 </stack-spread-gallery>
+</section>
+<section id="step-by-step-form">
+<header><h2>Step By Step Form</h2><code>&lt;step-by-step-form&gt;</code></header>
+<!-- Step by Step Form by Cycloto · https://cycloto.com -->
+<!-- 1. To get the answers by email, make a free form at formspree.io (or Getform, Basin, Make, Zapier) and paste its link into action="". -->
+<!-- 2. Edit the questions below. Each <div> is one step. data-type is one of: -->
+<!--    single (pick one), multi (pick many), text (short answer), message (long answer), email, phone, details (name + email). -->
+<!--    data-name is the field name you'll see in the email. Add data-required="false" to make a step optional. -->
+<!-- All settings are optional: delete any line to use its default. -->
+<style>
+  step-by-step-form:not(:defined){display:block;min-height:100vh;background:#04050B}
+</style>
+
+<step-by-step-form
+  action=""
+  background="silk"
+  shader-color-1="#2440FF" shader-color-2="#7B5CFF" shader-color-3="#00B8FF"
+  submit-text="Send message"
+  success-title="Thanks, {name}!">
+  <div data-type="single" data-name="service"
+    data-question="What can we help you with?"
+    data-subtitle="Pick the one that fits best."
+    data-options="Website, Branding, Product design, Something else"></div>
+  <div data-type="single" data-name="budget"
+    data-question="What's your budget?"
+    data-subtitle="A rough range is fine."
+    data-options="Under $5k, $5k – $15k, $15k – $50k, $50k+"></div>
+  <div data-type="message" data-name="message"
+    data-question="Tell us about your project"
+    data-subtitle="Goals, timeline, links: anything that helps."
+    data-placeholder="We're launching a new product and need…"></div>
+  <div data-type="details"
+    data-question="How can we reach you?"
+    data-subtitle="We'll reply within one business day."
+    data-ask-phone="false" data-ask-company="true"></div>
+</step-by-step-form>
 </section>
 <section id="sticky-navbar">
 <header><h2>Sticky Navbar</h2><code>&lt;sticky-navbar&gt;</code></header>

@@ -1,0 +1,33 @@
+<!-- Step by Step Form by Cycloto · https://cycloto.com -->
+<!-- 1. To get the answers by email, make a free form at formspree.io (or Getform, Basin, Make, Zapier) and paste its link into action="". -->
+<!-- 2. Edit the questions below. Each <div> is one step. data-type is one of: -->
+<!--    single (pick one), multi (pick many), text (short answer), message (long answer), email, phone, details (name + email). -->
+<!--    data-name is the field name you'll see in the email. Add data-required="false" to make a step optional. -->
+<!-- All settings are optional: delete any line to use its default. -->
+<style>
+  step-by-step-form:not(:defined){display:block;min-height:100vh;background:#04050B}
+</style>
+
+<step-by-step-form
+  action=""
+  background="silk"
+  shader-color-1="#2440FF" shader-color-2="#7B5CFF" shader-color-3="#00B8FF"
+  submit-text="Send message"
+  success-title="Thanks, {name}!">
+  <div data-type="single" data-name="service"
+    data-question="What can we help you with?"
+    data-subtitle="Pick the one that fits best."
+    data-options="Website, Branding, Product design, Something else"></div>
+  <div data-type="single" data-name="budget"
+    data-question="What's your budget?"
+    data-subtitle="A rough range is fine."
+    data-options="Under $5k, $5k – $15k, $15k – $50k, $50k+"></div>
+  <div data-type="message" data-name="message"
+    data-question="Tell us about your project"
+    data-subtitle="Goals, timeline, links: anything that helps."
+    data-placeholder="We're launching a new product and need…"></div>
+  <div data-type="details"
+    data-question="How can we reach you?"
+    data-subtitle="We'll reply within one business day."
+    data-ask-phone="false" data-ask-company="true"></div>
+</step-by-step-form>

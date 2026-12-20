@@ -23,6 +23,7 @@ declare global {
         "sticky-navbar": HTMLElement
         "morphing-menu": HTMLElement
         "live-cms-search": HTMLElement
+        "step-by-step-form": HTMLElement
         "sticky-parallax-slider": HTMLElement
     }
 }

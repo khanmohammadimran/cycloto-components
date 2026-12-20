@@ -17,6 +17,7 @@ Native Framer versions with property controls (colours, sizes, speeds and images
 | `StickyNavbar.tsx` | Sticky Navbar (floating or full-width on scroll, hide on scroll, full-screen mobile menu) |
 | `MorphingMenu.tsx` | Morphing Menu (hamburger button morphs into a side panel, hover images in a preview card) |
 | `LiveCMSSearch.tsx` | Live CMS Search (search bar and category pills that filter a CMS Collection List; name the card layer "Search Item") |
+| `StepByStepForm.tsx` | Step by Step Form (multi-step contact form on a glass card; answers go to the On Submit event) |
 | `StickyParallaxSlider.tsx` | Sticky Parallax Slider |
 
 ## How to add one to your Framer project
