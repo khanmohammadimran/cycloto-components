@@ -21,6 +21,9 @@ import { addPropertyControls, ControlType, useIsStaticRenderer } from "framer"
 // Touch, mouse and pen: swipe sideways to move, swipe down to close, pinch,
 // scroll or double-click/double-tap to zoom, and drag a zoomed image around.
 // Videos: upload, .mp4 link, YouTube or Vimeo (they play with sound).
+// Page mode: instead of its own grid, the lightbox opens images already on the
+// page, such as a CMS Collection List: name each item's layer "Lightbox Item"
+// (and an optional text layer inside it "Caption").
 
 interface ImageValue {
     src?: string
@@ -36,6 +39,9 @@ interface Item {
 }
 
 interface Props {
+    source: "list" | "page"
+    layerName: string
+    captionLayer: string
     items: Item[]
     columns: number
     gap: number
@@ -105,6 +111,54 @@ function videoOf(it: Item): Video | null {
         }
     }
     return { kind: "file", src: u }
+}
+
+// ---- Page mode helpers ----
+interface PageEl {
+    el: HTMLElement // the layer named "Lightbox Item"
+    media: HTMLElement // the image or video inside it
+}
+
+const byName = (name: string) => '[data-framer-name="' + String(name).replace(/["\\]/g, "\\$&") + '"]'
+
+// Finds every layer with the given name on the page (outermost only) and reads
+// its image or video, plus the caption text if there is one.
+function scanPage(layerName: string, captionLayer: string): { els: PageEl[]; items: Item[] } {
+    const found = Array.from(document.querySelectorAll<HTMLElement>(byName(layerName)))
+    const tops = found.filter((el) => !found.some((o) => o !== el && o.contains(el)))
+    const els: PageEl[] = []
+    const items: Item[] = []
+    tops.forEach((el) => {
+        const media = el.querySelector<HTMLElement>("img, video")
+        if (!media) return
+        const capEl = captionLayer ? el.querySelector<HTMLElement>(byName(captionLayer)) : null
+        const caption = capEl ? (capEl.textContent || "").trim() : ""
+        if (media.tagName === "VIDEO") {
+            const v = media as HTMLVideoElement
+            const src = v.currentSrc || v.src || (v.querySelector("source") as HTMLSourceElement | null)?.src || ""
+            if (!src) return
+            items.push({ video: src, image: { src: v.poster || undefined, alt: v.getAttribute("aria-label") || "" }, caption })
+        } else {
+            const img = media as HTMLImageElement
+            if (!img.currentSrc && !img.src) return
+            items.push({ image: { src: img.src, srcSet: img.srcset || undefined, alt: img.alt || "" }, caption })
+        }
+        els.push({ el, media })
+    })
+    return { els, items }
+}
+
+// The rounded corners of an image on the page (from the image or the frame
+// around it), so the open animation starts with the same shape.
+function radiusOf(media: HTMLElement, stop: HTMLElement) {
+    let node: HTMLElement | null = media
+    while (node) {
+        const r = parseFloat(getComputedStyle(node).borderTopLeftRadius)
+        if (r > 0) return r
+        if (node === stop) break
+        node = node.parentElement
+    }
+    return 0
 }
 
 function posterOf(it: Item) {
@@ -345,6 +399,9 @@ function Slide(p: {
  */
 export default function ZoomLightbox(props: Props) {
     const {
+        source = "list",
+        layerName = "Lightbox Item",
+        captionLayer = "Caption",
         items = [],
         columns = 3,
         gap = 12,
@@ -373,10 +430,14 @@ export default function ZoomLightbox(props: Props) {
     const isStatic = useIsStaticRenderer()
     const reduceMotion = useReducedMotion()
 
+    const fromPage = source === "page"
+    const pageEls = useRef<PageEl[]>([])
+    const [pageItems, setPageItems] = useState<Item[]>([])
+
     const picked = (items || []).filter(
         (it) => it && ((it.image && it.image.src) || it.video || (it.videoLink && it.videoLink.trim()))
     )
-    const list = picked.length ? picked : DEFAULT_ITEMS
+    const list = fromPage ? pageItems : picked.length ? picked : DEFAULT_ITEMS
     const count = list.length
     const cols = Math.max(1, Math.round(columns || 1))
     const thumbsOn = thumbnails && count > 1
@@ -389,7 +450,7 @@ export default function ZoomLightbox(props: Props) {
     const lowSrc = useRef<Record<number, string>>({})
     const running = useRef<{ stop: () => void }[]>([])
     const busy = useRef(false)
-    const returnFocus = useRef<HTMLButtonElement | null>(null)
+    const returnFocus = useRef<HTMLElement | null>(null)
     const stageRef = useRef<HTMLDivElement>(null)
     const ctl = useRef<SlideCtl | null>(null)
     const box = useRef<Rect>({ x: 0, y: 0, w: 1, h: 1 })
@@ -439,12 +500,29 @@ export default function ZoomLightbox(props: Props) {
 
     const isVideo = (i: number | null) => i !== null && !!list[i] && !!videoOf(list[i])
 
+    // Where each item sits on the page: a grid tile, or (page mode) the image
+    // inside a "Lightbox Item" layer.
+    const anchorOf = (i: number): HTMLElement | null =>
+        fromPage ? (pageEls.current[i] ? pageEls.current[i].media : null) : thumbRefs.current[i] || null
+    const imgOf = (a: HTMLElement | null) =>
+        a ? (a.tagName === "IMG" ? (a as HTMLImageElement) : a.querySelector("img")) : null
+    const startRadius = (i: number) => {
+        if (!fromPage) return thumbRadius
+        const p = pageEls.current[i]
+        return p ? radiusOf(p.media, p.el) : 0
+    }
+
     const aspectFor = (i: number) => {
         const v = videoOf(list[i])
-        if (v) return v.aspect || vAspects[i] || 16 / 9
+        if (v) {
+            if (v.aspect) return v.aspect
+            if (vAspects[i]) return vAspects[i]
+            const a = anchorOf(i)
+            const ve = a && a.tagName === "VIDEO" ? (a as HTMLVideoElement) : null
+            return ve && ve.videoWidth ? ve.videoWidth / ve.videoHeight : 16 / 9
+        }
         if (aspects[i]) return aspects[i]
-        const btn = thumbRefs.current[i]
-        const img = btn ? btn.querySelector("img") : null
+        const img = imgOf(anchorOf(i))
         if (img && img.naturalWidth && img.naturalHeight) return img.naturalWidth / img.naturalHeight
         return 1.5
     }
@@ -463,13 +541,14 @@ export default function ZoomLightbox(props: Props) {
 
     const openAt = (i: number) => {
         if (isStatic || busy.current || index !== null) return
-        const btn = thumbRefs.current[i]
+        const btn = anchorOf(i)
         if (!btn) return
         const r = btn.getBoundingClientRect()
+        const r0 = startRadius(i)
         // Remember every grid image that has already loaded, so the open view
         // (and the blurred backdrop) can show it at once.
-        thumbRefs.current.forEach((b, k) => {
-            const im = b ? b.querySelector("img") : null
+        list.forEach((_, k) => {
+            const im = imgOf(anchorOf(k))
             if (im && im.currentSrc) lowSrc.current[k] = im.currentSrc
         })
         const v = viewport()
@@ -485,7 +564,7 @@ export default function ZoomLightbox(props: Props) {
             fy.set(r.top)
             fw.set(r.width)
             fh.set(r.height)
-            fr.set(thumbRadius)
+            fr.set(r0)
             fo.set(1)
             fs.set(1)
         } else {
@@ -532,8 +611,9 @@ export default function ZoomLightbox(props: Props) {
         fr.set(imageRadius * (c ? c.z.get() : 1))
         fo.set(1)
         fs.set(1)
-        const btn = thumbRefs.current[i]
+        const btn = anchorOf(i)
         const r = btn ? btn.getBoundingClientRect() : null
+        const r0 = startRadius(i)
         // Fly back only when the image's spot is on screen; otherwise fade out.
         const onScreen = !!r && r.width > 0 && r.bottom > 0 && r.top < vp.h && r.right > 0 && r.left < vp.w
         stopRunning()
@@ -546,7 +626,7 @@ export default function ZoomLightbox(props: Props) {
                       [fy, r.top],
                       [fw, r.width],
                       [fh, r.height],
-                      [fr, thumbRadius],
+                      [fr, r0],
                       [shown, 0],
                   ]
                 : [
@@ -556,7 +636,7 @@ export default function ZoomLightbox(props: Props) {
                   ]
         running.current = tweenAll(pairs, grows && onScreen ? speed : speed * 0.7, () => {
             busy.current = false
-            returnFocus.current = btn
+            returnFocus.current = fromPage ? (pageEls.current[i] ? pageEls.current[i].el : null) : btn
             setPhase("closed")
             setIndex(null)
         })
@@ -850,6 +930,118 @@ export default function ZoomLightbox(props: Props) {
             else strip.scrollLeft = left
         }
     }, [index, phase === "closed"])
+
+    // ---- Page mode: find the "Lightbox Item" layers and make them open the lightbox ----
+    const openRef = useRef(openAt)
+    openRef.current = openAt
+    const pageKey = useRef("")
+
+    useEffect(() => {
+        if (!fromPage || isStatic || typeof document === "undefined") return
+        let raf = 0
+        const marked = new Set<HTMLElement>()
+
+        const run = () => {
+            raf = 0
+            const { els, items: found } = scanPage(layerName, captionLayer)
+            pageEls.current = els
+            // Make each layer keyboard-friendly and show a zoom cursor.
+            els.forEach(({ el }) => {
+                if (el.dataset.cycLightbox) return
+                el.dataset.cycLightbox = "1"
+                marked.add(el)
+                const interactive = el.matches("a, button") || !!el.closest("a, button")
+                if (!interactive && !el.hasAttribute("tabindex")) {
+                    el.setAttribute("tabindex", "0")
+                    el.setAttribute("role", "button")
+                    el.dataset.cycLightboxTab = "1"
+                }
+                el.setAttribute("aria-haspopup", "dialog")
+                el.style.cursor = "zoom-in"
+            })
+            const key = JSON.stringify(found.map((f) => [f.image && f.image.src, f.video, f.caption]))
+            if (key !== pageKey.current) {
+                pageKey.current = key
+                setPageItems(found)
+            }
+        }
+
+        const indexFor = (t: EventTarget | null) => {
+            const node = t as Node | null
+            if (!node) return -1
+            return pageEls.current.findIndex((p) => p.el.contains(node))
+        }
+        // Capture phase, so a layer that is also a link opens the lightbox
+        // instead of going to its page.
+        const onClick = (e: MouseEvent) => {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+            if (dialogRef.current && dialogRef.current.contains(e.target as Node)) return
+            const i = indexFor(e.target)
+            if (i < 0) return
+            e.preventDefault()
+            e.stopPropagation()
+            openRef.current(i)
+        }
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key !== "Enter" && e.key !== " ") return
+            const i = pageEls.current.findIndex((p) => p.el === e.target)
+            if (i < 0) return
+            e.preventDefault()
+            e.stopPropagation()
+            openRef.current(i)
+        }
+
+        run()
+        const mo = new MutationObserver(() => {
+            if (!raf) raf = requestAnimationFrame(run)
+        })
+        mo.observe(document.body, { childList: true, subtree: true })
+        document.addEventListener("click", onClick, true)
+        document.addEventListener("keydown", onKey, true)
+        return () => {
+            mo.disconnect()
+            if (raf) cancelAnimationFrame(raf)
+            document.removeEventListener("click", onClick, true)
+            document.removeEventListener("keydown", onKey, true)
+            // Put the layers back the way they were.
+            marked.forEach((el) => {
+                delete el.dataset.cycLightbox
+                if (el.dataset.cycLightboxTab) {
+                    el.removeAttribute("tabindex")
+                    el.removeAttribute("role")
+                    delete el.dataset.cycLightboxTab
+                }
+                el.removeAttribute("aria-haspopup")
+                el.style.cursor = ""
+            })
+            pageEls.current = []
+            pageKey.current = ""
+        }
+    }, [fromPage, isStatic, layerName, captionLayer])
+
+    // Page mode: hide the image on the page while its copy is open (like the
+    // grid tiles do), so it looks like the image itself flies.
+    const hiddenEl = useRef<HTMLElement | null>(null)
+    useEffect(() => {
+        const el = fromPage && index !== null ? anchorOf(index) : null
+        const prev = hiddenEl.current
+        if (prev && prev !== el) {
+            prev.style.visibility = prev.dataset.cycVis || ""
+            delete prev.dataset.cycVis
+        }
+        if (el && prev !== el) {
+            el.dataset.cycVis = el.style.visibility
+            el.style.visibility = "hidden"
+        }
+        hiddenEl.current = el
+    }, [index, fromPage])
+    useEffect(
+        () => () => {
+            const prev = hiddenEl.current
+            if (prev) prev.style.visibility = prev.dataset.cycVis || ""
+        },
+        []
+    )
 
     // Stop the page from scrolling behind the lightbox. The scrollbar's space
     // is kept so the grid does not shift.
@@ -1258,6 +1450,38 @@ export default function ZoomLightbox(props: Props) {
               )
             : null
 
+    if (fromPage) {
+        // On the canvas: a note saying what it does. On the site: nothing to
+        // see until an image is clicked.
+        return isStatic ? (
+            <div
+                style={{
+                    ...style,
+                    width: "100%",
+                    minHeight: 72,
+                    padding: 16,
+                    boxSizing: "border-box",
+                    border: "1px dashed rgba(136, 136, 136, 0.6)",
+                    borderRadius: 12,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    textAlign: "center",
+                    fontFamily: "Inter, system-ui, sans-serif",
+                    fontSize: 13,
+                    lineHeight: 1.5,
+                    color: "#888888",
+                }}
+            >
+                {"Zoom Lightbox opens every image inside a layer named \u201C" +
+                    layerName +
+                    "\u201D on this page. This box is hidden on the live site."}
+            </div>
+        ) : (
+            <div style={{ ...style, width: "100%", height: 0, overflow: "visible" }}>{overlay}</div>
+        )
+    }
+
     return (
         <div
             style={{
@@ -1342,10 +1566,34 @@ export default function ZoomLightbox(props: Props) {
 }
 
 addPropertyControls(ZoomLightbox, {
+    source: {
+        type: ControlType.Enum,
+        title: "Source",
+        options: ["list", "page"],
+        optionTitles: ["Own Images", "Page"],
+        displaySegmentedControl: true,
+        defaultValue: "list",
+        description: "Page: opens images already on the page, such as a CMS Collection List.",
+    },
+    layerName: {
+        type: ControlType.String,
+        title: "Layer Name",
+        defaultValue: "Lightbox Item",
+        description: "Give each item (for example the CMS list item) this layer name.",
+        hidden: (p: any) => p.source !== "page",
+    },
+    captionLayer: {
+        type: ControlType.String,
+        title: "Caption Layer",
+        defaultValue: "Caption",
+        description: "Optional: a text layer with this name inside each item becomes its caption.",
+        hidden: (p: any) => p.source !== "page",
+    },
     items: {
         type: ControlType.Array,
         title: "Images",
         maxCount: 60,
+        hidden: (p: any) => p.source === "page",
         control: {
             type: ControlType.Object,
             controls: {
@@ -1370,16 +1618,17 @@ addPropertyControls(ZoomLightbox, {
             },
         },
     },
-    columns: { type: ControlType.Number, title: "Columns", min: 1, max: 6, step: 1, displayStepper: true, defaultValue: 3 },
-    gap: { type: ControlType.Number, title: "Gap", min: 0, max: 80, step: 1, defaultValue: 12 },
+    columns: { type: ControlType.Number, title: "Columns", min: 1, max: 6, step: 1, displayStepper: true, defaultValue: 3, hidden: (p: any) => p.source === "page" },
+    gap: { type: ControlType.Number, title: "Gap", min: 0, max: 80, step: 1, defaultValue: 12, hidden: (p: any) => p.source === "page" },
     ratio: {
         type: ControlType.Enum,
         title: "Shape",
         options: ["1 / 1", "4 / 3", "3 / 2", "16 / 9", "3 / 4", "auto"],
         optionTitles: ["Square", "4:3", "3:2", "16:9", "Portrait 3:4", "Original"],
         defaultValue: "4 / 3",
+        hidden: (p: any) => p.source === "page",
     },
-    thumbRadius: { type: ControlType.Number, title: "Radius", min: 0, max: 60, step: 1, defaultValue: 12 },
+    thumbRadius: { type: ControlType.Number, title: "Radius", min: 0, max: 60, step: 1, defaultValue: 12, hidden: (p: any) => p.source === "page" },
     opening: {
         type: ControlType.Enum,
         title: "Opening",
