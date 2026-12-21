@@ -19,6 +19,7 @@ declare global {
         "liquid-glass-lens": HTMLElement
         "scroll-gradient-reveal": HTMLElement
         "scroll-reveal-gallery": HTMLElement
+        "scroll-expand-gallery": HTMLElement
         "stack-spread-gallery": HTMLElement
         "sticky-navbar": HTMLElement
         "morphing-menu": HTMLElement

@@ -83,6 +83,7 @@ const PAGES = {
     "helix-scroll-gallery": "helix-scroll-gallery",
     "scroll-gradient-reveal": "scroll-gradient-reveal",
     "scroll-reveal-gallery": "scroll-reveal-gallery",
+    "scroll-expand-gallery": "scroll-expand-gallery",
     "stack-spread-gallery": "stack-spread-gallery",
     "image-mouse-trail": "photo-trail",
     "image-burst-gallery": "image-burst-gallery",

@@ -12,6 +12,7 @@ Native Framer versions with property controls (colours, sizes, speeds and images
 | `HoverButton.tsx` | Hover Button (6 hover effects: Text Roll, Cursor Fill, Magnetic, Arrow Slide, Spotlight, Letter Wave) |
 | `ImageMouseTrail.tsx` | Image Mouse Trail |
 | `LiquidGlassLens.tsx` | Liquid Glass Lens (liquid glass cursor: real refraction in Chrome/Edge, frosted glass in Safari/Firefox) |
+| `ScrollExpandGallery.tsx` | Scroll Expand Gallery (photos and videos grow from a small card to full screen; scroll or auto play) |
 | `ScrollRevealGallery.tsx` | Scroll Reveal Gallery (scroll or auto play, images and videos) |
 | `StackSpreadGallery.tsx` | Stack Spread Gallery |
 | `StickyNavbar.tsx` | Sticky Navbar (floating or full-width on scroll, hide on scroll, full-screen mobile menu) |
