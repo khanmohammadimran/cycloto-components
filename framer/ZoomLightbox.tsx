@@ -16,6 +16,8 @@ import { addPropertyControls, ControlType, useIsStaticRenderer } from "framer"
 // A grid of images. Click one and it grows from its spot on the page to full
 // screen; close it and it shrinks back into place. Arrows, keyboard keys
 // (left, right, Esc) and a counter move between the images.
+// Touch, mouse and pen: swipe sideways to move, swipe down to close, pinch,
+// scroll or double-click/double-tap to zoom, and drag a zoomed image around.
 
 interface ImageValue {
     src?: string
@@ -36,6 +38,8 @@ interface Props {
     opening: "grow" | "fade"
     duration: number
     imageRadius: number
+    zoom: boolean
+    maxZoom: number
     backdrop: string
     backdropOpacity: number
     counter: boolean
@@ -153,6 +157,74 @@ function Icon(p: { d: string; color: string }) {
     )
 }
 
+// The open image's own position and zoom, so an image that is leaving keeps
+// its place while the next one comes in.
+interface SlideCtl {
+    px: MotionValue<number>
+    py: MotionValue<number>
+    z: MotionValue<number>
+    el: HTMLDivElement | null
+}
+
+function Slide(p: {
+    image: ImageValue
+    low?: string
+    rect: Rect
+    radius: number
+    dir: number
+    cursor: string
+    reduceMotion: boolean
+    ctlRef: React.MutableRefObject<SlideCtl | null>
+    onAspect: (a: number) => void
+}) {
+    const px = useMotionValue(0)
+    const py = useMotionValue(0)
+    const z = useMotionValue(1)
+    const inner = useRef<HTMLDivElement>(null)
+    useEffect(() => {
+        p.ctlRef.current = { px, py, z, el: inner.current }
+    }, [])
+    return (
+        <motion.div
+            custom={p.dir}
+            variants={{
+                enter: (d: number) => ({ x: d * 60, opacity: 0 }),
+                center: { x: 0, opacity: 1 },
+                exit: (d: number) => ({ x: d * -60, opacity: 0 }),
+            }}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ duration: p.reduceMotion ? 0 : 0.35, ease: EASE as any }}
+            style={{
+                position: "absolute",
+                left: p.rect.x,
+                top: p.rect.y,
+                width: p.rect.w,
+                height: p.rect.h,
+                pointerEvents: "none",
+            }}
+        >
+            <motion.div
+                ref={inner}
+                style={{
+                    position: "absolute",
+                    inset: 0,
+                    x: px,
+                    y: py,
+                    scale: z,
+                    borderRadius: p.radius,
+                    overflow: "hidden",
+                    cursor: p.cursor,
+                    pointerEvents: "auto",
+                }}
+            >
+                <Media image={p.image} low={p.low} onAspect={p.onAspect} />
+            </motion.div>
+        </motion.div>
+    )
+}
+
 /**
  * Zoom Lightbox
  *
@@ -170,12 +242,14 @@ export default function ZoomLightbox(props: Props) {
         opening = "grow",
         duration = 0.55,
         imageRadius = 8,
+        zoom = true,
+        maxZoom = 3,
         backdrop = "#000000",
         backdropOpacity = 92,
         counter = true,
         arrows = true,
         loop = true,
-        buttonColor = "rgba(255, 255, 255, 0.12)",
+        buttonColor = "rgba(38, 38, 44, 0.72)",
         iconColor = "#FFFFFF",
         font,
         textColor = "#FFFFFF",
@@ -197,12 +271,27 @@ export default function ZoomLightbox(props: Props) {
     const running = useRef<{ stop: () => void }[]>([])
     const busy = useRef(false)
     const returnFocus = useRef<HTMLButtonElement | null>(null)
+    const stageRef = useRef<HTMLDivElement>(null)
+    const ctl = useRef<SlideCtl | null>(null)
+    const box = useRef<Rect>({ x: 0, y: 0, w: 1, h: 1 })
+    const gAnims = useRef<{ stop: () => void }[]>([])
+    const pts = useRef(new Map<number, { x: number; y: number }>())
+    const g = useRef<any>({ mode: "none" })
+    const lastTap = useRef({ t: 0, x: 0, y: 0 })
 
     const [index, setIndex] = useState<number | null>(null)
     const [phase, setPhase] = useState<Phase>("closed")
     const [dir, setDir] = useState(1)
     const [aspects, setAspects] = useState<Record<number, number>>({})
     const [vp, setVp] = useState({ w: 1200, h: 800 })
+    const [zoomed, setZoomed] = useState(false)
+    const vpRef = useRef(vp)
+    vpRef.current = vp
+
+    const stopGestures = () => {
+        gAnims.current.forEach((a) => a.stop())
+        gAnims.current = []
+    }
 
     // The flying image used while opening and closing.
     const fx = useMotionValue(0)
@@ -292,12 +381,16 @@ export default function ZoomLightbox(props: Props) {
     const close = () => {
         if (busy.current || index === null) return
         const i = index
-        const s = fitRect(aspectFor(i), vp.w, vp.h)
+        // Start from where the image is now (it may be zoomed or dragged down).
+        const c = phase === "open" ? ctl.current : null
+        const now = c && c.el ? c.el.getBoundingClientRect() : null
+        const s = now && now.width > 0 ? { x: now.left, y: now.top, w: now.width, h: now.height } : fitRect(aspectFor(i), vp.w, vp.h)
+        stopGestures()
         fx.set(s.x)
         fy.set(s.y)
         fw.set(s.w)
         fh.set(s.h)
-        fr.set(imageRadius)
+        fr.set(imageRadius * (c ? c.z.get() : 1))
         fo.set(1)
         fs.set(1)
         const btn = thumbRefs.current[i]
@@ -338,12 +431,268 @@ export default function ZoomLightbox(props: Props) {
     }
 
     const go = (d: number) => {
-        if (index === null || phase !== "open" || !canGo(d)) return
+        if (index === null || phase !== "open" || busy.current || !canGo(d)) return
+        stopGestures()
         setDir(d)
         setIndex((index + d + count) % count)
     }
 
     const isOpen = index !== null
+
+    // ---- Zoom and gestures ----
+    const maxZ = Math.max(1.5, maxZoom || 3)
+    const clampZ = (v: number) => Math.min(Math.max(v, 1), maxZ)
+
+    // Pan limits: a zoomed image can be dragged until its edge reaches the
+    // screen edge; along a side where it still fits on screen it stays centred.
+    const clampPan = (x: number, y: number, zz: number): [number, number] => {
+        const b = box.current
+        const v = vpRef.current
+        const lim = (p: number, c: number, size: number, view: number) => {
+            if (size <= view) return 0
+            return Math.min(Math.max(p, view - c - size / 2), size / 2 - c)
+        }
+        return [lim(x, b.x + b.w / 2, b.w * zz, v.w), lim(y, b.y + b.h / 2, b.h * zz, v.h)]
+    }
+
+    // Zoom to the level "to", keeping the point (ax, ay) on screen under the finger/mouse.
+    const zoomTo = (to: number, ax: number, ay: number, animated: boolean) => {
+        const c = ctl.current
+        if (!c) return
+        const b = box.current
+        const cx = b.x + b.w / 2
+        const cy = b.y + b.h / 2
+        const z1 = c.z.get()
+        const ux = (ax - cx - c.px.get()) / z1
+        const uy = (ay - cy - c.py.get()) / z1
+        const [nx, ny] = clampPan(ax - cx - ux * to, ay - cy - uy * to, to)
+        stopGestures()
+        if (animated && !reduceMotion) {
+            const t = { duration: 0.35, ease: EASE as any }
+            gAnims.current = [animate(c.z, to, t), animate(c.px, nx, t), animate(c.py, ny, t)]
+        } else {
+            c.z.set(to)
+            c.px.set(nx)
+            c.py.set(ny)
+        }
+        setZoomed(to > 1.01)
+    }
+
+    const springTo = (mv: MotionValue<number>, to: number) => {
+        gAnims.current.push(
+            reduceMotion ? animate(mv, to, { duration: 0 }) : animate(mv, to, { type: "spring", stiffness: 420, damping: 42 })
+        )
+    }
+
+    // Swipe finished far enough: slide the image off, then show the next one.
+    const commitSwipe = (d: number) => {
+        const c = ctl.current
+        if (!c) return
+        busy.current = true
+        stopGestures()
+        gAnims.current = [
+            animate(c.px, d > 0 ? -vpRef.current.w : vpRef.current.w, {
+                duration: reduceMotion ? 0 : 0.25,
+                ease: [0.4, 0, 1, 1],
+                onComplete: () => {
+                    busy.current = false
+                    setDir(d)
+                    setIndex((i) => (i === null ? i : (i + d + count) % count))
+                },
+            }),
+        ]
+    }
+
+    const tap = (x: number, y: number) => {
+        const c = ctl.current
+        if (!c || !c.el) return
+        const r = c.el.getBoundingClientRect()
+        const inside = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom
+        const t = performance.now()
+        const last = lastTap.current
+        if (inside && zoom && t - last.t < 320 && Math.hypot(x - last.x, y - last.y) < 30) {
+            lastTap.current = { t: 0, x: 0, y: 0 }
+            zoomTo(c.z.get() > 1.01 ? 1 : clampZ(2.5), x, y, true)
+            return
+        }
+        lastTap.current = { t: inside ? t : 0, x, y }
+        if (!inside) {
+            // A tap beside the image zooms out first, then closes.
+            if (c.z.get() > 1.01) zoomTo(1, x, y, true)
+            else close()
+        }
+    }
+
+    const startPinch = () => {
+        const c = ctl.current
+        if (!c) return
+        const [a, b] = Array.from(pts.current.values())
+        const m = g.current.mode
+        if (m === "swipeX" || m === "swipeY") {
+            c.px.set(0)
+            c.py.set(0)
+            c.z.set(1)
+            shown.set(1)
+        }
+        g.current = {
+            ...g.current,
+            mode: "pinch",
+            d0: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+            mx: (a.x + b.x) / 2,
+            my: (a.y + b.y) / 2,
+            z0: c.z.get(),
+            px0: c.px.get(),
+            py0: c.py.get(),
+            moved: true,
+        }
+    }
+
+    const startSingle = (x: number, y: number, t: number, moved: boolean) => {
+        const c = ctl.current
+        if (!c) return
+        g.current = {
+            mode: c.z.get() > 1.01 ? "pan" : moved ? "none" : "pending",
+            sx: x,
+            sy: y,
+            spx: c.px.get(),
+            spy: c.py.get(),
+            moved,
+            lx: x,
+            ly: y,
+            lt: t,
+            vx: 0,
+            vy: 0,
+        }
+    }
+
+    const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+        if (phase !== "open" || busy.current || !ctl.current) return
+        if (e.pointerType === "mouse" && e.button !== 0) return
+        try {
+            e.currentTarget.setPointerCapture(e.pointerId)
+        } catch (err) {}
+        pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+        stopGestures()
+        if (pts.current.size === 1) startSingle(e.clientX, e.clientY, e.timeStamp, false)
+        else if (pts.current.size === 2 && zoom) startPinch()
+    }
+
+    const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+        if (!pts.current.has(e.pointerId)) return
+        pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+        const c = ctl.current
+        const s = g.current
+        if (!c || busy.current) return
+
+        if (s.mode === "pinch") {
+            if (pts.current.size < 2) return
+            const [a, b] = Array.from(pts.current.values())
+            const to = clampZ((s.z0 * Math.hypot(a.x - b.x, a.y - b.y)) / s.d0)
+            const bx = box.current
+            const cx = bx.x + bx.w / 2
+            const cy = bx.y + bx.h / 2
+            const ux = (s.mx - cx - s.px0) / s.z0
+            const uy = (s.my - cy - s.py0) / s.z0
+            const [nx, ny] = clampPan((a.x + b.x) / 2 - cx - ux * to, (a.y + b.y) / 2 - cy - uy * to, to)
+            c.z.set(to)
+            c.px.set(nx)
+            c.py.set(ny)
+            setZoomed(to > 1.01)
+            return
+        }
+
+        const dx = e.clientX - s.sx
+        const dy = e.clientY - s.sy
+        const dt = e.timeStamp - s.lt
+        if (dt > 0) {
+            s.vx = 0.8 * ((e.clientX - s.lx) / dt) + 0.2 * s.vx
+            s.vy = 0.8 * ((e.clientY - s.ly) / dt) + 0.2 * s.vy
+            s.lx = e.clientX
+            s.ly = e.clientY
+            s.lt = e.timeStamp
+        }
+        if (Math.hypot(dx, dy) > 6) s.moved = true
+
+        if (s.mode === "pending" && s.moved) {
+            if (Math.abs(dx) > Math.abs(dy)) s.mode = count > 1 ? "swipeX" : "none"
+            else s.mode = "swipeY"
+        }
+        if (s.mode === "swipeX") {
+            // Resist at the first/last image when Loop is off.
+            c.px.set(canGo(dx < 0 ? 1 : -1) ? dx : dx * 0.3)
+        } else if (s.mode === "swipeY") {
+            const pr = Math.min(Math.abs(dy) / (vpRef.current.h * 0.5), 1)
+            c.py.set(dy)
+            c.z.set(1 - pr * 0.2)
+            shown.set(1 - pr * 0.7)
+        } else if (s.mode === "pan") {
+            const [nx, ny] = clampPan(s.spx + dx, s.spy + dy, c.z.get())
+            c.px.set(nx)
+            c.py.set(ny)
+        }
+    }
+
+    const endPointer = (e: React.PointerEvent<HTMLDivElement>, cancelled: boolean) => {
+        if (!pts.current.has(e.pointerId)) return
+        pts.current.delete(e.pointerId)
+        const c = ctl.current
+        const s = g.current
+        if (!c) return
+        if (pts.current.size === 1) {
+            // One finger left after a pinch: keep dragging with it.
+            const [p] = Array.from(pts.current.values())
+            startSingle(p.x, p.y, e.timeStamp, true)
+            return
+        }
+        if (pts.current.size > 0) return
+        const dx = e.clientX - s.sx
+        const dy = e.clientY - s.sy
+        // A finger that stopped before lifting is not a flick.
+        if (e.timeStamp - s.lt > 90) {
+            s.vx = 0
+            s.vy = 0
+        }
+        if (s.mode === "swipeX") {
+            const d = dx < 0 ? 1 : -1
+            const far = Math.abs(dx) > vpRef.current.w * 0.15 || (Math.abs(s.vx) > 0.45 && Math.sign(s.vx) === Math.sign(dx))
+            if (!cancelled && far && canGo(d)) commitSwipe(d)
+            else springTo(c.px, 0)
+        } else if (s.mode === "swipeY") {
+            const far = Math.abs(dy) > vpRef.current.h * 0.12 || (Math.abs(s.vy) > 0.5 && Math.sign(s.vy) === Math.sign(dy))
+            if (!cancelled && far) close()
+            else {
+                springTo(c.py, 0)
+                springTo(c.z, 1)
+                springTo(shown, 1)
+            }
+        } else if (!cancelled && !s.moved && (s.mode === "pending" || s.mode === "pan")) {
+            tap(e.clientX, e.clientY)
+        }
+        g.current = { ...s, mode: "none" }
+    }
+
+    // Mouse wheel or trackpad: zoom in and out around the pointer.
+    useEffect(() => {
+        const el = stageRef.current
+        if (!el || phase !== "open") return
+        const onWheel = (e: WheelEvent) => {
+            e.preventDefault()
+            const c = ctl.current
+            if (!zoom || !c || busy.current || pts.current.size) return
+            const delta = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
+            const to = clampZ(c.z.get() * Math.exp(-delta * (e.ctrlKey ? 0.01 : 0.002)))
+            zoomTo(to, e.clientX, e.clientY, false)
+        }
+        el.addEventListener("wheel", onWheel, { passive: false })
+        return () => el.removeEventListener("wheel", onWheel)
+    })
+
+    // A new image always starts unzoomed.
+    useEffect(() => {
+        setZoomed(false)
+        pts.current.clear()
+        g.current = { mode: "none" }
+    }, [index])
 
     // Stop the page from scrolling behind the lightbox. The scrollbar's space
     // is kept so the grid does not shift.
@@ -413,7 +762,13 @@ export default function ZoomLightbox(props: Props) {
     })
 
     // Stop animations if the component is removed.
-    useEffect(() => () => stopRunning(), [])
+    useEffect(
+        () => () => {
+            stopRunning()
+            stopGestures()
+        },
+        []
+    )
 
     const phone = vp.w < PHONE
     const thumbSizes = "(max-width: 809px) 100vw, " + Math.ceil(100 / cols) + "vw"
@@ -454,6 +809,7 @@ export default function ZoomLightbox(props: Props) {
     const current = index !== null ? list[index] : null
     const currentImage = (current && current.image) || {}
     const slideRect = index !== null ? fitRect(aspectFor(index), vp.w, vp.h) : null
+    if (slideRect) box.current = slideRect
 
     const overlay =
         isOpen && typeof document !== "undefined"
@@ -466,8 +822,13 @@ export default function ZoomLightbox(props: Props) {
                       style={{ position: "fixed", inset: 0, zIndex: 2147483000 }}
                   >
                       <motion.div
-                          onClick={close}
-                          style={{ position: "absolute", inset: 0, background: backdrop, opacity: backdropOpacityMV }}
+                          style={{
+                              position: "absolute",
+                              inset: 0,
+                              background: backdrop,
+                              opacity: backdropOpacityMV,
+                              pointerEvents: "none",
+                          }}
                       />
 
                       {phase === "opening" || phase === "closing" ? (
@@ -496,36 +857,36 @@ export default function ZoomLightbox(props: Props) {
                       ) : null}
 
                       {phase === "open" && slideRect && index !== null ? (
-                          <AnimatePresence initial={false} custom={dir}>
-                              <motion.div
-                                  key={index}
-                                  custom={dir}
-                                  variants={{
-                                      enter: (d: number) => ({ x: d * 60, opacity: 0 }),
-                                      center: { x: 0, opacity: 1 },
-                                      exit: (d: number) => ({ x: d * -60, opacity: 0 }),
-                                  }}
-                                  initial="enter"
-                                  animate="center"
-                                  exit="exit"
-                                  transition={{ duration: reduceMotion ? 0 : 0.35, ease: EASE as any }}
-                                  style={{
-                                      position: "absolute",
-                                      left: slideRect.x,
-                                      top: slideRect.y,
-                                      width: slideRect.w,
-                                      height: slideRect.h,
-                                      borderRadius: imageRadius,
-                                      overflow: "hidden",
-                                  }}
-                              >
-                                  <Media
+                          <div
+                              ref={stageRef}
+                              onPointerDown={onPointerDown}
+                              onPointerMove={onPointerMove}
+                              onPointerUp={(e) => endPointer(e, false)}
+                              onPointerCancel={(e) => endPointer(e, true)}
+                              style={{
+                                  position: "absolute",
+                                  inset: 0,
+                                  touchAction: "none",
+                                  userSelect: "none",
+                                  WebkitUserSelect: "none",
+                                  WebkitTouchCallout: "none",
+                              } as React.CSSProperties}
+                          >
+                              <AnimatePresence initial={false} custom={dir}>
+                                  <Slide
+                                      key={index}
                                       image={currentImage}
                                       low={lowSrc.current[index]}
+                                      rect={slideRect}
+                                      radius={imageRadius}
+                                      dir={dir}
+                                      cursor={zoom ? (zoomed ? "grab" : "zoom-in") : "default"}
+                                      reduceMotion={!!reduceMotion}
+                                      ctlRef={ctl}
                                       onAspect={(a) => saveAspect(index, a)}
                                   />
-                              </motion.div>
-                          </AnimatePresence>
+                              </AnimatePresence>
+                          </div>
                       ) : null}
 
                       <motion.div style={{ position: "absolute", inset: 0, opacity: shown, pointerEvents: "none" }}>
@@ -536,7 +897,7 @@ export default function ZoomLightbox(props: Props) {
                                   left: 0,
                                   right: 0,
                                   height: phone ? 64 : 76,
-                                  padding: phone ? "0 12px 0 20px" : "0 24px 0 32px",
+                                  padding: phone ? "0 12px" : "0 24px",
                                   boxSizing: "border-box",
                                   display: "flex",
                                   alignItems: "center",
@@ -552,6 +913,15 @@ export default function ZoomLightbox(props: Props) {
                                       color: textColor,
                                       fontVariantNumeric: "tabular-nums",
                                       visibility: counter ? "visible" : "hidden",
+                                      height: 32,
+                                      padding: "0 14px",
+                                      boxSizing: "border-box",
+                                      display: "flex",
+                                      alignItems: "center",
+                                      borderRadius: 999,
+                                      background: buttonColor,
+                                      backdropFilter: "blur(12px)",
+                                      WebkitBackdropFilter: "blur(12px)",
                                   }}
                               >
                                   {index !== null ? index + 1 + " / " + count : ""}
@@ -697,6 +1067,22 @@ addPropertyControls(ZoomLightbox, {
     },
     duration: { type: ControlType.Number, title: "Speed", min: 0.2, max: 1.5, step: 0.05, unit: "s", defaultValue: 0.55 },
     imageRadius: { type: ControlType.Number, title: "Open Radius", min: 0, max: 40, step: 1, defaultValue: 8 },
+    zoom: {
+        type: ControlType.Boolean,
+        title: "Zoom",
+        defaultValue: true,
+        description: "Pinch, scroll or double-click the open image to zoom in, then drag to look around.",
+    },
+    maxZoom: {
+        type: ControlType.Number,
+        title: "Max Zoom",
+        min: 1.5,
+        max: 5,
+        step: 0.5,
+        unit: "x",
+        defaultValue: 3,
+        hidden: (p: any) => !p.zoom,
+    },
     backdrop: { type: ControlType.Color, title: "Backdrop", defaultValue: "#000000" },
     backdropOpacity: { type: ControlType.Number, title: "Darkness", min: 0, max: 100, step: 1, unit: "%", defaultValue: 92 },
     counter: { type: ControlType.Boolean, title: "Counter", defaultValue: true },
@@ -707,7 +1093,7 @@ addPropertyControls(ZoomLightbox, {
         defaultValue: true,
         description: "After the last image, start again from the first.",
     },
-    buttonColor: { type: ControlType.Color, title: "Buttons", defaultValue: "rgba(255, 255, 255, 0.12)" },
+    buttonColor: { type: ControlType.Color, title: "Buttons", defaultValue: "rgba(38, 38, 44, 0.72)" },
     iconColor: { type: ControlType.Color, title: "Icons", defaultValue: "#FFFFFF" },
     font: {
         type: ControlType.Font,
