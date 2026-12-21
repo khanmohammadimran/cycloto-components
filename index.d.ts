@@ -10,6 +10,7 @@ declare global {
         "curved-lens-marquee": HTMLElement
         "curved-slider": HTMLElement
         "depth-carousel": HTMLElement
+        "dot-matrix-ripple-text": HTMLElement
         "edge-blur-carousel": HTMLElement
         "floating-hero": HTMLElement
         "helix-scroll-gallery": HTMLElement

@@ -93,7 +93,8 @@ const PAGES = {
     "blur-scroll-text": "blur-scroll-text",
     "morphing-menu": "morphing-menu-navbar",
     "live-cms-search": "framer-cms-search",
-    "step-by-step-form": "framer-multi-step-form"
+    "step-by-step-form": "framer-multi-step-form",
+    "dot-matrix-ripple-text": "dot-matrix-ripple-text"
 }
 const demoUrl = (n) => "https://cycloto.com/components" + (PAGES[n] ? "/" + PAGES[n] : "")
 const KIND = { NUM: "number", STR: "text", TEXT: "text", BOOL: "true / false" }
