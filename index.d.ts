@@ -27,5 +27,6 @@ declare global {
         "live-cms-search": HTMLElement
         "step-by-step-form": HTMLElement
         "sticky-parallax-slider": HTMLElement
+        "zoom-lightbox": HTMLElement
     }
 }
