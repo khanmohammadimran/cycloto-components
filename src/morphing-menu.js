@@ -15,7 +15,8 @@
  * Shopify, Squarespace, Framer or plain HTML. No libraries needed.
  *
  * Accessibility: a labelled menu button and a real navigation list; the open menu is
- * a dialog that takes keyboard focus and gives it back when it closes.
+ * a dialog that takes keyboard focus, keeps Tab inside the menu and gives focus
+ * back when it closes.
  * With "Reduce motion" turned on, it opens and closes without animation.
  *
  * License: MIT · https://github.com/khanmohammadimran/cycloto-components
@@ -599,7 +600,16 @@
             this._on(ov, "wheel", block, { passive: false })
             this._on(ov, "touchmove", block, { passive: false })
             this._on(document, "keydown", function (e) {
-                if (e.key === "Escape" && self._open) close()
+                if (!self._open) return
+                if (e.key === "Escape") return close()
+                if (e.key !== "Tab" || e.ctrlKey || e.metaKey) return
+                // Move focus ourselves, so it goes round the menu and never
+                // reaches the page behind it (Safari skips links otherwise).
+                var stops = Array.prototype.slice.call(pn.querySelectorAll("a[href],button"))
+                var at = stops.indexOf(osr.activeElement)
+                var next = at < 0 ? (e.shiftKey ? stops.length - 1 : 0) : (at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length
+                e.preventDefault()
+                stops[next].focus()
             })
             this.open = open
             this.close = close

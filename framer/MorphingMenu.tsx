@@ -2,7 +2,7 @@ import * as React from "react"
 import { useState, useEffect, useRef } from "react"
 import { createPortal } from "react-dom"
 import { motion, AnimatePresence } from "framer-motion"
-import { addPropertyControls, ControlType, RenderTarget } from "framer"
+import { addPropertyControls, ControlType, useIsStaticRenderer } from "framer"
 
 // Morphing Menu by Cycloto · https://cycloto.com
 
@@ -76,6 +76,56 @@ function px(n: number) {
     return Math.round(n * 10) / 10 + "px"
 }
 
+type Motion = {
+    opacity?: number
+    x?: number
+    y?: number | string
+    scale?: number
+    rotate?: number
+    top?: number
+    left?: string
+    width?: string
+    zIndex?: number
+    clipPath?: string
+    backgroundColor?: string
+    transition?: Transition
+}
+type Transition = { duration?: number; delay?: number; ease?: [number, number, number, number] }
+type BoxProps = Omit<React.AllHTMLAttributes<HTMLElement>, "style"> & {
+    tag: keyof typeof MOTION_TAGS
+    still: boolean
+    boxRef?: React.Ref<HTMLElement>
+    style?: React.CSSProperties
+    initial?: false | Motion
+    animate?: Motion
+    exit?: Motion
+    transition?: Transition
+}
+
+const MOTION_TAGS = { div: motion.div, span: motion.span, li: motion.li, a: motion.a, img: motion.img }
+
+// The finished look of an animation, written as plain CSS.
+function stillStyle(style: React.CSSProperties | undefined, to: Motion = {}): React.CSSProperties {
+    const { x, y, scale, rotate, transition, ...css } = to
+    const parts: string[] = []
+    if (x) parts.push("translateX(" + x + "px)")
+    if (y && parseFloat(String(y)) !== 0) parts.push("translateY(" + (typeof y === "number" ? y + "px" : y) + ")")
+    if (scale !== undefined && scale !== 1) parts.push("scale(" + scale + ")")
+    if (rotate) parts.push("rotate(" + rotate + "deg)")
+    return { ...style, ...css, ...(parts.length ? { transform: parts.join(" ") } : {}) }
+}
+
+// An animated element on the live site. On the canvas and in exports
+// (still) it is a plain HTML element in its final position: no motion at all.
+function Box({ tag, still, boxRef, initial, animate, exit, transition, style, ...rest }: BoxProps) {
+    if (still) {
+        const Plain = tag as React.ElementType
+        return <Plain ref={boxRef} style={stillStyle(style, animate)} {...rest} />
+    }
+    const Moving = MOTION_TAGS[tag] as React.ElementType
+    return <Moving ref={boxRef} initial={initial} animate={animate} exit={exit} transition={transition} style={style} {...rest} />
+}
+
 function Lines(p: {
     open: boolean
     morphIn: boolean
@@ -103,9 +153,11 @@ function Lines(p: {
             ? { top: center, width: "0%", left: "50%", rotate: 0, opacity: 0, backgroundColor: p.color }
             : { top: center, width: "100%", left: "0%", rotate: i === 0 ? 45 : -45, opacity: 1, backgroundColor: p.color }
         spans.push(
-            <motion.span
+            <Box
+                tag="span"
+                still={p.isStatic}
                 key={i}
-                initial={p.isStatic || !p.morphIn ? false : closed}
+                initial={!p.morphIn ? false : closed}
                 animate={p.open ? opened : closed}
                 exit={p.morphIn ? closed : undefined}
                 transition={{ duration: p.duration, ease: EASE_MORPH }}
@@ -145,14 +197,16 @@ export default function MorphingMenu(props: Props) {
     const anim = { ...DEF.animation, ...props.animation }
     const items: Item[] = Array.isArray(props.items) ? props.items : []
 
-    const isCanvas = RenderTarget.current() === RenderTarget.canvas
-    const staticOpen = isCanvas && props.canvasOpen
+    // True on the Framer canvas and in exports: show a still menu there.
+    const isStatic = useIsStaticRenderer()
+    const staticOpen = isStatic && props.canvasOpen
 
     const rootRef = useRef<HTMLDivElement>(null)
     const circleRef = useRef<HTMLSpanElement>(null)
     const toggleRef = useRef<HTMLButtonElement>(null)
     const closeRef = useRef<HTMLButtonElement>(null)
     const overlayRef = useRef<HTMLDivElement>(null)
+    const dialogRef = useRef<HTMLDivElement>(null)
     const scrollRef = useRef<HTMLDivElement>(null)
     const [settled, setSettled] = useState(false)
 
@@ -166,31 +220,33 @@ export default function MorphingMenu(props: Props) {
     const [active, setActive] = useState<number | null>(null)
     const [cardHover, setCardHover] = useState(false)
 
-    useEffect(() => setMounted(true), [])
+    useEffect(() => {
+        if (!isStatic) setMounted(true)
+    }, [isStatic])
 
     // Live viewport size (the open panel is sized from it).
     useEffect(() => {
-        if (isCanvas) return
+        if (isStatic) return
         const update = () => setVp({ w: document.documentElement.clientWidth, h: window.innerHeight })
         update()
         window.addEventListener("resize", update)
         return () => window.removeEventListener("resize", update)
-    }, [isCanvas])
+    }, [isStatic])
 
     // Canvas: size the open preview from the component's own width.
     useEffect(() => {
-        if (!isCanvas || !rootRef.current || typeof ResizeObserver === "undefined") return
+        if (!isStatic || !rootRef.current || typeof ResizeObserver === "undefined") return
         const el = rootRef.current
         const ro = new ResizeObserver(() => setRootW(el.offsetWidth))
         ro.observe(el)
         setRootW(el.offsetWidth)
         return () => ro.disconnect()
-    }, [isCanvas])
+    }, [isStatic])
 
     // Load hover images early so they never show an empty box.
     const preloaded = useRef(false)
     const preload = () => {
-        if (preloaded.current || typeof window === "undefined") return
+        if (isStatic || preloaded.current || typeof window === "undefined") return
         preloaded.current = true
         items.forEach((it) => {
             if (it.image && it.image.src) {
@@ -210,6 +266,7 @@ export default function MorphingMenu(props: Props) {
         setVp({ w: document.documentElement.clientWidth, h: window.innerHeight })
     }
     const openMenu = () => {
+        if (isStatic) return
         preload()
         measure()
         setActive(null)
@@ -217,6 +274,7 @@ export default function MorphingMenu(props: Props) {
         setOpen(true)
     }
     const closeMenu = () => {
+        if (isStatic) return
         measure()
         // The real button sits under the shrinking panel, so the swap at the end is seamless.
         setBtnHidden(false)
@@ -225,9 +283,9 @@ export default function MorphingMenu(props: Props) {
     }
 
     // While open: block page scrolling without hiding the scrollbar (no layout jump),
-    // close on Escape, focus the close button.
+    // close on Escape, focus the close button and keep Tab inside the menu.
     useEffect(() => {
-        if (!open || isCanvas) return
+        if (!open || isStatic) return
         const block = (e: Event) => {
             const sc = scrollRef.current
             if (sc && e.target instanceof Node && sc.contains(e.target) && sc.scrollHeight > sc.clientHeight + 1) return
@@ -239,7 +297,19 @@ export default function MorphingMenu(props: Props) {
             root.addEventListener("touchmove", block, { passive: false })
         }
         const onKey = (e: KeyboardEvent) => {
-            if (e.key === "Escape") closeMenu()
+            if (e.key === "Escape") {
+                closeMenu()
+                return
+            }
+            if (e.key !== "Tab" || e.ctrlKey || e.metaKey || !dialogRef.current) return
+            // Move focus ourselves, so it goes round the menu and never
+            // reaches the page behind it (Safari skips links otherwise).
+            const stops = Array.from(dialogRef.current.querySelectorAll<HTMLElement>("a[href], button"))
+            if (!stops.length) return
+            e.preventDefault()
+            const at = stops.findIndex((el) => el === document.activeElement)
+            const next = at < 0 ? (e.shiftKey ? stops.length - 1 : 0) : (at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length
+            stops[next].focus()
         }
         window.addEventListener("keydown", onKey)
         const t = window.setTimeout(() => closeRef.current && closeRef.current.focus({ preventScroll: true }), 60)
@@ -251,7 +321,7 @@ export default function MorphingMenu(props: Props) {
             window.removeEventListener("keydown", onKey)
             window.clearTimeout(t)
         }
-    }, [open, isCanvas])
+    }, [open, isStatic])
 
     // The panel only becomes scrollable after the opening animation,
     // so no scrollbar flashes while the links slide in.
@@ -334,15 +404,52 @@ export default function MorphingMenu(props: Props) {
     const linkSize = isPhone ? { fontSize: links.sizePhone } : {}
     const base = anim.duration * 0.5
 
-    const renderOverlay = (isStatic: boolean) => (
-        <motion.div
+    // The picture in the bottom card. On the live site a new one slides over the old one.
+    const imageLayer = (
+        <Box
+            tag="div"
+            still={isStatic}
+            key={layerKey}
+            initial={{ y: "100%" }}
+            animate={{ y: "0%" }}
+            exit={{ y: "-25%", zIndex: 0 }}
+            transition={{ duration: anim.imageDuration, ease: EASE_MORPH }}
+            style={{ position: "absolute", inset: 0, zIndex: 1, overflow: "hidden", background: prev.fill }}
+        >
+            {layerImg && layerImg.src ? (
+                <Box
+                    tag="img"
+                    still={isStatic}
+                    src={layerImg.src}
+                    srcSet={layerImg.srcSet}
+                    alt={layerImg.alt || ""}
+                    initial={{ scale: 1.2 }}
+                    animate={{ scale: cardHover ? 1.05 : 1 }}
+                    transition={{ duration: anim.imageDuration * 1.5, ease: EASE_OUT }}
+                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                />
+            ) : null}
+            {layerTitle ? (
+                <span style={{ position: "absolute", top: card.padding, left: card.padding, color: layerColor, ...props.labelFont }}>
+                    {layerTitle}
+                </span>
+            ) : null}
+        </Box>
+    )
+
+    const renderOverlay = () => (
+        <Box
+            tag="div"
+            still={isStatic}
             key="overlay"
             exit={{ opacity: 1, transition: { duration: anim.duration } }}
             style={{ position: "absolute", inset: 0 }}
         >
             {/* Backdrop */}
-            <motion.div
-                initial={isStatic ? false : { opacity: 0 }}
+            <Box
+                tag="div"
+                still={isStatic}
+                initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, transition: { duration: anim.duration * 0.8, delay: 0.1 } }}
                 transition={{ duration: anim.duration * 0.6 }}
@@ -357,18 +464,23 @@ export default function MorphingMenu(props: Props) {
             />
 
             {/* Panel: grows out of the menu button */}
-            <motion.div
+            <Box
+                tag="div"
+                still={isStatic}
+                boxRef={dialogRef}
                 role="dialog"
                 aria-modal="true"
                 aria-label="Menu"
-                initial={isStatic ? false : { clipPath: clipFrom, backgroundColor: btn.fill }}
+                initial={{ clipPath: clipFrom, backgroundColor: btn.fill }}
                 animate={{ clipPath: clipTo, backgroundColor: panel.fill }}
                 exit={{ clipPath: clipFrom, backgroundColor: btn.fill, transition: { duration: anim.duration * 0.85, ease: EASE_MORPH, delay: 0.1 } }}
                 transition={{ duration: anim.duration, ease: EASE_MORPH }}
                 style={{ position: "absolute", top: inset, right: inset, width: panelW, height: panelH, overflow: "hidden" }}
             >
-                <motion.div
-                    ref={scrollRef}
+                <Box
+                    tag="div"
+                    still={isStatic}
+                    boxRef={scrollRef}
                     exit={{ opacity: 0, transition: { duration: 0.2 } }}
                     onMouseLeave={() => {
                         if (!prev.keepLast) setActive(null)
@@ -395,9 +507,11 @@ export default function MorphingMenu(props: Props) {
                                 const isActive = shown === i
                                 const dim = shown !== null && !isActive
                                 return (
-                                    <motion.li
+                                    <Box
+                                        tag="li"
+                                        still={isStatic}
                                         key={i}
-                                        initial={isStatic ? false : { opacity: 0, y: 40 }}
+                                        initial={{ opacity: 0, y: 40 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0, transition: { duration: 0.15 } }}
                                         transition={{ delay: base + i * anim.stagger, duration: 0.7, ease: EASE_OUT }}
@@ -425,32 +539,38 @@ export default function MorphingMenu(props: Props) {
                                                 ...linkSize,
                                             }}
                                         >
-                                            <motion.span
+                                            <Box
+                                                tag="span"
+                                                still={isStatic}
                                                 aria-hidden="true"
                                                 initial={false}
                                                 animate={{ opacity: isActive ? 1 : 0 }}
                                                 transition={{ duration: 0.3 }}
                                                 style={{ position: "absolute", inset: 0, borderRadius: "inherit", background: links.hoverFill }}
                                             />
-                                            <motion.span
+                                            <Box
+                                                tag="span"
+                                                still={isStatic}
                                                 initial={false}
                                                 animate={{ opacity: dim ? links.dimOpacity : 1 }}
                                                 transition={{ duration: 0.3 }}
                                                 style={{ position: "relative", display: "block" }}
                                             >
                                                 {it.title}
-                                            </motion.span>
+                                            </Box>
                                         </a>
-                                    </motion.li>
+                                    </Box>
                                 )
                             })}
                         </ul>
                     </nav>
 
                     {card.show ? (
-                        <motion.a
+                        <Box
+                            tag="a"
+                            still={isStatic}
                             href={cardLink}
-                            initial={isStatic ? false : { opacity: 0, y: 30 }}
+                            initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, transition: { duration: 0.15 } }}
                             transition={{ delay: base + items.length * anim.stagger, duration: 0.7, ease: EASE_OUT }}
@@ -471,33 +591,7 @@ export default function MorphingMenu(props: Props) {
                                 color: card.textColor,
                             }}
                         >
-                            <AnimatePresence initial={false}>
-                                <motion.div
-                                    key={layerKey}
-                                    initial={{ y: "100%" }}
-                                    animate={{ y: "0%" }}
-                                    exit={{ y: "-25%", zIndex: 0 }}
-                                    transition={{ duration: anim.imageDuration, ease: EASE_MORPH }}
-                                    style={{ position: "absolute", inset: 0, zIndex: 1, overflow: "hidden", background: prev.fill }}
-                                >
-                                    {layerImg && layerImg.src ? (
-                                        <motion.img
-                                            src={layerImg.src}
-                                            srcSet={layerImg.srcSet}
-                                            alt={layerImg.alt || ""}
-                                            initial={isStatic ? false : { scale: 1.2 }}
-                                            animate={{ scale: cardHover ? 1.05 : 1 }}
-                                            transition={{ duration: anim.imageDuration * 1.5, ease: EASE_OUT }}
-                                            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                                        />
-                                    ) : null}
-                                    {layerTitle ? (
-                                        <span style={{ position: "absolute", top: card.padding, left: card.padding, color: layerColor, ...props.labelFont }}>
-                                            {layerTitle}
-                                        </span>
-                                    ) : null}
-                                </motion.div>
-                            </AnimatePresence>
+                            {isStatic ? imageLayer : <AnimatePresence initial={false}>{imageLayer}</AnimatePresence>}
                             <span
                                 style={{
                                     position: "absolute",
@@ -512,14 +606,14 @@ export default function MorphingMenu(props: Props) {
                                     alignItems: "center",
                                     justifyContent: "center",
                                     transform: cardHover ? "rotate(45deg)" : "rotate(0deg)",
-                                    transition: "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
+                                    transition: isStatic ? "none" : "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
                                 }}
                             >
                                 <Arrow color={card.arrowColor} size={btn.size * 0.4} />
                             </span>
-                        </motion.a>
+                        </Box>
                     ) : null}
-                </motion.div>
+                </Box>
 
                 {/* Close button sits exactly where the menu button was */}
                 <button
@@ -542,18 +636,22 @@ export default function MorphingMenu(props: Props) {
                     }}
                 >
                     {props.showLabel ? (
-                        <motion.span
-                            initial={isStatic ? false : { opacity: 0, x: 8 }}
+                        <Box
+                            tag="span"
+                            still={isStatic}
+                            initial={{ opacity: 0, x: 8 }}
                             animate={{ opacity: 1, x: 0 }}
                             exit={{ opacity: 0, transition: { duration: 0.1 } }}
                             transition={{ delay: base, duration: 0.4, ease: EASE_OUT }}
                             style={{ color: panel.labelColor, whiteSpace: "nowrap", ...props.labelFont }}
                         >
                             {props.closeText}
-                        </motion.span>
+                        </Box>
                     ) : null}
-                    <motion.span
-                        initial={isStatic ? false : { backgroundColor: btn.fill }}
+                    <Box
+                        tag="span"
+                        still={isStatic}
+                        initial={{ backgroundColor: btn.fill }}
                         animate={{ backgroundColor: btn.closeFill }}
                         exit={{ backgroundColor: btn.fill }}
                         transition={{ duration: anim.duration * 0.6, ease: EASE_MORPH }}
@@ -568,20 +666,20 @@ export default function MorphingMenu(props: Props) {
                         }}
                     >
                         <Lines {...lineProps} open={true} morphIn={true} isStatic={isStatic} color={props.closeLineColor} fromColor={props.lineColor} />
-                    </motion.span>
+                    </Box>
                 </button>
-            </motion.div>
-        </motion.div>
+            </Box>
+        </Box>
     )
 
     let overlay: React.ReactNode = null
     if (staticOpen) {
         overlay = (
             <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: props.canvasHeight, zIndex: 10, overflow: "hidden", pointerEvents: "none" }}>
-                {renderOverlay(true)}
+                {renderOverlay()}
             </div>
         )
-    } else if (mounted && !isCanvas) {
+    } else if (mounted && !isStatic) {
         overlay = createPortal(
             <div ref={overlayRef} style={{ position: "fixed", inset: 0, zIndex: props.zIndex, pointerEvents: open ? "auto" : "none" }}>
                 <AnimatePresence
@@ -590,7 +688,7 @@ export default function MorphingMenu(props: Props) {
                         if (toggleRef.current) toggleRef.current.focus({ preventScroll: true })
                     }}
                 >
-                    {open ? renderOverlay(false) : null}
+                    {open ? renderOverlay() : null}
                 </AnimatePresence>
             </div>,
             document.body
@@ -660,7 +758,7 @@ export default function MorphingMenu(props: Props) {
                             ...props.labelFont,
                             // Fades out on open; on close it fades back in while the panel is still shrinking.
                             opacity: open || staticOpen ? 0 : 1,
-                            transition: open ? "opacity 0.15s ease" : "opacity 0.35s ease " + anim.duration * 0.55 + "s",
+                            transition: isStatic ? "none" : open ? "opacity 0.15s ease" : "opacity 0.35s ease " + anim.duration * 0.55 + "s",
                         }}
                     >
                         {props.labelText}
@@ -705,7 +803,7 @@ addPropertyControls(MorphingMenu, {
         disabledTitle: "Hide",
         description: "Show the text next to the logo image. Without an image, the text always shows.",
     },
-    logoGap: { type: ControlType.Number, title: "Text Gap", defaultValue: 8, min: 0, max: 60, unit: "px", hidden: (p: any) => !p.logoShowText },
+    logoGap: { type: ControlType.Number, title: "Text Gap", defaultValue: 8, min: 0, max: 60, unit: "px", hidden: (p: Props) => !p.logoShowText },
     logoHeight: { type: ControlType.Number, title: "Logo Height", defaultValue: 28, min: 8, max: 160, unit: "px" },
     logoColor: { type: ControlType.Color, title: "Logo Color", defaultValue: "#FFFFFF" },
     logoFont: {
@@ -723,9 +821,9 @@ addPropertyControls(MorphingMenu, {
 
     // Label next to the button
     showLabel: { type: ControlType.Boolean, title: "Label", defaultValue: true },
-    labelText: { type: ControlType.String, title: "Menu Text", defaultValue: "Menu", hidden: (p: any) => !p.showLabel },
-    closeText: { type: ControlType.String, title: "Close Text", defaultValue: "Close", hidden: (p: any) => !p.showLabel },
-    labelColor: { type: ControlType.Color, title: "Label Color", defaultValue: "#FFFFFF", hidden: (p: any) => !p.showLabel },
+    labelText: { type: ControlType.String, title: "Menu Text", defaultValue: "Menu", hidden: (p: Props) => !p.showLabel },
+    closeText: { type: ControlType.String, title: "Close Text", defaultValue: "Close", hidden: (p: Props) => !p.showLabel },
+    labelColor: { type: ControlType.Color, title: "Label Color", defaultValue: "#FFFFFF", hidden: (p: Props) => !p.showLabel },
     labelFont: {
         type: ControlType.Font,
         title: "Small Font",
@@ -765,7 +863,7 @@ addPropertyControls(MorphingMenu, {
         min: 5,
         max: 100,
         unit: "%",
-        hidden: (p: any) => p.lineCount === "2",
+        hidden: (p: Props) => p.lineCount === "2",
     },
     line3: {
         type: ControlType.Number,
@@ -893,8 +991,8 @@ addPropertyControls(MorphingMenu, {
 
     // Canvas preview
     canvasOpen: { type: ControlType.Boolean, title: "Show Open", defaultValue: false, description: "Preview the open menu on the canvas only." },
-    canvasHover: { type: ControlType.Number, title: "Hovered Link", defaultValue: 1, min: 0, max: 12, step: 1, hidden: (p: any) => !p.canvasOpen },
-    canvasHeight: { type: ControlType.Number, title: "Preview Height", defaultValue: 800, min: 400, max: 1400, unit: "px", hidden: (p: any) => !p.canvasOpen },
+    canvasHover: { type: ControlType.Number, title: "Hovered Link", defaultValue: 1, min: 0, max: 12, step: 1, hidden: (p: Props) => !p.canvasOpen },
+    canvasHeight: { type: ControlType.Number, title: "Preview Height", defaultValue: 800, min: 400, max: 1400, unit: "px", hidden: (p: Props) => !p.canvasOpen },
 
     // Last setting: never hidden, carries the credit
     zIndex: {
