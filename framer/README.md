@@ -12,6 +12,7 @@ Native Framer versions with property controls (colours, sizes, speeds and images
 | `HoverButton.tsx` | Hover Button (6 hover effects: Text Roll, Cursor Fill, Magnetic, Arrow Slide, Spotlight, Letter Wave) |
 | `ImageMouseTrail.tsx` | Image Mouse Trail |
 | `LiquidGlassLens.tsx` | Liquid Glass Lens (liquid glass cursor: real refraction in Chrome/Edge, frosted glass in Safari/Firefox) |
+| `SpotlightOverlay.tsx` | Spotlight Overlay (a layer for any section: shade with a soft light that follows the cursor, blur in the dark, custom cursors, moves by itself on phones; web version in `src/spotlight-overlay.js`) |
 | `ScrollExpandGallery.tsx` | Scroll Expand Gallery (photos and videos grow from a small card to full screen; scroll or auto play) |
 | `ScrollRevealGallery.tsx` | Scroll Reveal Gallery (scroll or auto play, images and videos) |
 | `StackSpreadGallery.tsx` | Stack Spread Gallery |

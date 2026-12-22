@@ -61,6 +61,7 @@ One `<script>` tag, no dependencies. Works in plain HTML, React, Vue, Svelte, We
 | [CMS Dropdown Filter](docs/cms-dropdown-filter.md) | `<cms-dropdown-filter>` | Dropdown menus that filter and sort any list of cards (portfolio, shop, CMS list): options and counts built from your cards, cards glide into place, bottom sheet on phones, shareable links | [View](https://cycloto.com/components/framer-dropdown-filter) |
 | [Image Mouse Trail](docs/image-mouse-trail.md) | `<image-mouse-trail>` | Photos pop in along the cursor path, then blur away | [View](https://cycloto.com/components/photo-trail) |
 | [Liquid Glass Lens](docs/liquid-glass-lens.md) | `<liquid-glass-lens>` | A liquid glass cursor: a glass lens follows the mouse, magnifies and bends the page with rainbow edges | [View](https://cycloto.com/components/liquid-glass-cursor) |
+| [Spotlight Overlay](docs/spotlight-overlay.md) | `<spotlight-overlay>` | A cursor spotlight for any section: the section is in shade and a soft light follows the mouse; links stay clickable, custom cursors, moves by itself on phones | [View](https://cycloto.com/components/framer-spotlight-effect) |
 
 Each component's page has a copy-paste example and every setting.
 

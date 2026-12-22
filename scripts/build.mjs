@@ -96,7 +96,8 @@ const PAGES = {
     "cms-dropdown-filter": "framer-dropdown-filter",
     "step-by-step-form": "framer-multi-step-form",
     "dot-matrix-ripple-text": "dot-matrix-ripple-text",
-    "zoom-lightbox": "framer-lightbox"
+    "zoom-lightbox": "framer-lightbox",
+    "spotlight-overlay": "framer-spotlight-effect"
 }
 const demoUrl = (n) => "https://cycloto.com/components" + (PAGES[n] ? "/" + PAGES[n] : "")
 const KIND = { NUM: "number", STR: "text", TEXT: "text", BOOL: "true / false" }
