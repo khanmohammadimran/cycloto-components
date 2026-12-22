@@ -20,6 +20,7 @@ Native Framer versions with property controls (colours, sizes, speeds and images
 | `MorphingMenu.tsx` | Morphing Menu (hamburger button morphs into a side panel, hover images in a preview card) |
 | `LiveCMSSearch.tsx` | Live CMS Search (search bar and category pills that filter a CMS Collection List; name the card layer "Search Item") |
 | `CMSDropdownFilter.tsx` | CMS Dropdown Filter (dropdown menus that filter and sort a CMS Collection List; name the card layer "Filter Item"; bottom sheet on phones; same engine as `src/cms-dropdown-filter.js`, so change both together) |
+| `FAQHelpCenter.tsx` | FAQ Help Center (searchable FAQ accordion: the open question separates into its own card, a link to every answer, categories; typed questions or a CMS Collection List with the card layer named "FAQ Item"; same engine as `src/faq-help-center.js`, so change both together) |
 | `DotMatrixRippleText.tsx` | Dot Matrix Ripple Text (headline drawn in dots that ripple away from the mouse in rainbow streaks; any font, fit width or fixed size, touch auto-play) |
 | `ZoomLightbox.tsx` | Zoom Lightbox (images grow from their spot to full screen; pinch, scroll and double-tap zoom; swipe to move or close; videos, captions, thumbnails, blurred backdrop; Page mode opens a CMS Collection List) |
 | `StepByStepForm.tsx` | Step by Step Form (multi-step contact form on a glass card; answers go to the On Submit event) |

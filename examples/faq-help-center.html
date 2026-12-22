@@ -1,0 +1,56 @@
+<!-- FAQ Help Center by Cycloto · https://cycloto.com -->
+<!-- 1. Write each question as <details>: the question goes in <summary>, the answer below it. -->
+<!-- 2. data-category makes the category buttons. data-keywords adds extra words people may search for. -->
+<!-- 3. An id gives the answer a short link of its own: yoursite.com/help#refunds -->
+<!--    Questions in a CMS list? Add source=".faq-item" and mark the texts inside with data-question, data-answer and data-category. -->
+<!-- All settings are optional: delete any line to use its default. -->
+<style>
+  faq-help-center{display:block;max-width:760px;margin:0 auto}
+  faq-help-center:not(:defined) details{padding:20px 24px;background:#F5F5F7}
+  .faq-demo{padding:80px 24px;background:#FFFFFF;font-family:system-ui,sans-serif;color:#1D1D1F}
+  .faq-demo h2{max-width:760px;margin:0 auto 32px;font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-0.03em;line-height:1.1}
+</style>
+
+<div class="faq-demo">
+  <h2>How can we help?</h2>
+  <faq-help-center
+    open="1"
+    contact-link="mailto:hello@example.com?subject={query}"
+    theme="light">
+
+    <details id="refunds" data-category="Billing" data-keywords="money back return">
+      <summary>Can I get a refund?</summary>
+      <p>Yes. If it’s not right for you, ask within 30 days of your purchase and we’ll refund the full amount.</p>
+      <p>The money goes back to the card you paid with, usually within five working days.</p>
+    </details>
+    <details id="cancel" data-category="Billing" data-keywords="stop subscription">
+      <summary>How do I cancel my plan?</summary>
+      <p>Open <strong>Settings → Plan</strong> and choose <strong>Cancel plan</strong>. You keep access until the end of the month you paid for.</p>
+    </details>
+    <details id="invoice" data-category="Billing" data-keywords="receipt tax vat">
+      <summary>Where can I find my invoices?</summary>
+      <p>Every invoice is in <strong>Settings → Billing</strong>, ready to download as a PDF. We also email one after each payment.</p>
+    </details>
+    <details id="delivery-time" data-category="Shipping" data-keywords="arrive package parcel">
+      <summary>How long does delivery take?</summary>
+      <p>Orders leave our studio within one working day. After that:</p>
+      <ul><li>Europe: 2 to 4 days</li><li>North America: 4 to 6 days</li><li>Everywhere else: 6 to 10 days</li></ul>
+    </details>
+    <details id="track-order" data-category="Shipping" data-keywords="where is my package">
+      <summary>How do I track my order?</summary>
+      <p>We email a tracking link as soon as your order ships. You can also find it under <strong>Orders</strong> in your account.</p>
+    </details>
+    <details id="change-address" data-category="Shipping">
+      <summary>Can I change the delivery address?</summary>
+      <p>Yes, until the order ships. Send us your order number and the new address, and we’ll update it.</p>
+    </details>
+    <details id="reset-password" data-category="Account" data-keywords="login forgot sign in">
+      <summary>I forgot my password. What now?</summary>
+      <p>Choose <strong>Forgot password</strong> on the sign-in page and we’ll email you a link to set a new one. It works for one hour.</p>
+    </details>
+    <details id="team" data-category="Account" data-keywords="users members invite">
+      <summary>Can I share my account with my team?</summary>
+      <p>Yes. Invite up to five people from <strong>Settings → Team</strong>. Everyone gets their own sign-in, and you choose what they can change.</p>
+    </details>
+  </faq-help-center>
+</div>
