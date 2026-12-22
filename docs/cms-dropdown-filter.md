@@ -2,7 +2,7 @@
 
 Minimal dropdown menus that filter and sort any list of cards on your page: a portfolio, blog, shop, directory or resource library. Mark each card with data-filter-item and the texts inside it with data-filter="Category", data-filter="Year" and so on. Every name becomes its own dropdown, and its options are built from the cards, so new items and new categories show up on their own. Visitors can pick one or several options, see how many items each one has, sort the list and clear everything with one click. The cards glide into their new places, and the choice is kept in the page address so a filtered list can be shared. On phones the menu becomes a sheet that slides up from the bottom; swipe it down to close. It works with CMS lists from Webflow, WordPress, Shopify, Squarespace, Framer or plain HTML, and together with Live CMS Search. The cards stay normal page content that Google can read. No libraries needed. Keyboard: arrow keys, Home, End, Enter, Space, Escape, or type the first letters of an option. The number of results is announced to screen readers.
 
-**Live demo:** [cycloto.com/components](https://cycloto.com/components)
+**Live demo:** [cycloto.com/components/framer-dropdown-filter](https://cycloto.com/components/framer-dropdown-filter)
 
 ## Add it to your website
 

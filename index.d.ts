@@ -24,6 +24,7 @@ declare global {
         "stack-spread-gallery": HTMLElement
         "sticky-navbar": HTMLElement
         "morphing-menu": HTMLElement
+        "cms-dropdown-filter": HTMLElement
         "live-cms-search": HTMLElement
         "step-by-step-form": HTMLElement
         "sticky-parallax-slider": HTMLElement

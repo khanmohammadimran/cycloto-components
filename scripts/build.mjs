@@ -93,6 +93,7 @@ const PAGES = {
     "blur-scroll-text": "blur-scroll-text",
     "morphing-menu": "morphing-menu-navbar",
     "live-cms-search": "framer-cms-search",
+    "cms-dropdown-filter": "framer-dropdown-filter",
     "step-by-step-form": "framer-multi-step-form",
     "dot-matrix-ripple-text": "dot-matrix-ripple-text",
     "zoom-lightbox": "framer-lightbox"
