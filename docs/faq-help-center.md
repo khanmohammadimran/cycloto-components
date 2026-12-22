@@ -2,7 +2,7 @@
 
 An FAQ that helps people find the answer. Questions sit together as one smooth block; the one you open separates into its own floating card. Visitors can search in their own words (small typos are fine), the best answer opens and the words they typed are highlighted. Every answer has its own link: send it and the page opens with that question already open. Categories are built from your questions, and when nothing matches visitors see your contact button instead of a dead end. Write the questions as normal HTML, or point "source" at a CMS list from Webflow, WordPress, Shopify, Squarespace or Framer. The questions stay normal page content that Google can read. No libraries needed. Keyboard: Tab, Enter, Space, arrow keys, Home, End. Escape clears the search. Events: "faq-open" (detail: question, id) and "faq-search" (detail: query, count).
 
-**Live demo:** [cycloto.com/components](https://cycloto.com/components)
+**Live demo:** [cycloto.com/components/framer-faq-accordion](https://cycloto.com/components/framer-faq-accordion)
 
 ## Add it to your website
 
