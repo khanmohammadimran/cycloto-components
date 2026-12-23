@@ -65,6 +65,7 @@ One `<script>` tag, no dependencies. Works in plain HTML, React, Vue, Svelte, We
 | [Spotlight Overlay](docs/spotlight-overlay.md) | `<spotlight-overlay>` | A cursor spotlight for any section: the section is in shade and a soft light follows the mouse; links stay clickable, custom cursors, moves by itself on phones | [View](https://cycloto.com/components/framer-spotlight-effect) |
 | [Particle Hero](docs/particle-hero.md) | `<particle-hero>` | A hero section where your image is drawn with thousands of glowing dots: they fly in, move away from the mouse, burst on click and turn to dust on scroll | [View](https://cycloto.com/components/framer-hero-section) |
 | [Expanding Bento Grid](docs/expanding-bento-grid.md) | `<expanding-bento-grid>` | A bento grid whose tiles grow to fill the whole grid when clicked; four tile sizes that always fit without gaps; images, videos or colors | [View](https://cycloto.com/components/framer-bento-grid) |
+| [Card Toss](docs/card-toss.md) | `<card-toss>` | A card stack that stays on screen while you scroll: the front card is tossed aside and the pile fans out again; images, videos and links | [View](https://cycloto.com/components/framer-card-stack) |
 | [Curtain Footer](docs/curtain-footer.md) | `<curtain-footer>` | A footer reveal: the page lifts like a curtain and uncovers the footer while your name rises letter by letter in huge type | [View](https://cycloto.com/components/framer-footer-reveal) |
 
 Each component's page has a copy-paste example and every setting.
