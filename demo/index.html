@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<nav><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#cms-dropdown-filter">Cms Dropdown Filter</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#dot-matrix-ripple-text">Dot Matrix Ripple Text</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#faq-help-center">Faq Help Center</a><a href="#floating-hero">Floating Hero</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#hover-button">Hover Button</a><a href="#image-burst-gallery">Image Burst Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#liquid-glass-lens">Liquid Glass Lens</a><a href="#live-cms-search">Live Cms Search</a><a href="#morphing-menu">Morphing Menu</a><a href="#scroll-expand-gallery">Scroll Expand Gallery</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#spotlight-overlay">Spotlight Overlay</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#step-by-step-form">Step By Step Form</a><a href="#sticky-navbar">Sticky Navbar</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a><a href="#zoom-lightbox">Zoom Lightbox</a></nav>
+<nav><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#cms-dropdown-filter">Cms Dropdown Filter</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#dot-matrix-ripple-text">Dot Matrix Ripple Text</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#faq-help-center">Faq Help Center</a><a href="#floating-hero">Floating Hero</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#hover-button">Hover Button</a><a href="#image-burst-gallery">Image Burst Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#liquid-glass-lens">Liquid Glass Lens</a><a href="#live-cms-search">Live Cms Search</a><a href="#morphing-menu">Morphing Menu</a><a href="#particle-hero">Particle Hero</a><a href="#scroll-expand-gallery">Scroll Expand Gallery</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#spotlight-overlay">Spotlight Overlay</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#step-by-step-form">Step By Step Form</a><a href="#sticky-navbar">Sticky Navbar</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a><a href="#zoom-lightbox">Zoom Lightbox</a></nav>
 <section id="blur-scroll-text">
 <header><h2>Blur Scroll Text</h2><code>&lt;blur-scroll-text&gt;</code></header>
 <!-- Blur Scroll Text by Cycloto · https://cycloto.com -->
@@ -693,6 +693,50 @@
   <a href="#services" data-image="https://images.unsplash.com/photo-1494905998402-395d579af36f?w=900&q=80&auto=format&fit=crop">Services</a>
   <a href="#journal" data-image="https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=900&q=80&auto=format&fit=crop">Journal</a>
 </morphing-menu>
+</section>
+<section id="particle-hero">
+<header><h2>Particle Hero</h2><code>&lt;particle-hero&gt;</code></header>
+<!-- Particle Hero by Cycloto · https://cycloto.com -->
+<!-- Picture: the <img> is drawn as thousands of dots. Use a photo, product shot or a transparent PNG logo. -->
+<!-- Text: everything after the <img> is your hero text. Change the words, links and styles below. -->
+<!-- Settings are optional — delete any line to use its default. Layouts: split · center. Intros: scatter · rise · explode · none. Hover: repel · swirl · none. -->
+<style>
+  particle-hero:not(:defined){visibility:hidden}
+  particle-hero{color:#F2F2F2;font-family:Inter,system-ui,sans-serif}
+  particle-hero .ph-eyebrow{display:inline-block;margin:0 0 20px;padding:6px 12px;border:1px solid rgba(255,255,255,.16);border-radius:99px;font-size:13px;color:#b9bec8}
+  particle-hero h1{margin:0 0 20px;font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:-.035em;font-weight:600}
+  particle-hero p{margin:0 0 32px;max-width:460px;font-size:18px;line-height:1.55;color:#9aa0aa}
+  particle-hero .ph-buttons{display:flex;gap:12px;flex-wrap:wrap}
+  particle-hero[layout="center"] .ph-buttons{justify-content:center}
+  particle-hero a{display:inline-block;padding:14px 22px;border-radius:12px;font-size:15px;font-weight:500;text-decoration:none;transition:transform .2s,background .2s}
+  particle-hero a:hover{transform:translateY(-2px)}
+  particle-hero .ph-main{background:#F2F2F2;color:#0A0A0A}
+  particle-hero .ph-ghost{color:#F2F2F2;border:1px solid rgba(255,255,255,.2)}
+  particle-hero .ph-ghost:hover{background:rgba(255,255,255,.08)}
+</style>
+<particle-hero
+  layout="split"
+  intro="scatter"
+  hover="repel"
+  color-mode="image"
+  particles="14000"
+  dot-size="80"
+  edge-fade="25"
+  remove-background="false"
+  tolerance="18"
+  accent="#4F7CFF"
+  background="#0A0A0A"
+  height="100"
+>
+  <img src="https://cdn.jsdelivr.net/gh/khanmohammadimran/cycloto-components@main/21st/images/sunflower.webp" alt="A sunflower against a blue sky">
+  <span class="ph-eyebrow">Design studio · Since 2019</span>
+  <h1>We design brands that move people.</h1>
+  <p>Websites, identities and motion for founders who want to be remembered. Move your mouse over the picture.</p>
+  <div class="ph-buttons">
+    <a class="ph-main" href="#">Start a project</a>
+    <a class="ph-ghost" href="#">See our work</a>
+  </div>
+</particle-hero>
 </section>
 <section id="scroll-expand-gallery">
 <header><h2>Scroll Expand Gallery</h2><code>&lt;scroll-expand-gallery&gt;</code></header>

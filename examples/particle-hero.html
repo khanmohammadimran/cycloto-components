@@ -1,0 +1,41 @@
+<!-- Particle Hero by Cycloto · https://cycloto.com -->
+<!-- Picture: the <img> is drawn as thousands of dots. Use a photo, product shot or a transparent PNG logo. -->
+<!-- Text: everything after the <img> is your hero text. Change the words, links and styles below. -->
+<!-- Settings are optional — delete any line to use its default. Layouts: split · center. Intros: scatter · rise · explode · none. Hover: repel · swirl · none. -->
+<style>
+  particle-hero:not(:defined){visibility:hidden}
+  particle-hero{color:#F2F2F2;font-family:Inter,system-ui,sans-serif}
+  particle-hero .ph-eyebrow{display:inline-block;margin:0 0 20px;padding:6px 12px;border:1px solid rgba(255,255,255,.16);border-radius:99px;font-size:13px;color:#b9bec8}
+  particle-hero h1{margin:0 0 20px;font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:-.035em;font-weight:600}
+  particle-hero p{margin:0 0 32px;max-width:460px;font-size:18px;line-height:1.55;color:#9aa0aa}
+  particle-hero .ph-buttons{display:flex;gap:12px;flex-wrap:wrap}
+  particle-hero[layout="center"] .ph-buttons{justify-content:center}
+  particle-hero a{display:inline-block;padding:14px 22px;border-radius:12px;font-size:15px;font-weight:500;text-decoration:none;transition:transform .2s,background .2s}
+  particle-hero a:hover{transform:translateY(-2px)}
+  particle-hero .ph-main{background:#F2F2F2;color:#0A0A0A}
+  particle-hero .ph-ghost{color:#F2F2F2;border:1px solid rgba(255,255,255,.2)}
+  particle-hero .ph-ghost:hover{background:rgba(255,255,255,.08)}
+</style>
+<particle-hero
+  layout="split"
+  intro="scatter"
+  hover="repel"
+  color-mode="image"
+  particles="14000"
+  dot-size="80"
+  edge-fade="25"
+  remove-background="false"
+  tolerance="18"
+  accent="#4F7CFF"
+  background="#0A0A0A"
+  height="100"
+>
+  <img src="https://cdn.jsdelivr.net/gh/khanmohammadimran/cycloto-components@main/21st/images/sunflower.webp" alt="A sunflower against a blue sky">
+  <span class="ph-eyebrow">Design studio · Since 2019</span>
+  <h1>We design brands that move people.</h1>
+  <p>Websites, identities and motion for founders who want to be remembered. Move your mouse over the picture.</p>
+  <div class="ph-buttons">
+    <a class="ph-main" href="#">Start a project</a>
+    <a class="ph-ghost" href="#">See our work</a>
+  </div>
+</particle-hero>
