@@ -62,20 +62,27 @@
         if (mq.addEventListener) mq[on ? "addEventListener" : "removeEventListener"]("change", fn)
     }
 
-    // Hides the normal cursor while the custom one shows. Several overlays can
-    // share a page, so remember which of them is asking.
-    var HIDE = "cyc-spotlight-nocursor"
-    var hiding = new Set()
-    function hideCursor(who, on) {
-        if (on) hiding.add(who)
+    // Hides the normal cursor while the custom one shows, inside the overlay's own
+    // section only. Several overlays can share a page, so remember who hides it
+    // where. The mark and the style leave the page when no overlay needs them.
+    var HIDE = "data-spotlight-cursor"
+    var hiding = new Map()
+    var hideStyle = null
+    function hideCursor(who, section) {
+        var before = hiding.get(who) || null
+        if (before === section) return
+        if (section) hiding.set(who, section)
         else hiding.delete(who)
-        if (on && !document.getElementById(HIDE)) {
-            var el = document.createElement("style")
-            el.id = HIDE
-            el.textContent = "html." + HIDE + ",html." + HIDE + " *{cursor:none!important}"
-            document.head.appendChild(el)
+        if (before && Array.from(hiding.values()).indexOf(before) < 0) before.removeAttribute(HIDE)
+        if (section) section.setAttribute(HIDE, "")
+        if (hiding.size > 0 && !hideStyle) {
+            hideStyle = document.createElement("style")
+            hideStyle.textContent = "[" + HIDE + "],[" + HIDE + "] *{cursor:none!important}"
+            document.head.appendChild(hideStyle)
+        } else if (hiding.size === 0 && hideStyle) {
+            hideStyle.remove()
+            hideStyle = null
         }
-        document.documentElement.classList.toggle(HIDE, hiding.size > 0)
     }
 
     // ---------- Styles inside the component ----------
@@ -261,7 +268,7 @@
             if (!this._root) return
             cancelAnimationFrame(this._raf)
             this._raf = 0
-            hideCursor(this, false)
+            hideCursor(this, null)
             window.removeEventListener("pointermove", this._move)
             window.removeEventListener("scroll", this._scroll, { capture: true })
             document.documentElement.removeEventListener("pointerleave", this._out)
@@ -333,7 +340,7 @@
                 : "none"
             if (!el) {
                 this._s.hover = false
-                hideCursor(this, false)
+                hideCursor(this, null)
             }
             this._paintCursor()
         }
@@ -466,12 +473,14 @@
                 s.tx = s.cx = p[0]
                 s.ty = s.cy = p[1]
                 s.active = true
-                s.hover = this._hasCursor && this._hoverQ.matches
+                // Not over things on top of the section, like a fixed navbar
+                var section = this._holder ? this._holder.parentNode : this
+                s.hover = !!(this._hasCursor && this._hoverQ.matches && section && target && section.contains(target))
                 s.overLink = !!(target && target.closest && target.closest("a,button,[role=button],input,select,textarea,label,summary"))
-                hideCursor(this, s.hover)
+                hideCursor(this, s.hover ? section : null)
             } else if (s.active || s.hover) {
                 s.active = s.hover = s.overLink = false
-                hideCursor(this, false)
+                hideCursor(this, null)
             } else return
             this._paintCursor()
             this._wake()
@@ -494,7 +503,7 @@
             this._px = this._py = -1
             if (!s.active && !s.hover) return
             s.active = s.hover = s.overLink = false
-            hideCursor(this, false)
+            hideCursor(this, null)
             this._paintCursor()
             this._wake()
         }

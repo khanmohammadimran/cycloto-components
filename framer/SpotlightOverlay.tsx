@@ -10,14 +10,18 @@
  * 2. Drop Spotlight Overlay inside it, set Position to Absolute and pin all
  *    four sides to 0 (it then always matches the section's size).
  * 3. Put it on top of the other layers (last in the layer list / higher z-index).
- * Buttons and links underneath stay clickable: the overlay never catches clicks.
+ * 4. Set Pointer Events to None on the Spotlight Overlay layer, so buttons and
+ *    links underneath stay clickable.
+ * 5. Using a custom cursor? Set Cursor to None on your section to hide the
+ *    normal one there.
+ * The component only reads and changes its own layers, never your page.
  *
  * - Spotlight: Size, Spread (fully clear core), Fade (soft edge), Intensity,
  *   Smoothness, and what happens when the cursor leaves the section.
  * - Shade colour + optional blur outside the light.
  * - Light: Boost brightens the content's OWN colours (no added colour, so it
  *   never clashes with your brand), plus an optional colour Tint.
- * - Custom cursor: crosshair, ring, dot, your own image, or off.
+ * - Optional custom cursor: crosshair, ring, dot or your own image.
  * - Responsive: sizes scale on narrow sections; touch screens get an
  *   auto-play path + finger, finger only, or no shade.
  * - Decorative only (hidden from screen readers), pauses off-screen and
@@ -50,12 +54,12 @@ type Light = {
 }
 
 type CursorSet = {
-    type: "crosshair" | "ring" | "dot" | "image" | "off"
+    enabled: boolean
+    type: "crosshair" | "ring" | "dot" | "image"
     size: number
     color: string
     outline: boolean
-    image?: { src?: string; alt?: string }
-    hoverScale: number
+    image?: { src?: string } // decorative, so no alt text
 }
 
 interface Props {
@@ -91,25 +95,15 @@ const LIGHT: Light = {
 }
 
 const CURSOR: CursorSet = {
+    enabled: false,
     type: "crosshair",
     size: 28,
     color: "#FFFFFF",
     outline: true,
-    hoverScale: 150,
 }
 
 const smooth = (t: number) => t * t * (3 - 2 * t)
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
-
-// One shared stylesheet that hides the system cursor while a custom cursor is shown.
-const HIDE_CLASS = "cyc-spot-nocursor"
-function ensureCursorStyle() {
-    if (typeof document === "undefined" || document.getElementById("cyc-spot-style")) return
-    const el = document.createElement("style")
-    el.id = "cyc-spot-style"
-    el.textContent = "html." + HIDE_CLASS + ", html." + HIDE_CLASS + " * { cursor: none !important; }"
-    document.head.appendChild(el)
-}
 
 /**
  * Spotlight Overlay by Cycloto (https://cycloto.com)
@@ -134,10 +128,11 @@ export default function SpotlightOverlay(props: Props) {
     const boostRef = useRef<HTMLDivElement>(null)
     const tintRef = useRef<HTMLDivElement>(null)
     const cursorRef = useRef<HTMLDivElement>(null)
-    const cursorInnerRef = useRef<HTMLDivElement>(null)
 
-    const live = useRef({ S, C, touch })
-    live.current = { S, C, touch }
+    const hasCursor = C.enabled && (C.type !== "image" || !!C.image?.src)
+
+    const live = useRef({ S, C, touch, hasCursor })
+    live.current = { S, C, touch, hasCursor }
 
     const st = useRef({
         x: -1,
@@ -150,7 +145,6 @@ export default function SpotlightOverlay(props: Props) {
         cover: 1, // how strong the shade is (0 = section fully visible)
         active: false,
         hover: false,
-        overLink: false,
         wake: null as null | (() => void),
     })
 
@@ -209,15 +203,7 @@ export default function SpotlightOverlay(props: Props) {
         if (!el) return
         el.style.transform = "translate3d(" + s.cx.toFixed(1) + "px, " + s.cy.toFixed(1) + "px, 0)"
         el.style.opacity = s.hover ? "1" : "0"
-        const inner = cursorInnerRef.current
-        if (inner) inner.style.transform = "translate(-50%, -50%) scale(" + (s.overLink ? live.current.C.hoverScale / 100 : 1) + ")"
     }
-
-    // The overlay must never catch clicks, including Framer's wrapper around it.
-    useLayoutEffect(() => {
-        const parent = rootRef.current?.parentElement
-        if (parent && !isStatic) parent.style.pointerEvents = "none"
-    }, [isStatic])
 
     // Static (Framer canvas): one still frame with the light in the middle.
     useLayoutEffect(() => {
@@ -241,7 +227,6 @@ export default function SpotlightOverlay(props: Props) {
         const reduce = mm("(prefers-reduced-motion: reduce)")
         const hoverQ = mm("(hover: hover) and (pointer: fine)")
         const canHover = () => !!hoverQ?.matches
-        ensureCursorStyle()
 
         let raf = 0
         let last = 0
@@ -253,10 +238,6 @@ export default function SpotlightOverlay(props: Props) {
 
         const autoOn = () => !reduce?.matches && !canHover() && live.current.touch === "auto"
         const noShade = () => !canHover() && live.current.touch === "off"
-
-        const setNativeCursor = (hide: boolean) => {
-            document.documentElement.classList.toggle(HIDE_CLASS, hide)
-        }
 
         const step = (now: number) => {
             raf = 0
@@ -316,9 +297,8 @@ export default function SpotlightOverlay(props: Props) {
             return [(clientX - r.left) * kx, (clientY - r.top) * ky]
         }
 
-        const track = (clientX: number, clientY: number, target: EventTarget | null) => {
+        const track = (clientX: number, clientY: number) => {
             const p = local(clientX, clientY)
-            const showCursor = live.current.C.type !== "off" && canHover()
             if (p) {
                 if (s.presence < 0.05 && live.current.S.leave === "close") {
                     s.x = p[0]
@@ -327,15 +307,10 @@ export default function SpotlightOverlay(props: Props) {
                 s.tx = s.cx = p[0]
                 s.ty = s.cy = p[1]
                 s.active = true
-                s.hover = showCursor
-                const t = target as Element | null
-                s.overLink = !!(t && t.closest && t.closest("a, button, [role='button'], input, select, textarea, label"))
-                setNativeCursor(showCursor)
+                s.hover = live.current.hasCursor && canHover()
             } else if (s.active || s.hover) {
                 s.active = false
                 s.hover = false
-                s.overLink = false
-                setNativeCursor(false)
             }
             paintCursor()
             wake()
@@ -345,17 +320,17 @@ export default function SpotlightOverlay(props: Props) {
             if (e.pointerType === "touch") return
             lastX = e.clientX
             lastY = e.clientY
-            track(lastX, lastY, e.target)
+            track(lastX, lastY)
         }
         // Scrolling moves the section under a still mouse: follow it.
         const onScroll = () => {
-            if (lastX >= 0 && canHover()) track(lastX, lastY, document.elementFromPoint(lastX, lastY))
+            if (lastX >= 0 && canHover()) track(lastX, lastY)
         }
-        const onLeaveWindow = () => {
+        const onLeaveWindow = (e: PointerEvent) => {
+            if (e.relatedTarget) return // still inside the page
             lastX = lastY = -1
             s.active = false
             s.hover = false
-            setNativeCursor(false)
             paintCursor()
             wake()
         }
@@ -380,7 +355,7 @@ export default function SpotlightOverlay(props: Props) {
 
         window.addEventListener("pointermove", onMove, { passive: true })
         window.addEventListener("scroll", onScroll, { passive: true })
-        document.documentElement.addEventListener("pointerleave", onLeaveWindow)
+        window.addEventListener("pointerout", onLeaveWindow, { passive: true })
         window.addEventListener("touchstart", onTouch, { passive: true })
         window.addEventListener("touchmove", onTouch, { passive: true })
         window.addEventListener("touchend", onTouchEnd, { passive: true })
@@ -408,10 +383,10 @@ export default function SpotlightOverlay(props: Props) {
             if (raf) cancelAnimationFrame(raf)
             s.wake = null
             io?.disconnect()
-            if (s.hover) setNativeCursor(false)
+            s.active = s.hover = false
             window.removeEventListener("pointermove", onMove)
             window.removeEventListener("scroll", onScroll)
-            document.documentElement.removeEventListener("pointerleave", onLeaveWindow)
+            window.removeEventListener("pointerout", onLeaveWindow)
             window.removeEventListener("touchstart", onTouch)
             window.removeEventListener("touchmove", onTouch)
             window.removeEventListener("touchend", onTouchEnd)
@@ -430,7 +405,9 @@ export default function SpotlightOverlay(props: Props) {
     const curSize = Math.max(4, C.size)
     const outline = C.outline ? "drop-shadow(0 0 1px rgba(0,0,0,0.85)) drop-shadow(0 0 3px rgba(0,0,0,0.35))" : "none"
     let cursorBody: React.ReactNode = null
-    if (C.type === "image" && C.image?.src) {
+    if (!hasCursor) {
+        cursorBody = null
+    } else if (C.type === "image" && C.image?.src) {
         cursorBody = <img src={C.image.src} alt="" draggable={false} style={{ width: curSize, height: curSize, objectFit: "contain", display: "block" }} />
     } else if (C.type === "crosshair") {
         const h = curSize / 2
@@ -493,7 +470,7 @@ export default function SpotlightOverlay(props: Props) {
                     ref={cursorRef}
                     style={{ position: "absolute", left: 0, top: 0, zIndex: 2, opacity: 0, transition: "opacity 0.2s ease", filter: outline }}
                 >
-                    <div ref={cursorInnerRef} style={{ transform: "translate(-50%, -50%)", transition: "transform 0.25s cubic-bezier(0.3, 0.7, 0.2, 1)" }}>
+                    <div style={{ transform: "translate(-50%, -50%)" }}>
                         {cursorBody}
                     </div>
                 </div>
@@ -547,18 +524,19 @@ addPropertyControls(SpotlightOverlay, {
         type: ControlType.Object,
         title: "Cursor",
         controls: {
+            enabled: { type: ControlType.Boolean, title: "Custom Cursor", defaultValue: CURSOR.enabled, description: "Shows next to the normal cursor. To hide the normal one, set Cursor to None on your section." },
             type: {
                 type: ControlType.Enum,
                 title: "Style",
-                options: ["crosshair", "ring", "dot", "image", "off"],
-                optionTitles: ["Crosshair", "Ring", "Dot", "Image", "Off (System)"],
+                options: ["crosshair", "ring", "dot", "image"],
+                optionTitles: ["Crosshair", "Ring", "Dot", "Image"],
                 defaultValue: CURSOR.type,
+                hidden: (p: CursorSet) => !p.enabled,
             },
-            image: { type: ControlType.ResponsiveImage, title: "Image", hidden: (p: CursorSet) => p.type !== "image" },
-            size: { type: ControlType.Number, title: "Size", min: 6, max: 120, step: 1, unit: "px", defaultValue: CURSOR.size, hidden: (p: CursorSet) => p.type === "off" },
-            color: { type: ControlType.Color, title: "Color", defaultValue: CURSOR.color, hidden: (p: CursorSet) => p.type === "off" || p.type === "image" },
-            outline: { type: ControlType.Boolean, title: "Outline", defaultValue: CURSOR.outline, hidden: (p: CursorSet) => p.type === "off", description: "Thin dark edge so the cursor shows on light and dark areas." },
-            hoverScale: { type: ControlType.Number, title: "On Links", min: 50, max: 300, step: 10, unit: "%", defaultValue: CURSOR.hoverScale, hidden: (p: CursorSet) => p.type === "off" },
+            image: { type: ControlType.ResponsiveImage, title: "Image", hidden: (p: CursorSet) => !p.enabled || p.type !== "image" },
+            size: { type: ControlType.Number, title: "Size", min: 6, max: 120, step: 1, unit: "px", defaultValue: CURSOR.size, hidden: (p: CursorSet) => !p.enabled },
+            color: { type: ControlType.Color, title: "Color", defaultValue: CURSOR.color, hidden: (p: CursorSet) => !p.enabled || p.type === "image" },
+            outline: { type: ControlType.Boolean, title: "Outline", defaultValue: CURSOR.outline, hidden: (p: CursorSet) => !p.enabled, description: "Thin dark edge so the cursor shows on light and dark areas." },
         },
     },
     canvas: {
@@ -576,6 +554,6 @@ addPropertyControls(SpotlightOverlay, {
         options: ["auto", "finger", "off"],
         optionTitles: ["Auto + Finger", "Finger Only", "No Shade"],
         defaultValue: "auto",
-        description: "Decorative layer. Created by [Cycloto](https://cycloto.com)",
+        description: "To keep buttons underneath clickable, set Pointer Events to None on this layer. Created by [Cycloto](https://cycloto.com)",
     },
 })
