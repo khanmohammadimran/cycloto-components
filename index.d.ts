@@ -23,6 +23,7 @@ declare global {
         "scroll-reveal-gallery": HTMLElement
         "scroll-expand-gallery": HTMLElement
         "particle-hero": HTMLElement
+        "curtain-footer": HTMLElement
         "spotlight-overlay": HTMLElement
         "stack-spread-gallery": HTMLElement
         "sticky-navbar": HTMLElement

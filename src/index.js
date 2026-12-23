@@ -2,6 +2,7 @@
 import "./blur-scroll-text.js"
 import "./cms-dropdown-filter.js"
 import "./coverflow-slider.js"
+import "./curtain-footer.js"
 import "./curved-gallery.js"
 import "./curved-lens-marquee.js"
 import "./curved-slider.js"

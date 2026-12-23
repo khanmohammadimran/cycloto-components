@@ -64,6 +64,7 @@ One `<script>` tag, no dependencies. Works in plain HTML, React, Vue, Svelte, We
 | [Liquid Glass Lens](docs/liquid-glass-lens.md) | `<liquid-glass-lens>` | A liquid glass cursor: a glass lens follows the mouse, magnifies and bends the page with rainbow edges | [View](https://cycloto.com/components/liquid-glass-cursor) |
 | [Spotlight Overlay](docs/spotlight-overlay.md) | `<spotlight-overlay>` | A cursor spotlight for any section: the section is in shade and a soft light follows the mouse; links stay clickable, custom cursors, moves by itself on phones | [View](https://cycloto.com/components/framer-spotlight-effect) |
 | [Particle Hero](docs/particle-hero.md) | `<particle-hero>` | A hero section where your image is drawn with thousands of glowing dots: they fly in, move away from the mouse, burst on click and turn to dust on scroll | [View](https://cycloto.com/components/framer-hero-section) |
+| [Curtain Footer](docs/curtain-footer.md) | `<curtain-footer>` | A footer reveal: the page lifts like a curtain and uncovers the footer while your name rises letter by letter in huge type | [View](https://cycloto.com/components/framer-footer-reveal) |
 
 Each component's page has a copy-paste example and every setting.
 

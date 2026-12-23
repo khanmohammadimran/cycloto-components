@@ -18,6 +18,7 @@ Native Framer versions with property controls (colours, sizes, speeds and images
 | `StackSpreadGallery.tsx` | Stack Spread Gallery |
 | `StickyNavbar.tsx` | Sticky Navbar (floating or full-width on scroll, hide on scroll, full-screen mobile menu) |
 | `ParticleHero.tsx` | Particle Hero (your image drawn with thousands of glowing dots: assembles on load, the mouse pushes them aside, click shock wave, breaks into dust on scroll; add your own text layers on top) |
+| `CurtainFooter.tsx` | Curtain Footer (the page lifts like a curtain and uncovers the footer while a huge name rises letter by letter; ready-made footer or your own; same engine as `src/curtain-footer.js`, so change both together) |
 | `MorphingMenu.tsx` | Morphing Menu (hamburger button morphs into a side panel, hover images in a preview card) |
 | `LiveCMSSearch.tsx` | Live CMS Search (search bar and category pills that filter a CMS Collection List; name the card layer "Search Item") |
 | `CMSDropdownFilter.tsx` | CMS Dropdown Filter (dropdown menus that filter and sort a CMS Collection List; name the card layer "Filter Item"; bottom sheet on phones; same engine as `src/cms-dropdown-filter.js`, so change both together) |

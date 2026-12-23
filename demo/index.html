@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<nav><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#cms-dropdown-filter">Cms Dropdown Filter</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#dot-matrix-ripple-text">Dot Matrix Ripple Text</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#faq-help-center">Faq Help Center</a><a href="#floating-hero">Floating Hero</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#hover-button">Hover Button</a><a href="#image-burst-gallery">Image Burst Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#liquid-glass-lens">Liquid Glass Lens</a><a href="#live-cms-search">Live Cms Search</a><a href="#morphing-menu">Morphing Menu</a><a href="#particle-hero">Particle Hero</a><a href="#scroll-expand-gallery">Scroll Expand Gallery</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#spotlight-overlay">Spotlight Overlay</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#step-by-step-form">Step By Step Form</a><a href="#sticky-navbar">Sticky Navbar</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a><a href="#zoom-lightbox">Zoom Lightbox</a></nav>
+<nav><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#cms-dropdown-filter">Cms Dropdown Filter</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curtain-footer">Curtain Footer</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#dot-matrix-ripple-text">Dot Matrix Ripple Text</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#faq-help-center">Faq Help Center</a><a href="#floating-hero">Floating Hero</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#hover-button">Hover Button</a><a href="#image-burst-gallery">Image Burst Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#liquid-glass-lens">Liquid Glass Lens</a><a href="#live-cms-search">Live Cms Search</a><a href="#morphing-menu">Morphing Menu</a><a href="#particle-hero">Particle Hero</a><a href="#scroll-expand-gallery">Scroll Expand Gallery</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#spotlight-overlay">Spotlight Overlay</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#step-by-step-form">Step By Step Form</a><a href="#sticky-navbar">Sticky Navbar</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a><a href="#zoom-lightbox">Zoom Lightbox</a></nav>
 <section id="blur-scroll-text">
 <header><h2>Blur Scroll Text</h2><code>&lt;blur-scroll-text&gt;</code></header>
 <!-- Blur Scroll Text by Cycloto · https://cycloto.com -->
@@ -156,6 +156,59 @@
   <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=900&q=80&auto=format&fit=crop" alt="Group of road cyclists racing" data-title="The Peloton" data-link="">
   <img src="https://images.unsplash.com/photo-1494905998402-395d579af36f?w=900&q=80&auto=format&fit=crop" alt="Black muscle car in warm sunset light" data-title="Golden Hour" data-link="">
 </coverflow-slider>
+</section>
+<section id="curtain-footer">
+<header><h2>Curtain Footer</h2><code>&lt;curtain-footer&gt;</code></header>
+<!-- Curtain Footer by Cycloto · https://cycloto.com -->
+<!-- 1. Put it last on the page, across the full width. The section above it lifts and uncovers it. -->
+<!-- 2. name is the big name at the bottom. Delete it if you do not want one. -->
+<!-- 3. Each <nav> is one column of links (up to 4). data-button makes a link the button. -->
+<!-- 4. Have a footer already? Put it inside <div data-custom> … </div> and delete the rest. -->
+<!-- All settings are optional: delete any line to use its default. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@500&display=swap">
+<style>
+  curtain-footer{font-family:Geist,system-ui,sans-serif}
+  .curtain-demo{padding:80px 24px 96px;background:#FFFFFF;font-family:system-ui,sans-serif;color:#1D1D1F}
+  .curtain-demo h2{max-width:1200px;margin:0 auto 32px;font-size:clamp(32px,5vw,56px);font-weight:600;letter-spacing:-0.03em;line-height:1.1}
+  .curtain-demo img{display:block;width:100%;max-width:1200px;height:min(70vh,640px);margin:0 auto;object-fit:cover;border-radius:24px}
+</style>
+
+<section class="curtain-demo">
+  <h2>Tables made to outlast the house.</h2>
+  <img src="https://images.unsplash.com/photo-1771596378772-858323ca698f?w=1800&q=80&auto=format&fit=crop" alt="Wooden table and chairs in low sunlight">
+</section>
+
+<curtain-footer
+  name="Northfold"
+  background="#020504"
+  text-color="#FFFFFF"
+  muted-color="#A1A1A8"
+  page-color="#FFFFFF"
+  edge-radius="32">
+
+  <h2>Have a room in mind?</h2>
+  <a data-button href="#contact">Send us the measurements</a>
+  <nav>
+    <h3>Furniture</h3>
+    <a href="#tables">Tables</a>
+    <a href="#chairs">Chairs</a>
+    <a href="#shelves">Shelves</a>
+    <a href="#repairs">Repairs</a>
+  </nav>
+  <nav>
+    <h3>Workshop</h3>
+    <a href="#about">About</a>
+    <a href="#wood">Our wood</a>
+    <a href="#visit">Visit us</a>
+  </nav>
+  <div data-social>
+    <a href="#instagram">Instagram</a>
+    <a href="#pinterest">Pinterest</a>
+    <a href="#youtube">YouTube</a>
+  </div>
+  <small>© 2026 Northfold</small>
+</curtain-footer>
+<script src="https://cdn.jsdelivr.net/npm/cycloto@0.1/dist/curtain-footer.min.js"></script>
 </section>
 <section id="curved-gallery">
 <header><h2>Curved Gallery</h2><code>&lt;curved-gallery&gt;</code></header>
