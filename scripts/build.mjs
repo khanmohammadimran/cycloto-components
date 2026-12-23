@@ -100,7 +100,8 @@ const PAGES = {
     "spotlight-overlay": "framer-spotlight-effect",
     "faq-help-center": "framer-faq-accordion",
     "particle-hero": "framer-hero-section",
-    "curtain-footer": "framer-footer-reveal"
+    "curtain-footer": "framer-footer-reveal",
+    "expanding-bento-grid": "framer-bento-grid"
 }
 const demoUrl = (n) => "https://cycloto.com/components" + (PAGES[n] ? "/" + PAGES[n] : "")
 const KIND = { NUM: "number", STR: "text", TEXT: "text", BOOL: "true / false" }

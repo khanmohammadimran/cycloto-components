@@ -12,6 +12,7 @@ declare global {
         "depth-carousel": HTMLElement
         "dot-matrix-ripple-text": HTMLElement
         "edge-blur-carousel": HTMLElement
+        "expanding-bento-grid": HTMLElement
         "faq-help-center": HTMLElement
         "floating-hero": HTMLElement
         "helix-scroll-gallery": HTMLElement

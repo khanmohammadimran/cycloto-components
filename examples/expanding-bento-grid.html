@@ -1,0 +1,87 @@
+<!-- Expanding Bento Grid by Cycloto · https://cycloto.com -->
+<!-- 1. Each <article> is one tile (3 to 8 look best). data-size is small, wide, tall or large. The grid fits them together without gaps. -->
+<!-- 2. The heading and first <p> show on the closed tile. Everything inside data-details shows when it opens. -->
+<!-- 3. An <a> becomes the button in the open tile. No data-details? Then the whole tile is the link. -->
+<!-- 4. Use an <img>, a <video>, or only data-color for a plain tile. -->
+<!-- All settings are optional: delete any line to use its default. -->
+<style>
+  expanding-bento-grid{display:block;max-width:1200px;margin:0 auto}
+  .bento-demo{padding:80px 24px;background:#FFFFFF;font-family:system-ui,sans-serif;color:#1D1D1F}
+  .bento-demo h2{max-width:1200px;margin:0 auto 32px;font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-0.03em;line-height:1.1}
+</style>
+
+<div class="bento-demo">
+  <h2>A cabin by the lake</h2>
+  <expanding-bento-grid
+    row-height="240"
+    gap="12"
+    radius="24"
+    theme="light">
+
+    <article data-size="large">
+      <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=1600&q=80&auto=format&fit=crop" alt="Log cabin between tall pine trees">
+      <h3>The cabin</h3>
+      <p>Two rooms, one stove, no neighbors.</p>
+      <div data-details>
+        <p>Built from local pine in 1962 and restored by hand. There is a double bed, a sofa bed, and a kitchen with everything you need for a slow weekend.</p>
+        <p>Sleeps four.</p>
+      </div>
+      <a href="#book">Check dates</a>
+    </article>
+    <article data-size="wide">
+      <img src="https://images.unsplash.com/photo-1439853949127-fa647821eba0?w=1600&q=80&auto=format&fit=crop" alt="Turquoise lake with mountains behind it" data-position="50% 70%">
+      <h3>The lake</h3>
+      <p>Three minutes on foot.</p>
+      <div data-details>
+        <p>The path starts behind the cabin and ends at a small wooden jetty. The water is cold until July and perfect after that.</p>
+        <p>A rowing boat and two life vests are included.</p>
+      </div>
+    </article>
+    <article data-size="tall">
+      <img src="https://images.unsplash.com/photo-1612366753600-df819204bc65?w=1200&q=80&auto=format&fit=crop" alt="Clay pot on a burning wood stove">
+      <h3>The stove</h3>
+      <p>Heat and dinner.</p>
+      <div data-details>
+        <p>It warms both rooms in half an hour and cooks a stew in three. We leave the first fire ready, so you only need a match.</p>
+      </div>
+    </article>
+    <article data-size="small" data-color="#C9DCCB">
+      <h3>Check-in from 15:00</h3>
+      <p>A key box by the door.</p>
+      <div data-details>
+        <p>You get the code by message on the morning you arrive. Come as late as you like, the porch light stays on.</p>
+        <p>Check-out is at 11:00.</p>
+      </div>
+    </article>
+    <article data-size="small">
+      <img src="https://images.unsplash.com/photo-1600181718409-9fe89f2a6fce?w=1200&q=80&auto=format&fit=crop" alt="Cup of coffee on a window sill" data-position="50% 75%">
+      <h3>Slow mornings</h3>
+      <p>Coffee is on us.</p>
+      <div data-details>
+        <p>Beans from the roaster in the village, a hand grinder and a good window to sit at.</p>
+      </div>
+    </article>
+    <article data-size="small">
+      <img src="https://images.unsplash.com/photo-1592751854100-135b9021364c?w=1200&q=80&auto=format&fit=crop" alt="Stack of split firewood">
+      <h3>Firewood</h3>
+      <p>As much as you need.</p>
+      <div data-details>
+        <p>Dry birch, stacked under the roof next to the door. Take what you need, there is always more.</p>
+      </div>
+    </article>
+    <article data-size="wide">
+      <img src="https://images.unsplash.com/photo-1506452305024-9d3f02d1c9b5?w=1600&q=80&auto=format&fit=crop" alt="Pine forest in the fog">
+      <h3>The trails</h3>
+      <p>Four walks from the door.</p>
+      <div data-details>
+        <p>From a half-hour loop along the shore to a full day over the ridge. All four are marked, and the map hangs next to the door.</p>
+      </div>
+    </article>
+    <article data-size="small" data-color="#1F3A2E">
+      <h3>Book your stay</h3>
+      <p>Open all year.</p>
+      <a href="#book">Book</a>
+    </article>
+  </expanding-bento-grid>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/cycloto@0.1/dist/expanding-bento-grid.min.js"></script>

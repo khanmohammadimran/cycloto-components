@@ -1,6 +1,6 @@
 {
   "name": "cycloto",
-  "version": "0.1.22",
+  "version": "0.1.23",
   "description": "Free animated web components for galleries, carousels and scroll effects. Drop-in custom elements that work in plain HTML, React, Vue, Webflow, WordPress and Framer. No dependencies.",
   "keywords": [
     "web-components",
@@ -18,6 +18,7 @@
     "cursor-effect",
     "particles",
     "hero-section",
+    "bento-grid",
     "footer",
     "footer-reveal",
     "text-animation",
