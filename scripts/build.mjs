@@ -103,7 +103,8 @@ const PAGES = {
     "curtain-footer": "framer-footer-reveal",
     "expanding-bento-grid": "framer-bento-grid",
     "card-toss": "framer-card-stack",
-    "rolling-pricing-table": "framer-pricing-toggle"
+    "rolling-pricing-table": "framer-pricing-toggle",
+    "glow-path-timeline": "framer-timeline"
 }
 const demoUrl = (n) => "https://cycloto.com/components" + (PAGES[n] ? "/" + PAGES[n] : "")
 const KIND = { NUM: "number", STR: "text", TEXT: "text", BOOL: "true / false" }

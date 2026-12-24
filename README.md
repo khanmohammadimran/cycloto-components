@@ -67,6 +67,7 @@ One `<script>` tag, no dependencies. Works in plain HTML, React, Vue, Svelte, We
 | [Expanding Bento Grid](docs/expanding-bento-grid.md) | `<expanding-bento-grid>` | A bento grid whose tiles grow to fill the whole grid when clicked; four tile sizes that always fit without gaps; images, videos or colors | [View](https://cycloto.com/components/framer-bento-grid) |
 | [Card Toss](docs/card-toss.md) | `<card-toss>` | A card stack that stays on screen while you scroll: the front card is tossed aside and the pile fans out again; images, videos and links | [View](https://cycloto.com/components/framer-card-stack) |
 | [Rolling Pricing Table](docs/rolling-pricing-table.md) | `<rolling-pricing-table>` | A pricing section with a monthly/yearly switch: the digits roll to the new price, savings are worked out for you, and every card can have its own solid or glow color | [View](https://cycloto.com/components/framer-pricing-toggle) |
+| [Glow Path Timeline](docs/glow-path-timeline.md) | `<glow-path-timeline>` | A vertical timeline with a line of light that follows the scroll: dots switch on, cards slide in and the dates roll like a counter; one or two sides, solid or glow cards | [View](https://cycloto.com/components/framer-timeline) |
 | [Curtain Footer](docs/curtain-footer.md) | `<curtain-footer>` | A footer reveal: the page lifts like a curtain and uncovers the footer while your name rises letter by letter in huge type | [View](https://cycloto.com/components/framer-footer-reveal) |
 
 Each component's page has a copy-paste example and every setting.

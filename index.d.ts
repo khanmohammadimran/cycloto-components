@@ -24,6 +24,7 @@ declare global {
         "scroll-gradient-reveal": HTMLElement
         "scroll-reveal-gallery": HTMLElement
         "rolling-pricing-table": HTMLElement
+        "glow-path-timeline": HTMLElement
         "scroll-expand-gallery": HTMLElement
         "particle-hero": HTMLElement
         "curtain-footer": HTMLElement
