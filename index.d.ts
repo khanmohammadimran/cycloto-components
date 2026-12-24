@@ -23,6 +23,7 @@ declare global {
         "liquid-glass-lens": HTMLElement
         "scroll-gradient-reveal": HTMLElement
         "scroll-reveal-gallery": HTMLElement
+        "rolling-pricing-table": HTMLElement
         "scroll-expand-gallery": HTMLElement
         "particle-hero": HTMLElement
         "curtain-footer": HTMLElement

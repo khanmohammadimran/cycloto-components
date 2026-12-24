@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<nav><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#card-toss">Card Toss</a><a href="#cms-dropdown-filter">Cms Dropdown Filter</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curtain-footer">Curtain Footer</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#dot-matrix-ripple-text">Dot Matrix Ripple Text</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#expanding-bento-grid">Expanding Bento Grid</a><a href="#faq-help-center">Faq Help Center</a><a href="#floating-hero">Floating Hero</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#hover-button">Hover Button</a><a href="#image-burst-gallery">Image Burst Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#liquid-glass-lens">Liquid Glass Lens</a><a href="#live-cms-search">Live Cms Search</a><a href="#morphing-menu">Morphing Menu</a><a href="#particle-hero">Particle Hero</a><a href="#scroll-expand-gallery">Scroll Expand Gallery</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#spotlight-overlay">Spotlight Overlay</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#step-by-step-form">Step By Step Form</a><a href="#sticky-navbar">Sticky Navbar</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a><a href="#zoom-lightbox">Zoom Lightbox</a></nav>
+<nav><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#card-toss">Card Toss</a><a href="#cms-dropdown-filter">Cms Dropdown Filter</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curtain-footer">Curtain Footer</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#dot-matrix-ripple-text">Dot Matrix Ripple Text</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#expanding-bento-grid">Expanding Bento Grid</a><a href="#faq-help-center">Faq Help Center</a><a href="#floating-hero">Floating Hero</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#hover-button">Hover Button</a><a href="#image-burst-gallery">Image Burst Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#liquid-glass-lens">Liquid Glass Lens</a><a href="#live-cms-search">Live Cms Search</a><a href="#morphing-menu">Morphing Menu</a><a href="#particle-hero">Particle Hero</a><a href="#rolling-pricing-table">Rolling Pricing Table</a><a href="#scroll-expand-gallery">Scroll Expand Gallery</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#spotlight-overlay">Spotlight Overlay</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#step-by-step-form">Step By Step Form</a><a href="#sticky-navbar">Sticky Navbar</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a><a href="#zoom-lightbox">Zoom Lightbox</a></nav>
 <section id="blur-scroll-text">
 <header><h2>Blur Scroll Text</h2><code>&lt;blur-scroll-text&gt;</code></header>
 <!-- Blur Scroll Text by Cycloto · https://cycloto.com -->
@@ -916,6 +916,63 @@
     <a class="ph-ghost" href="#">See our work</a>
   </div>
 </particle-hero>
+</section>
+<section id="rolling-pricing-table">
+<header><h2>Rolling Pricing Table</h2><code>&lt;rolling-pricing-table&gt;</code></header>
+<!-- Rolling Pricing Table by Cycloto · https://cycloto.com -->
+<!-- 1. Each <article> is one plan (2 to 4). Put its prices in data-monthly and data-yearly, with your own currency sign. -->
+<!-- 2. data-yearly is the price per month when someone pays for a year. Is yours the total for the year? Add yearly-price="year" to the tag. -->
+<!-- 3. href is the checkout link for monthly, data-yearly-href the one for yearly. Any checkout link works. -->
+<!-- 4. data-featured makes a plan stand out; its text is the badge. data-off marks a feature that is not included. -->
+<!-- 5. Want a plan in your own color? Add data-fill="solid" data-color="#DCE8FF" to its <article>, or data-fill="gradient" data-color="#1B2A6B" data-glow-color="#FF7A45" for a glow that follows the mouse. The text color is picked for you (or set data-text-color). -->
+<!-- All settings are optional: delete any line to use its default. -->
+<style>
+  rolling-pricing-table{display:block;max-width:1120px;margin:0 auto}
+  .pricing-demo{padding:80px 24px;background:#FFFFFF;font-family:system-ui,sans-serif;color:#1D1D1F}
+  .pricing-demo h2{margin:0 0 32px;font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-0.03em;line-height:1.1;text-align:center}
+</style>
+
+<div class="pricing-demo">
+  <h2>Pick your plan</h2>
+  <rolling-pricing-table
+    period="monthly"
+    theme="light">
+
+    <article data-monthly="$15" data-yearly="$12">
+      <h3>Solo</h3>
+      <p>For one person with one website.</p>
+      <a href="#solo-monthly" data-yearly-href="#solo-yearly">Choose Solo</a>
+      <ul>
+        <li>1 website</li>
+        <li>10 GB of storage</li>
+        <li>Email support</li>
+        <li data-off>Team members</li>
+      </ul>
+    </article>
+    <article data-monthly="$40" data-yearly="$32" data-featured="Most popular">
+      <h3>Studio</h3>
+      <p>For small teams with several clients.</p>
+      <a href="#studio-monthly" data-yearly-href="#studio-yearly">Choose Studio</a>
+      <ul>
+        <li>10 websites</li>
+        <li>100 GB of storage</li>
+        <li>Reply within one day</li>
+        <li>5 team members</li>
+      </ul>
+    </article>
+    <article data-monthly="$120" data-yearly="$96">
+      <h3>Agency</h3>
+      <p>For agencies that look after many sites.</p>
+      <a href="#agency-monthly" data-yearly-href="#agency-yearly">Choose Agency</a>
+      <ul>
+        <li>Unlimited websites</li>
+        <li>1 TB of storage</li>
+        <li>Reply within one hour</li>
+        <li>Unlimited team members</li>
+      </ul>
+    </article>
+  </rolling-pricing-table>
+</div>
 </section>
 <section id="scroll-expand-gallery">
 <header><h2>Scroll Expand Gallery</h2><code>&lt;scroll-expand-gallery&gt;</code></header>
