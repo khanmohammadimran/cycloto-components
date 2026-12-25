@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<nav><a href="#animated-background">Animated Background</a><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#card-toss">Card Toss</a><a href="#cms-dropdown-filter">Cms Dropdown Filter</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curtain-footer">Curtain Footer</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#depth-carousel">Depth Carousel</a><a href="#dot-matrix-ripple-text">Dot Matrix Ripple Text</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#expanding-bento-grid">Expanding Bento Grid</a><a href="#faq-help-center">Faq Help Center</a><a href="#floating-hero">Floating Hero</a><a href="#glow-path-timeline">Glow Path Timeline</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#hover-button">Hover Button</a><a href="#image-burst-gallery">Image Burst Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#liquid-glass-lens">Liquid Glass Lens</a><a href="#live-cms-search">Live Cms Search</a><a href="#morphing-menu">Morphing Menu</a><a href="#particle-hero">Particle Hero</a><a href="#rolling-pricing-table">Rolling Pricing Table</a><a href="#scroll-expand-gallery">Scroll Expand Gallery</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#spotlight-overlay">Spotlight Overlay</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#step-by-step-form">Step By Step Form</a><a href="#sticky-navbar">Sticky Navbar</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a><a href="#zoom-lightbox">Zoom Lightbox</a></nav>
+<nav><a href="#animated-background">Animated Background</a><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#card-toss">Card Toss</a><a href="#cms-dropdown-filter">Cms Dropdown Filter</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curtain-footer">Curtain Footer</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#day-night-toggle">Day Night Toggle</a><a href="#depth-carousel">Depth Carousel</a><a href="#dot-matrix-ripple-text">Dot Matrix Ripple Text</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#expanding-bento-grid">Expanding Bento Grid</a><a href="#faq-help-center">Faq Help Center</a><a href="#floating-hero">Floating Hero</a><a href="#glow-path-timeline">Glow Path Timeline</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#hover-button">Hover Button</a><a href="#image-burst-gallery">Image Burst Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#liquid-glass-lens">Liquid Glass Lens</a><a href="#live-cms-search">Live Cms Search</a><a href="#morphing-menu">Morphing Menu</a><a href="#particle-hero">Particle Hero</a><a href="#rolling-pricing-table">Rolling Pricing Table</a><a href="#scroll-expand-gallery">Scroll Expand Gallery</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#spotlight-overlay">Spotlight Overlay</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#step-by-step-form">Step By Step Form</a><a href="#sticky-navbar">Sticky Navbar</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a><a href="#zoom-lightbox">Zoom Lightbox</a></nav>
 <section id="animated-background">
 <header><h2>Animated Background</h2><code>&lt;animated-background&gt;</code></header>
 <!-- Animated Background by Cycloto · https://cycloto.com -->
@@ -376,6 +376,46 @@
   <img src="https://framerusercontent.com/images/iZNgQD8ZJcMb92gLMNyVcoJM.png?scale-down-to=1024" alt="Textured circular forms">
   <img src="https://framerusercontent.com/images/FIwySnT1DKCVw2kuwUIJSLSxh1k.png?scale-down-to=1024" alt="Cyclist in motion">
 </curved-slider>
+</section>
+<section id="day-night-toggle">
+<header><h2>Day Night Toggle</h2><code>&lt;day-night-toggle&gt;</code></header>
+<!-- Day & Night Toggle by Cycloto · https://cycloto.com -->
+<!-- Already have a website? Paste only <day-night-toggle></day-night-toggle> in your navigation bar, plus the script. -->
+<!-- It switches the color variables of your site (:root { --page: #fff }) and makes the dark colors for you. -->
+<!-- Want your own dark colors? Add them in your CSS: html[data-theme="dark"] { --page: #101014 } -->
+<!-- Change look to "sky", "switch", "icon" or "segmented". All settings are optional: delete any line to use its default. -->
+<style>
+  :root{--cafe-page:#F6F6F4;--cafe-card:#FFFFFF;--cafe-text:#17171A;--cafe-soft:#62626B;--cafe-line:#E2E2DE;--cafe-accent:#E4572E}
+  .cafe{box-sizing:border-box;min-height:min(100vh,860px);padding:24px clamp(20px,5vw,72px) 72px;background:var(--cafe-page);color:var(--cafe-text);font-family:Inter,system-ui,sans-serif}
+  .cafe-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:18px;font-weight:600}
+  .cafe h2{max-width:13ch;margin:clamp(56px,10vh,112px) 0 20px;font-size:clamp(40px,7vw,84px);font-weight:600;letter-spacing:-0.04em;line-height:1.02}
+  .cafe-intro{max-width:46ch;margin:0 0 48px;color:var(--cafe-soft);font-size:18px;line-height:1.5}
+  .cafe-hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .cafe-hours div{padding:24px;border:1px solid var(--cafe-line);border-radius:16px;background:var(--cafe-card)}
+  .cafe-hours b{display:block;margin-bottom:8px;color:var(--cafe-accent);font-weight:600}
+  .cafe-hours span{color:var(--cafe-soft);line-height:1.5}
+</style>
+
+<section class="cafe">
+  <div class="cafe-nav">
+    <span>Late Bird</span>
+    <day-night-toggle
+      look="sky"
+      size="44"
+      click-effect="circle"
+      drag="true"
+      start="system"
+      remember="true">
+    </day-night-toggle>
+  </div>
+  <h2>Coffee by day, records by night</h2>
+  <p class="cafe-intro">Drag the sun across the page to see the evening menu light up, or tap it to switch.</p>
+  <div class="cafe-hours">
+    <div><b>Morning</b><span>Filter coffee, warm bread and the window seats.</span></div>
+    <div><b>Afternoon</b><span>Iced espresso and a quiet room for work.</span></div>
+    <div><b>Evening</b><span>Low lights, vinyl and small plates until midnight.</span></div>
+  </div>
+</section>
 </section>
 <section id="depth-carousel">
 <header><h2>Depth Carousel</h2><code>&lt;depth-carousel&gt;</code></header>

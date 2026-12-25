@@ -11,6 +11,8 @@ declare global {
         "curved-gallery": HTMLElement
         "curved-lens-marquee": HTMLElement
         "curved-slider": HTMLElement
+        "day-night-toggle": HTMLElement
+        "day-night-image": HTMLElement
         "depth-carousel": HTMLElement
         "dot-matrix-ripple-text": HTMLElement
         "edge-blur-carousel": HTMLElement

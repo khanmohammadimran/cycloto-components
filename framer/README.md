@@ -22,6 +22,8 @@ Native Framer versions with property controls (colours, sizes, speeds and images
 | `ExpandingBentoGrid.tsx` | Expanding Bento Grid (tiles grow to fill the grid and show more; four tile sizes that always fit without gaps; images, videos or colors; same engine as `src/expanding-bento-grid.js`, so change both together) |
 | `CardToss.tsx` | Card Toss (a fanned pile of cards that are tossed aside one by one as you scroll; images, videos and links; same motion as `src/card-toss.js`, written separately, so change both together) |
 | `CurtainFooter.tsx` | Curtain Footer (the page lifts like a curtain and uncovers the footer while a huge name rises letter by letter; ready-made footer or your own; same engine as `src/curtain-footer.js`, so change both together) |
+| `DayNightToggle.tsx` | Day & Night Toggle (dark mode for the whole site: drag the sun and night spreads over the page, 4 click effects, 5 looks; Auto Dark makes dark versions of your color styles; same styles and color math as `src/day-night-toggle.js`, so change both together) |
+| `DayNightImage.tsx` | Day & Night Image (one image for light, one for dark; follows the Day & Night Toggle) |
 | `MorphingMenu.tsx` | Morphing Menu (hamburger button morphs into a side panel, hover images in a preview card) |
 | `LiveCMSSearch.tsx` | Live CMS Search (search bar and category pills that filter a CMS Collection List; name the card layer "Search Item") |
 | `CMSDropdownFilter.tsx` | CMS Dropdown Filter (dropdown menus that filter and sort a CMS Collection List; name the card layer "Filter Item"; bottom sheet on phones; same engine as `src/cms-dropdown-filter.js`, so change both together) |
