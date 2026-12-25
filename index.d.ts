@@ -4,6 +4,7 @@ export {}
 
 declare global {
     interface HTMLElementTagNameMap {
+        "animated-background": HTMLElement
         "blur-scroll-text": HTMLElement
         "card-toss": HTMLElement
         "coverflow-slider": HTMLElement

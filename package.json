@@ -1,6 +1,6 @@
 {
   "name": "cycloto",
-  "version": "0.1.26",
+  "version": "0.1.27",
   "description": "Free animated web components for galleries, carousels and scroll effects. Drop-in custom elements that work in plain HTML, React, Vue, Webflow, WordPress and Framer. No dependencies.",
   "keywords": [
     "web-components",
@@ -37,6 +37,8 @@
     "card-stack",
     "pricing-table",
     "timeline",
+    "animated-background",
+    "gradient-background",
     "contact-form",
     "hamburger-menu",
     "sticky-navigation",
