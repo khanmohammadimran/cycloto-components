@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<nav><a href="#animated-background">Animated Background</a><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#card-toss">Card Toss</a><a href="#cms-dropdown-filter">Cms Dropdown Filter</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curtain-footer">Curtain Footer</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#day-night-toggle">Day Night Toggle</a><a href="#depth-carousel">Depth Carousel</a><a href="#dot-matrix-ripple-text">Dot Matrix Ripple Text</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#expanding-bento-grid">Expanding Bento Grid</a><a href="#faq-help-center">Faq Help Center</a><a href="#floating-hero">Floating Hero</a><a href="#glow-path-timeline">Glow Path Timeline</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#hover-button">Hover Button</a><a href="#image-burst-gallery">Image Burst Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#liquid-glass-lens">Liquid Glass Lens</a><a href="#live-cms-search">Live Cms Search</a><a href="#morphing-menu">Morphing Menu</a><a href="#particle-hero">Particle Hero</a><a href="#rolling-pricing-table">Rolling Pricing Table</a><a href="#scroll-expand-gallery">Scroll Expand Gallery</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#spotlight-overlay">Spotlight Overlay</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#step-by-step-form">Step By Step Form</a><a href="#sticky-navbar">Sticky Navbar</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a><a href="#zoom-lightbox">Zoom Lightbox</a></nav>
+<nav><a href="#animated-background">Animated Background</a><a href="#blur-scroll-text">Blur Scroll Text</a><a href="#card-toss">Card Toss</a><a href="#cms-dropdown-filter">Cms Dropdown Filter</a><a href="#coverflow-slider">Coverflow Slider</a><a href="#curtain-footer">Curtain Footer</a><a href="#curved-gallery">Curved Gallery</a><a href="#curved-lens-marquee">Curved Lens Marquee</a><a href="#curved-slider">Curved Slider</a><a href="#day-night-toggle">Day Night Toggle</a><a href="#depth-carousel">Depth Carousel</a><a href="#dot-matrix-ripple-text">Dot Matrix Ripple Text</a><a href="#edge-blur-carousel">Edge Blur Carousel</a><a href="#expanding-bento-grid">Expanding Bento Grid</a><a href="#faq-help-center">Faq Help Center</a><a href="#floating-hero">Floating Hero</a><a href="#glow-path-timeline">Glow Path Timeline</a><a href="#helix-scroll-gallery">Helix Scroll Gallery</a><a href="#hover-button">Hover Button</a><a href="#image-burst-gallery">Image Burst Gallery</a><a href="#image-mouse-trail">Image Mouse Trail</a><a href="#liquid-glass-lens">Liquid Glass Lens</a><a href="#live-cms-search">Live Cms Search</a><a href="#morphing-menu">Morphing Menu</a><a href="#particle-hero">Particle Hero</a><a href="#rolling-pricing-table">Rolling Pricing Table</a><a href="#scroll-expand-gallery">Scroll Expand Gallery</a><a href="#scroll-gradient-reveal">Scroll Gradient Reveal</a><a href="#scroll-reveal-gallery">Scroll Reveal Gallery</a><a href="#showreel-player">Showreel Player</a><a href="#spotlight-overlay">Spotlight Overlay</a><a href="#stack-spread-gallery">Stack Spread Gallery</a><a href="#step-by-step-form">Step By Step Form</a><a href="#sticky-navbar">Sticky Navbar</a><a href="#sticky-parallax-slider">Sticky Parallax Slider</a><a href="#zoom-lightbox">Zoom Lightbox</a></nav>
 <section id="animated-background">
 <header><h2>Animated Background</h2><code>&lt;animated-background&gt;</code></header>
 <!-- Animated Background by Cycloto · https://cycloto.com -->
@@ -1187,6 +1187,30 @@
   <img src="https://framerusercontent.com/images/tnhhSZFTZJJS9ozDNSjSwKHwJI.png" alt="Glowing metallic figure in the dark" data-title="Liquid Chrome" data-title-color="#0099FF">
   <img src="https://framerusercontent.com/images/x3UApZXIEUDRPrTX8c36A2TI.png" alt="Silhouette with motion blur on an amber background" data-title="Amber Drift">
 </scroll-reveal-gallery>
+</section>
+<section id="showreel-player">
+<header><h2>Showreel Player</h2><code>&lt;showreel-player&gt;</code></header>
+<!-- Showreel Player by Cycloto · https://cycloto.com -->
+<!-- video = the short silent clip that loops on the page. Keep it small (about 2 MB). -->
+<!-- full = the video that opens with sound: a .mp4 link, YouTube or Vimeo. Delete the line to play the same clip. -->
+<!-- All settings are optional: delete any line to use its default. -->
+<style>
+  .reel{box-sizing:border-box;padding:clamp(24px,6vw,96px) clamp(16px,4vw,64px);background:#0A0A0A}
+  .reel showreel-player{max-width:1200px;margin:0 auto}
+</style>
+
+<section class="reel">
+  <showreel-player
+    video="https://framerusercontent.com/assets/nMJO5J1qFKVqVr2eyvxq9uXTI.mp4"
+    full="https://framerusercontent.com/assets/8E2kou6PIz8UMqoILBKcR1E4xks.mp4"
+    label="Play reel"
+    shape="pill"
+    open-in="lightbox"
+    skip="5"
+    accent="#FFFFFF"
+    radius="20">
+  </showreel-player>
+</section>
 </section>
 <section id="spotlight-overlay">
 <header><h2>Spotlight Overlay</h2><code>&lt;spotlight-overlay&gt;</code></header>

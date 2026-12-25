@@ -32,6 +32,7 @@ Native Framer versions with property controls (colours, sizes, speeds and images
 | `GlowPathTimeline.tsx` | Glow Path Timeline (a line of light follows the scroll, dates roll, cards slide in, one or two sides, solid or glow cards; same engine as `src/glow-path-timeline.js`, so change both together) |
 | `DotMatrixRippleText.tsx` | Dot Matrix Ripple Text (headline drawn in dots that ripple away from the mouse in rainbow streaks; any font, fit width or fixed size, touch auto-play) |
 | `ZoomLightbox.tsx` | Zoom Lightbox (images grow from their spot to full screen; pinch, scroll and double-tap zoom; swipe to move or close; videos, captions, thumbnails, blurred backdrop; Page mode opens a CMS Collection List) |
+| `ShowreelPlayer.tsx` | Showreel Player (silent preview loop, a label that follows the mouse, the full video opens in a lightbox or in place; skip buttons, volume slider, full screen; upload, YouTube or Vimeo; same behavior as `src/showreel-player.js`, written separately, so change both together) |
 | `StepByStepForm.tsx` | Step by Step Form (multi-step contact form on a glass card; answers go to the On Submit event) |
 | `StickyParallaxSlider.tsx` | Sticky Parallax Slider |
 
