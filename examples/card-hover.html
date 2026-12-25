@@ -1,0 +1,61 @@
+<!-- Card Hover Effects by Cycloto · https://cycloto.com -->
+<!-- Pick an effect: tilt, spotlight, lift, flip, parallax or sweep. -->
+<!-- Inside each card: an image, a title (h3), a text (p) and a link (a). data-tag = the small label, data-back = shown on the back of a flip card. Leave out what you don't need. -->
+<!-- Your own design: put it in one <div data-card>...</div> inside the tag (and <div data-back>...</div> for the back of a flip card). -->
+<style>
+  card-hover:not(:defined){display:block;aspect-ratio:.78;overflow:hidden}
+  card-hover:not(:defined) > *{visibility:hidden}
+  .card-hover-demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;box-sizing:border-box;max-width:1200px;margin:0 auto;padding:64px 16px;font-family:Inter,system-ui,sans-serif}
+</style>
+<div class="card-hover-demo">
+  <card-hover effect="tilt">
+    <img src="https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=900&q=80&auto=format" alt="Pink and blue swirls of paint" loading="lazy">
+    <span data-tag>3D</span>
+    <h3>3D Tilt + Shine</h3>
+    <p>Tilts toward your cursor while a soft light glides across.</p>
+    <a href="#">Learn more</a>
+  </card-hover>
+
+  <card-hover effect="spotlight" spotlight-color="#7B5CFF">
+    <img src="https://images.unsplash.com/photo-1550684376-efcbd6e3f031?w=900&q=80&auto=format" alt="Rough black surface" loading="lazy">
+    <span data-tag>Glow</span>
+    <h3>Spotlight Border</h3>
+    <p>A glow follows your cursor around the edge.</p>
+    <a href="#">Learn more</a>
+  </card-hover>
+
+  <card-hover effect="lift">
+    <img src="https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=900&q=80&auto=format" alt="Soft rainbow gradient" loading="lazy">
+    <span data-tag>Reveal</span>
+    <h3>Lift + Reveal</h3>
+    <p>Rises, zooms the image and reveals the details.</p>
+    <a href="#">Learn more</a>
+  </card-hover>
+
+  <card-hover effect="flip" flip-trigger="hover">
+    <img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=900&q=80&auto=format" alt="Flowing white lines" loading="lazy">
+    <span data-tag>Flip</span>
+    <h3>Flip</h3>
+    <p>Turns over to show a back side. Tap on phones.</p>
+    <span data-button>Flip me</span>
+    <h3 data-back>The other side</h3>
+    <p data-back>Add features, a price or a short story here.</p>
+    <a data-back href="#">Get started</a>
+  </card-hover>
+
+  <card-hover effect="parallax">
+    <img src="https://images.unsplash.com/photo-1604079628040-94301bb21b91?w=900&q=80&auto=format" alt="Orange glow on pale blue" loading="lazy">
+    <span data-tag>Depth</span>
+    <h3>Layer Parallax</h3>
+    <p>Image, tag and text drift at different depths.</p>
+    <a href="#">Learn more</a>
+  </card-hover>
+
+  <card-hover effect="sweep" sweep-color-1="#2440FF" sweep-color-2="#7B5CFF" sweep-color-3="#00B8FF">
+    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=900&q=80&auto=format" alt="Purple and blue waves" loading="lazy">
+    <span data-tag>Border</span>
+    <h3>Gradient Border Sweep</h3>
+    <p>A color gradient races around the edge.</p>
+    <a href="#">Learn more</a>
+  </card-hover>
+</div>

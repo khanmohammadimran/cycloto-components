@@ -2,7 +2,7 @@
 
 A video player for showreels, product films and hero videos. A short silent clip loops on the page and a "Play reel" label follows the mouse. One click opens the full video with sound, in a lightbox or right in place, with controls in your own colors: play, skip back and forward, a progress bar and volume you can drag, and full screen. Works with video files, YouTube and Vimeo. No libraries needed. The preview only loads near the screen and pauses off screen. The full video only loads when someone clicks, so a long film does not slow down the page. YouTube and Vimeo links use their own controls. Accessibility: works with the keyboard (Space or K to play, arrows to skip, M for sound, F for full screen, Escape to close). With "Reduce motion" turned on the preview is a still picture and the label stays in the center.
 
-**Live demo:** [cycloto.com/components](https://cycloto.com/components)
+**Live demo:** [cycloto.com/components/framer-video-player](https://cycloto.com/components/framer-video-player)
 
 ## Add it to your website
 

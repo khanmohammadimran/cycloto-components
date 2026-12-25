@@ -6,6 +6,7 @@ declare global {
     interface HTMLElementTagNameMap {
         "animated-background": HTMLElement
         "blur-scroll-text": HTMLElement
+        "card-hover": HTMLElement
         "card-toss": HTMLElement
         "coverflow-slider": HTMLElement
         "curved-gallery": HTMLElement

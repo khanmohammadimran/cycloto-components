@@ -10,6 +10,7 @@ Native Framer versions with property controls (colours, sizes, speeds and images
 | `EdgeBlurCarousel.tsx` | Edge Blur Carousel |
 | `ImageBurstGallery.tsx` | Image Burst Gallery |
 | `HoverButton.tsx` | Hover Button (6 hover effects: Text Roll, Cursor Fill, Magnetic, Arrow Slide, Spotlight, Letter Wave) |
+| `CardHover.tsx` | Card Hover Effects (3D tilt, spotlight border, lift and reveal, flip, layer parallax, gradient border; built-in card or your own; same behavior as `src/card-hover.js`, written separately, so change both together) |
 | `ImageMouseTrail.tsx` | Image Mouse Trail |
 | `LiquidGlassLens.tsx` | Liquid Glass Lens (liquid glass cursor: real refraction in Chrome/Edge, frosted glass in Safari/Firefox) |
 | `SpotlightOverlay.tsx` | Spotlight Overlay (a layer for any section: shade with a soft light that follows the cursor, blur in the dark, custom cursors, moves by itself on phones; web version in `src/spotlight-overlay.js`) |

@@ -106,7 +106,9 @@ const PAGES = {
     "rolling-pricing-table": "framer-pricing-toggle",
     "glow-path-timeline": "framer-timeline",
     "animated-background": "framer-animated-background",
-    "day-night-toggle": "framer-dark-mode-toggle"
+    "day-night-toggle": "framer-dark-mode-toggle",
+    "showreel-player": "framer-video-player",
+    "card-hover": "framer-card-hover-effect"
 }
 const demoUrl = (n) => "https://cycloto.com/components" + (PAGES[n] ? "/" + PAGES[n] : "")
 const KIND = { NUM: "number", STR: "text", TEXT: "text", BOOL: "true / false" }
